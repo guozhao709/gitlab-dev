@@ -27,7 +27,7 @@
     %span.build-link ##{job.id}
 
     - if ref
-      - if job.ref
+      - if job.ref && job.project
         .icon-container.gl-display-inline-block
           = job.tag? ? sprite_icon('label', css_class: 'sprite') : sprite_icon('fork', css_class: 'sprite')
         = link_to job.ref, project_ref_path(job.project, job.ref), class: "ref-name"
@@ -37,7 +37,10 @@
         = custom_icon("icon_commit")
 
     - if commit_sha
-      = link_to job.short_sha, project_commit_path(job.project, job.sha), class: "commit-sha mr-0"
+      - if job.project
+        = link_to job.short_sha, project_commit_path(job.project, job.sha), class: "commit-sha mr-0"
+      - else
+        = job.short_sha
 
     - if job.stuck?
       %span.has-tooltip{ title: _('Job is stuck. Check runners.') }
