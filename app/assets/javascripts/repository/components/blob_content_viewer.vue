@@ -171,6 +171,11 @@ export default {
     isUsingLfs() {
       return this.blobInfo.storedExternally && this.blobInfo.externalStorage === LFS_STORAGE;
     },
+    canDeleteBlob() {
+      // LFS files cannot be edited or replaced in the web UI, but users who
+      // can push to the current branch are still allowed to delete them.
+      return this.blobInfo.canModifyBlob || (this.isUsingLfs && this.blobInfo.canCurrentUserPushToBranch);
+    },
   },
   methods: {
     loadLegacyViewer() {
@@ -278,6 +283,7 @@ export default {
             :delete-path="blobInfo.webPath"
             :can-push-code="project.userPermissions.pushCode"
             :can-push-to-branch="blobInfo.canCurrentUserPushToBranch"
+            :can-delete="canDeleteBlob"
             :empty-repo="project.repository.empty"
             :project-path="projectPath"
             :is-locked="Boolean(pathLockedByUser)"

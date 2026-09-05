@@ -7,6 +7,7 @@ export default function initAlertHandler() {
   const DISMISSIBLE_SELECTORS = ['.gl-alert', '.gl-banner'];
   const DISMISS_LABEL = '[aria-label="Dismiss"]';
   const DISMISS_CLASS = '.gl-alert-dismiss';
+  const DISMISS_BUTTON_SELECTOR = `${DISMISS_LABEL}, ${DISMISS_CLASS}`;
 
   DISMISSIBLE_SELECTORS.forEach((selector) => {
     const elements = document.querySelectorAll(selector);
@@ -17,5 +18,15 @@ export default function initAlertHandler() {
       }
       button.addEventListener('click', () => element.remove());
     });
+  });
+
+  // Some server-rendered alerts, such as the last-push banner, can be inserted
+  // after this initializer has run. Delegate the click so their close buttons
+  // remain functional without changing the existing alert markup.
+  document.addEventListener('click', (event) => {
+    const dismissButton = event.target.closest(DISMISS_BUTTON_SELECTOR);
+    const dismissibleElement = dismissButton?.closest(DISMISSIBLE_SELECTORS.join(', '));
+
+    dismissibleElement?.remove();
   });
 }

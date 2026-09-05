@@ -9,6 +9,7 @@ class Admin::JobsController < Admin::ApplicationController
   def index
     # We need all builds for tabs counters
     @all_builds = Ci::JobsFinder.new(current_user: current_user).execute
+      .where(project_id: ::Project.select(:id))
 
     @scope = params[:scope]
     @builds = Ci::JobsFinder.new(current_user: current_user, params: params).execute

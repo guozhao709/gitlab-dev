@@ -103,5 +103,27 @@ describe('Alert Handler', () => {
         expect(findFirstAlert()).toBe(null);
       });
     });
+
+    describe('with an alert added after initialization', () => {
+      beforeEach(() => {
+        setHTMLFixture('<div id="dynamic-alert-container"></div>');
+        initAlertHandler();
+
+        document.querySelector('#dynamic-alert-container').insertAdjacentHTML(
+          'beforeend',
+          generateHtml(ALERT_CLASS),
+        );
+      });
+
+      afterEach(() => {
+        resetHTMLFixture();
+      });
+
+      it('dismisses the dynamically added alert on click', () => {
+        findFirstDismissButton().click();
+
+        expect(findFirstAlert()).toBe(null);
+      });
+    });
   });
 });

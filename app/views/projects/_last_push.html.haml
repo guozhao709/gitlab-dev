@@ -1,5 +1,6 @@
 - event = last_push_event
 - if event && show_last_push_widget?(event)
+  -# The delegated alert handler keeps this close button working after dynamic page updates.
   = render Pajamas::AlertComponent.new(variant: :success,
     alert_class: 'gl-mt-3',
     close_button_class: 'js-close-banner') do |c|
