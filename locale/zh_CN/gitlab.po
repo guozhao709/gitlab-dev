@@ -5793,7 +5793,7 @@ msgid "Bitbucket import"
 msgstr "从 Bitbucket 导入"
 
 msgid "Blame"
-msgstr "Blame"
+msgstr "代码追溯"
 
 msgid "BlobViewer|View on %{environmentName}"
 msgstr "在 %{environmentName} 查看"
@@ -7069,7 +7069,7 @@ msgid "Check feature availability on namespace plan"
 msgstr "检查命名空间方案的功能可用性"
 
 msgid "Check out branch"
-msgstr ""
+msgstr "检出分支"
 
 msgid "Check out, review, and merge locally"
 msgstr "在本地检出、审核和合并"
@@ -13680,7 +13680,7 @@ msgid "Email patch"
 msgstr "电子邮件补丁"
 
 msgid "Email patches"
-msgstr ""
+msgstr "通过邮件发送补丁"
 
 msgid "Email sent"
 msgstr "邮件已发送"
@@ -23705,7 +23705,7 @@ msgid "Merge request %{mr_link} was reviewed by %{mr_author}"
 msgstr "合并请求%{mr_link}已被%{mr_author}审核"
 
 msgid "Merge request actions"
-msgstr ""
+msgstr "合并请求操作"
 
 msgid "Merge request analytics"
 msgstr "合并请求分析"
@@ -36864,7 +36864,7 @@ msgid "TagsPage|Repository has no tags yet."
 msgstr "版本库还没有标签。"
 
 msgid "TagsPage|Sorry, your filter produced no results."
-msgstr ""
+msgstr "未找到符合筛选条件的标签。"
 
 msgid "TagsPage|Tags"
 msgstr "标签"
@@ -43700,7 +43700,7 @@ msgid "ZentaoIntegration|Use ZenTao as this project's issue tracker."
 msgstr "使用禅道作为此项目的议题跟踪器。"
 
 msgid "ZentaoIntegration|ZenTao"
-msgstr ""
+msgstr "禅道"
 
 msgid "ZentaoIntegration|ZenTao API URL (optional)"
 msgstr "禅道 API URL（可选）"
@@ -45608,3 +45608,755 @@ msgstr "{project}"
 msgid "✔"
 msgstr "✔"
 
+msgid "%{deployLinkStart}Use a template to deploy to ECS%{deployLinkEnd}, or use a docker image to %{commandsLinkStart}run AWS commands in GitRepo CI/CD%{commandsLinkEnd}."
+msgstr "%{deployLinkStart}使用模板部署到ECS%{deployLinkEnd}，或使用docker镜像%{commandsLinkStart}在GitRepo CI/CD中运行AWS命令%{commandsLinkEnd}。"
+
+msgid "%{integrations_link_start}Integrations%{link_end} enable you to make third-party applications part of your GitRepo workflow. If the available integrations don't meet your needs, consider using a %{webhooks_link_start}webhook%{link_end}."
+msgstr "%{integrations_link_start}集成%{link_end}使得将第三方应用程序成为GitRepo工作流程的一部分。如果当前可用的集成不能满足您的需求，可以考虑使用 %{webhooks_link_start}webhook%{link_end}。"
+
+msgid "%{project_path} is a project that you can use to add a README to your GitRepo profile. Create a public project and initialize the repository with a README to get started. %{help_link_start}Learn more.%{help_link_end}"
+msgstr "%{project_path} 是一个项目，您可以使用该项目将自述文件添加到您的 GitRepo 配置文件中，创建一个公共项目并使用 README 初始化仓库以开始使用。 %{help_link_start}了解更多。%{help_link_end}"
+
+msgid "%{username} has asked for a GitRepo account on your instance %{host}:"
+msgstr "%{username}请求在您的实例 %{host}创建一个GitRepo 帐户："
+
+msgid "403|Please contact your GitRepo administrator to get permission."
+msgstr "请联系您的 GitRepo 管理员获取访问权限。"
+
+msgid "404|Please contact your GitRepo administrator if you think this is a mistake."
+msgstr "如果您觉得这是一个错误的提示信息，请联系您的 GitRepo 管理员。"
+
+msgid "A new email address has been added to your GitRepo account: %{email}"
+msgstr "一个新电子邮件地址已添加到您的 GitRepo 帐户：%{email}"
+
+msgid "A project’s repository name defines its URL (the one you use to access the project via a browser) and its place on the file disk where GitRepo is installed. %{link_start}Learn more.%{link_end}"
+msgstr "一个项目的仓库名称定义了它的URL（用来通过浏览器访问项目）以及它在安装GitRepo 的文件磁盘上的位置。 %{link_start}了解更多。%{link_end}"
+
+msgid "About GitRepo"
+msgstr "关于 GitRepo"
+
+msgid "AccessTokens|You can generate a personal access token for each application you use that needs access to the GitRepo API."
+msgstr "您可以为需要访问GitRepo API的每个应用程序生成个人访问令牌。"
+
+msgid "Add %{linkStart}assets%{linkEnd} to your Release. GitRepo automatically includes read-only assets, like source code and release evidence."
+msgstr "将%{linkStart}资源%{linkEnd}添加到发布中。 GitRepo会自动包含只读资源，例如源代码和发布证据。"
+
+msgid "Add a GPG key for secure access to GitRepo. %{help_link_start}Learn more.%{help_link_end}"
+msgstr "添加 GPG 密钥，安全访问 GitRepo。%{help_link_start}了解更多。%{help_link_end}"
+
+msgid "Add a Terms of Service agreement and Privacy Policy for users of this GitRepo instance."
+msgstr "为此 GitRepo 实例的用户添加服务条款协议和隐私政策。"
+
+msgid "Add a homepage to your wiki that contains information about your project and GitRepo will display it here instead of this message."
+msgstr "在wiki中添加一个主页，其中包含有关项目的信息，GitRepo将在此处显示该主页，而不是此消息。"
+
+msgid "Add an SSH key for secure access to GitRepo. %{help_link_start}Learn more.%{help_link_end}"
+msgstr "添加 SSH 密钥，安全访问 GitRepo。%{help_link_start}了解更多。%{help_link_end}"
+
+msgid "Add your team members and others to GitRepo."
+msgstr "将您的团队成员及其它人添加至 GitRepo。"
+
+msgid "Adding new applications is disabled in your GitRepo instance. Please contact your GitRepo administrator to get the permission"
+msgstr "当前GitRepo实例禁止添加新应用程序。请联系您的GitRepo管理员以获得相关权限。"
+
+msgid "Adjust how frequently the GitRepo UI polls for updates."
+msgstr "调整 GitRepo UI 轮询更新的频率。"
+
+msgid "AdminArea|Get security updates from GitRepo and stay up to date"
+msgstr "从 GitRepo 获取安全更新并保持更新"
+
+msgid "AdminArea|Manage applications for your instance that can use GitRepo as an %{docs_link_start}OAuth provider%{docs_link_end}."
+msgstr "管理您可以使用 GitRepo 作为 %{docs_link_start}OAuth provider%{docs_link_end}的实例的应用。"
+
+msgid "AdminArea|Sign up for the GitRepo Security Newsletter to get notified for security updates."
+msgstr "注册 GitRepo Security Newsletter 以获得安全更新通知。"
+
+msgid "AdminArea|Sign up for the GitRepo newsletter"
+msgstr "注册 GitRepo 通讯"
+
+msgid "AdminSettings|A Let's Encrypt account will be configured for this GitRepo instance using this email address. You will receive emails to warn of expiring certificates. %{link_start}Learn more.%{link_end}"
+msgstr "我们将为此GitRepo 实例使用此电子邮件地址配置一个Let's Encrypt账号。 您将收到电子邮件证书过期警告。 %{link_start}了解更多信息。%{link_end}"
+
+msgid "AdminSettings|Domain verification is an essential security measure for public GitRepo sites. Users are required to demonstrate they control a domain before it is enabled. %{link_start}Learn more.%{link_end}"
+msgstr "域名验证是公共 GitRepo 站点的基本安全措施。用户需要证明他们在启用域名之前拥有域名的所有权。%{link_start}了解更多。%{link_end}"
+
+msgid "AdminSettings|Set the maximum size of GitRepo Pages per project (0 for unlimited). %{link_start}Learn more.%{link_end}"
+msgstr "设置每个项目的GitRepo Pages的最大大小 （0表示无限制）。%{link_start}了解更多信息。%{link_end}"
+
+msgid "After the export is complete, download the data file from a notification email or from this page. You can then import the data file from the %{strong_text_start}Create new group%{strong_text_end} page of another GitRepo instance."
+msgstr "导出完成后，从通知电子邮件或此页面下载数据文件。 然后您可以从另一个 GitRepo 实例的 %{strong_text_start}创建新群组%{strong_text_end} 页面导入数据文件。"
+
+msgid "All GitRepo"
+msgstr "整个GitRepo"
+
+msgid "All paths are relative to the GitRepo URL. Do not include %{relative_url_link_start}relative URLs%{relative_url_link_end}."
+msgstr "所有路径都相对于 GitRepo URL。请不要包含%{relative_url_link_start}相对 URL%{relative_url_link_end}。"
+
+msgid "All users must accept the Terms of Service and Privacy Policy to access GitRepo"
+msgstr "所有用户必须接受服务条款和隐私政策才能访问 GitRepo"
+
+msgid "Allow users to register any application to use GitRepo as an OAuth provider"
+msgstr "允许用户注册任何应用程序，使用 GitRepo 作为 OAuth 提供者"
+
+msgid "Amazon EKS integration allows you to provision EKS clusters from GitRepo."
+msgstr "Amazon EKS集成允许您从GitRepo管理EKS集群。"
+
+msgid "An Enterprise User GitRepo account has been created for you by your organization:"
+msgstr "您的组织已经为您创建了企业 GitRepo 账号："
+
+msgid "An administrator changed the password for your GitRepo account on %{link_to}."
+msgstr "管理员修改了您在%{link_to}上的GitRepo帐户密码。"
+
+msgid "An application called %{link_to_client} is requesting access to your GitRepo account."
+msgstr "应用%{link_to_client}请求访问您的 GitRepo 帐户。"
+
+msgid "Are you sure? The device will be signed out of GitRepo and all remember me tokens revoked."
+msgstr "您确定吗？该设备将从GitRepo中注销，所有“记住我”的令牌均被撤销。"
+
+msgid "Branch %{branch_name} was created. To set up auto deploy, choose a GitRepo CI Yaml template and commit your changes. %{link_to_autodeploy_doc}"
+msgstr "已创建分支 %{branch_name}。如需设置自动部署，请选择合适的 GitRepo CI Yaml模板并提交更改。%{link_to_autodeploy_doc}"
+
+msgid "CICD|Unprotected branches will not have access to the cache from protected branches."
+msgstr "非保护分支无法访问保护分支的缓存。"
+
+msgid "ClusterIntegration|Allow GitRepo to manage namespaces and service accounts for this cluster."
+msgstr "允许GitRepo管理此集群的命名空间和服务账户。"
+
+msgid "ClusterIntegration|Allows GitRepo to query a specifically configured in-cluster Elasticsearch for pod logs."
+msgstr "允许 GitRepo 查询特定配置的集群内建 Elasticsearch，以获取 pod 日志。"
+
+msgid "ClusterIntegration|Allows GitRepo to query a specifically configured in-cluster Prometheus for metrics."
+msgstr "允许 GitRepo 查询特定配置的集群内建 Prometheus，以获取指标。"
+
+msgid "ClusterIntegration|GitRepo-managed cluster"
+msgstr "GitRepo管理的集群"
+
+msgid "ClusterIntegration|Integrations allow you to use applications installed in your cluster as part of your GitRepo workflow."
+msgstr "集成允许您使用安装在集群中的应用程序作为 GitRepo 工作流程的一部分。"
+
+msgid "ClusterIntegration|This is necessary to clear existing environment-namespace associations from clusters previously managed by GitRepo."
+msgstr "这是清除之前由GitRepo管理的集群中环境与命名空间的关联所必需的。"
+
+msgid "Compare GitRepo editions"
+msgstr "比较 GitRepo 版本"
+
+msgid "Configure GitRepo"
+msgstr "配置 GitRepo"
+
+msgid "Configure GitRepo runners to start using the Web Terminal. %{helpStart}Learn more.%{helpEnd}"
+msgstr "配置 GitRepo Runner 以开始使用Web终端。 %{helpStart}了解更多。%{helpEnd}"
+
+msgid "Container registry is not enabled on this GitRepo instance. Ask an administrator to enable it in order for Auto DevOps to work."
+msgstr "此GitRepo实例上尚未启用容器镜像库。请通知管理员启用以便Auto DevOps能够正常工作。"
+
+msgid "Contribute to GitRepo"
+msgstr "为 GitRepo 提交贡献"
+
+msgid "Control how the GitRepo Package Registry functions."
+msgstr "控制 GitRepo 软件包仓库是如何运作的。"
+
+msgid "Control whether to display customer experience improvement content and third-party offers in GitRepo."
+msgstr "控制是否在 GitRepo 中显示客户体验改进内容和第三方优惠。"
+
+msgid "Customize how FogBugz email addresses and usernames are imported into GitRepo. In the next step, you'll be able to select the projects you want to import."
+msgstr "自定义如何将FogBugz电子邮件地址和用户名导入GitRepo。下一步将选择要导入的项目。"
+
+msgid "Deploying to AWS is easy with GitRepo"
+msgstr "使用GitRepo轻松部署到 AWS"
+
+msgid "Embed an image of your existing Jaeger server in GitRepo."
+msgstr "在 GitRepo 中嵌入现有 Jaeger 服务器的图像。"
+
+msgid "Enable container expiration and retention policies for projects created earlier than GitRepo 12.7."
+msgstr "为创建于早于GitRepo 12.7版本的项目启用容器过期和保留策略。"
+
+msgid "Enhance security by storing service account keys in secret managers - learn more about %{docLinkStart}secret management with GitRepo%{docLinkEnd}"
+msgstr "通过将服务帐户密钥存储在 secret 管理器中来增强安全性 - 了解更多关于 %{docLinkStart}使用 GitRepo%{docLinkEnd} 进行 secret 管理的信息"
+
+msgid "Ensure connectivity is available from the GitRepo server to the Prometheus server"
+msgstr "确保从GitRepo服务器到Prometheus服务器的连接"
+
+msgid "Environment variables on this GitRepo instance are configured to be %{link_start}protected%{link_end} by default."
+msgstr "此GitRepo实例上的环境变量被默认配置为%{link_start}受保护%{link_end}."
+
+msgid "Explore GitRepo"
+msgstr "探索GitRepo"
+
+msgid "Export this project with all its related data in order to move it to a new GitRepo instance. When the exported file is ready, you can download it from this page or from the download link in the email notification you will receive. You can then import it when creating a new project. %{link_start}Learn more.%{link_end}"
+msgstr "导出此项目及其所有相关数据，以便将其移动到新的 GitRepo 实例。导出的文件准备就绪后，您可以从此页面或从您将收到的电子邮件通知中的下载链接下载它。然后，您可以在创建新项目时将其导入。 %{link_start}了解更多。%{link_end}"
+
+msgid "Generate group access tokens scoped to this group for your applications that need access to the GitRepo API."
+msgstr "为需要访问 GitRepo API 的应用程序，生成范围在此群组内的群组访问令牌。"
+
+msgid "Generate project access tokens scoped to this project for your applications that need access to the GitRepo API."
+msgstr "为您需要访问GitRepo API的应用程序生成项目访问令牌。"
+
+msgid "GitRepo"
+msgstr "GitRepo"
+
+msgid "GitRepo / Unsubscribe"
+msgstr "取消订阅"
+
+msgid "GitRepo API"
+msgstr "GitRepo API"
+
+msgid "GitRepo Import"
+msgstr "GitRepo导入"
+
+msgid "GitRepo Issue"
+msgstr "GitRepo议题"
+
+msgid "GitRepo KAS"
+msgstr "GitRepo KAS"
+
+msgid "GitRepo Pages"
+msgstr "GitRepo Pages"
+
+msgid "GitRepo Shell"
+msgstr "GitRepo Shell"
+
+msgid "GitRepo Support Bot"
+msgstr "GitRepo支持机器人"
+
+msgid "GitRepo User"
+msgstr "GitRepo用户"
+
+msgid "GitRepo Workhorse"
+msgstr "GitRepo Workhorse"
+
+msgid "GitRepo and Google Cloud configuration seems to be incomplete. This probably can be fixed by your GitRepo administration team. You may share these logs with them:"
+msgstr "GitRepo 和 Google Cloud 配置似乎不完整。这可能需要由您的 GitRepo 管理团队解决，您可以与他们分享这些日志："
+
+msgid "GitRepo commit"
+msgstr "GitRepo提交"
+
+msgid "GitRepo events trigger webhooks. Use the request details of a webhook to help troubleshoot problems. %{link_start}How do I troubleshoot?%{link_end}"
+msgstr "GitRepo 事件触发 webhook。使用 webhook 请求的详细信息来帮助解决问题。%{link_start}如何排除故障？%{link_end}"
+
+msgid "GitRepo export"
+msgstr "GitRepo导出"
+
+msgid "GitRepo group: %{source_link}"
+msgstr "GitRepo 群组：%{source_link}"
+
+msgid "GitRepo is a complete DevOps platform, delivered as a single application, fundamentally changing the way%{br_tag}Development, Security, and Ops teams collaborate"
+msgstr "GitRepo是一个完整的DevOps平台，作为单个应用程序呈现，从根本上改变了%{br_tag}开发，安全和运维团队的协作方式"
+
+msgid "GitRepo is a single application for the entire software development lifecycle. From project planning and source code management to CI/CD, monitoring, and security."
+msgstr "GitRepo是服务于整个软件开发生命周期的单一应用程序。从项目规划和源码管理到CI/CD、监控和安全。"
+
+msgid "GitRepo is obtaining a Let's Encrypt SSL certificate for this domain. This process can take some time. Please try again later."
+msgstr "GitRepo正在为该域获取Let's Encrypt SSL证书。这个过程可能需要一些时间。请稍后再试。"
+
+msgid "GitRepo is open source software to collaborate on code."
+msgstr "GitRepo 是用于代码协作的开源软件。"
+
+msgid "GitRepo project export"
+msgstr "GitRepo项目导出"
+
+msgid "GitRepo username"
+msgstr "GitRepo用户名"
+
+msgid "GitRepo uses %{jaeger_link} to monitor distributed systems."
+msgstr "GitRepo可使用 %{jaeger_link}来监控分布式系统。"
+
+msgid "GitRepo uses %{linkStart}Sidekiq%{linkEnd} to process background jobs"
+msgstr "GitRepo 使用 %{linkStart}Sidekiq%{linkEnd} 处理后台作业"
+
+msgid "GitRepo will create a branch in your fork and start a merge request."
+msgstr "GitRepo 将在你的派生项目中创建分支并开始合并请求。"
+
+msgid "GitRepo.com"
+msgstr "GitRepo.com"
+
+msgid "GitRepo.com import"
+msgstr "从GitRepo.com导入"
+
+msgid "GitRepoPagesDomains|Retry"
+msgstr "重试"
+
+msgid "GitRepoPages|%{domain} is not verified. To learn how to verify ownership, visit your %{link_start}domain details%{link_end}."
+msgstr "%{domain}尚未验证。请访问%{link_start}域详细信息%{link_end}了解如何验证所有权。"
+
+msgid "GitRepoPages|Access pages"
+msgstr "访问页面"
+
+msgid "GitRepoPages|Are you sure?"
+msgstr "确定继续吗?"
+
+msgid "GitRepoPages|Certificate: %{subject}"
+msgstr "证书: %{subject}"
+
+msgid "GitRepoPages|Configure pages"
+msgstr "配置页面"
+
+msgid "GitRepoPages|Domains"
+msgstr "域"
+
+msgid "GitRepoPages|Edit"
+msgstr "编辑"
+
+msgid "GitRepoPages|Expired"
+msgstr "已过期"
+
+msgid "GitRepoPages|Force HTTPS (requires valid certificates)"
+msgstr "强制HTTPS (需要有效的证书)"
+
+msgid "GitRepoPages|New Domain"
+msgstr "新域名"
+
+msgid "GitRepoPages|Only project maintainers can remove pages"
+msgstr "只有项目维护者可以删除页面"
+
+msgid "GitRepoPages|Pages"
+msgstr "Pages"
+
+msgid "GitRepoPages|Remove"
+msgstr "删除"
+
+msgid "GitRepoPages|Remove pages"
+msgstr "删除页面"
+
+msgid "GitRepoPages|Removing pages will prevent them from being exposed to the outside world."
+msgstr "删除页面后外部将无法访问。"
+
+msgid "GitRepoPages|Save changes"
+msgstr "保存更改"
+
+msgid "GitRepoPages|Something went wrong while obtaining the Let's Encrypt certificate for %{domain}. To retry visit your %{link_start}domain details%{link_end}."
+msgstr "在获取域名%{domain}的Let's Encrypt证书时出错。如需重试，请访问您的%{link_start}域详细信息%{link_end}。"
+
+msgid "GitRepoPages|Support for domains and certificates is disabled. Ask your system's administrator to enable it."
+msgstr "域名和证书支持已被禁用。请系统管理员启用。"
+
+msgid "GitRepoPages|Unverified"
+msgstr "未验证"
+
+msgid "GitRepoPages|Verified"
+msgstr "已验证"
+
+msgid "GitRepoPages|When enabled, all attempts to visit your website through HTTP are automatically redirected to HTTPS using a response with status code 301. Requires a valid certificate for all domains. %{docs_link_start}Learn more.%{link_end}"
+msgstr "启用后，所有通过HTTP的访问尝试都会自动重定向到HTTPS，使用状态代码301。 需要对所有域名有效的证书。%{docs_link_start}了解更多信息。%{link_end}"
+
+msgid "GitRepoPages|When using Pages under the general domain of a GitRepo instance (%{pages_host}), you cannot use HTTPS with subdomains of subdomains. If your namespace or groupname contains a dot, it does not work. This is a limitation of the HTTP Over TLS protocol. HTTP pages work if you don't redirect HTTP to HTTPS. %{docs_link_start}Learn more.%{link_end}"
+msgstr "当在 GitRepo 实例 (%{pages_host})的一般域名下使用 Pages 时，您不能使用 HTTPS 与子域的子域名。 如果您的命名空间或群组名称包含一个点，该名称无效。这是一个 HTTP On TLS 协议的限制。 如果您不将 HTTP 重定向到 HTTPS ，HTTP 页面可以正常工作。 %{docs_link_start}了解更多信息。%{link_end}"
+
+msgid "GitRepoPages|With GitRepo Pages you can host your static website directly from your GitRepo repository. %{docs_link_start}Learn more.%{link_end}"
+msgstr "使用 GitRepo Pages，您可以直接从您的 GitRepo 仓库托管您的静态网站。%{docs_link_start}了解更多。%{link_end}"
+
+msgid "GitRepoPages|Your Pages site is not configured yet. See the %{docs_link_start}GitRepo Pages documentation%{link_end} to learn how to upload your static site and have GitRepo serve it. You can also take some inspiration from the %{samples_link_start}sample Pages projects%{link_end}."
+msgstr "您的Pages站点尚未配置。请参阅 %{docs_link_start}GitRepo Pages 文档%{link_end} 以了解如何上传您的静态站点并让 GitRepo 为其提供服务。您还可以从 %{samples_link_start}示例 Pages 项目%{link_end}获取一些灵感。"
+
+msgid "GitRepoPages|Your pages are served under:"
+msgstr "您的网页服务可通过以下地址访问:"
+
+msgid "Gitpod|The URL to your Gitpod instance configured to read your GitRepo projects, such as https://gitpod.example.com."
+msgstr "配置为读取 GitRepo 项目的 Gitpod 实例的 URL，例如 https://gitpod.example.com。"
+
+msgid "Gitpod|To use the integration, each user must also enable Gitpod on their GitRepo account. %{link_start}How do I enable it?%{link_end} "
+msgstr "要使用集成，每个用户还必须在其 GitRepo 账号上启用 Gitpod。 %{link_start}如何启用它？%{link_end} "
+
+msgid "GlobalSearch|Search GitRepo"
+msgstr "搜索 GitRepo"
+
+msgid "GroupsNew|Create this in the %{pat_link_start}user settings%{pat_link_end} of the source GitRepo instance. For %{short_living_link_start}security reasons%{short_living_link_end}, use a short expiration date when creating the token."
+msgstr "在源实例的 %{pat_link_start}用户设置%{pat_link_end} 中创建。出于 %{short_living_link_start}安全原因%{short_living_link_end}，在创建令牌时使用较短的到期日期。"
+
+msgid "GroupsNew|GitRepo source URL"
+msgstr "GitRepo源URL"
+
+msgid "GroupsNew|Import groups from another instance of GitRepo"
+msgstr "从另一个GitRepo实例导入群组"
+
+msgid "GroupsNew|Please fill in GitRepo source URL."
+msgstr "请填写GitRepo源URL。"
+
+msgid "GroupsNew|Provide credentials for another instance of GitRepo to import your groups directly."
+msgstr "为另一个 GitRepo 实例提供凭据以直接导入您的群组。"
+
+msgid "GroupsNew|To import a group, navigate to the group settings for the GitRepo source instance, %{link_start}generate an export file%{link_end}, and upload it here."
+msgstr "要导入群组，请导航到 GitRepo 源实例的群组设置， %{link_start}生成导出文件%{link_end}，然后在此处上传。"
+
+msgid "I want to explore GitRepo to see if it’s worth switching to"
+msgstr "我想探索 GitRepo，看看是否值得切换到这里"
+
+msgid "I want to move my repository to GitRepo from somewhere else"
+msgstr "我想把我的仓库从其它地方移动到GitRepo"
+
+msgid "I want to use GitRepo CI with my existing repository"
+msgstr "我想在我的现有仓库上使用GitRepo CI"
+
+msgid "I'd like to receive updates about GitRepo via email"
+msgstr "我希望通过电子邮件接收GitRepo的更新"
+
+msgid "Import an exported GitRepo project"
+msgstr "导入一个从GitRepo导出的项目"
+
+msgid "Import projects from GitRepo.com"
+msgstr "从GitRepo.com导入项目"
+
+msgid "Include the name of the author of the issue, merge request or comment in the email body. By default, GitRepo overrides the email sender's name. Some email servers don't support that option."
+msgstr "在邮件正文中包括议题、合并请求或评论的作者名称。默认情况下，GitRepo会覆盖电子邮件发件人的名字。有些电子邮件服务器不支持这个选项。"
+
+msgid "Install GitRepo Runner and ensure it's running."
+msgstr "安装 GitRepo Runner 并确保其正在运行。"
+
+msgid "Integrations|GitRepo administrators can set up integrations that all groups and projects inherit and use by default. These integrations apply to all groups and projects that don't already use custom settings. You can override custom settings for a group or project if the settings are necessary at that level. Learn more about %{integrations_link_start}instance-level integration management%{link_end}."
+msgstr "GitRepo 管理员可以设置所有群组和项目默认继承和使用的集成， 这些集成应用于所有尚未使用自定义设置的组和项目， 如果需要设置，您可以覆盖一个组或项目的自定义设置。 了解更多关于 %{integrations_link_start}实例级集成管理%{link_end}。"
+
+msgid "Integrations|GitRepo administrators can set up integrations that all projects in a group inherit and use by default. These integrations apply to all projects that don't already use custom settings. You can override custom settings for a project if the settings are necessary at that level. Learn more about %{integrations_link_start}group-level integration management%{link_end}."
+msgstr "GitRepo 管理员可以设置一个群组中所有项目默认继承和使用的集成，这些集成应用于所有尚未使用自定义设置的项目， 如果项目需要设置，您可以覆盖自定义设置。 了解更多关于 %{integrations_link_start}群组级集成管理%{link_end}。"
+
+msgid "Integrations|Return to GitRepo for Jira"
+msgstr "返回GitRepo for Jira"
+
+msgid "InviteEmail|Join your team on GitRepo! %{inviter} invited you to %{project_or_group_name}"
+msgstr "加入您的 GitRepo 团队！ %{inviter} 邀请您加入 %{project_or_group_name}"
+
+msgid "InviteEmail|Join your team on GitRepo! You are invited to %{project_or_group_name}"
+msgstr "加入您的 GitRepo 团队！您被邀请加入 %{project_or_group_name}"
+
+msgid "InviteEmail|Projects are used to host and collaborate on code, track issues, and continuously build, test, and deploy your app with built-in GitRepo CI/CD."
+msgstr "项目用于托管和协作代码，跟踪议题，以及使用内置的GitRepo CI/CD持续构建、测试和部署您的应用程序。"
+
+msgid "Jira-GitRepo user mapping template"
+msgstr "Jira-GitRepo用户映射模板"
+
+msgid "JiraService|%{jira_docs_link_start}Enable the Jira integration%{jira_docs_link_end} to view your Jira issues in GitRepo."
+msgstr "%{jira_docs_link_start}启用Jira集成%{jira_docs_link_end}以在GitRepo中查看您的Jira议题。"
+
+msgid "Jobs|Jobs are the building blocks of a GitRepo CI/CD pipeline. Each job has a specific task, like testing code. To set up jobs in a CI/CD pipeline, add a CI/CD configuration file to your project."
+msgstr "作业是GitRepo CI/CD流水线的基本组成部分。每个作业都有一个特定的任务，例如测试代码。 若要在CI/CD流水线中设置作业，请在您的项目中添加一个CI/CD配置文件。"
+
+msgid "Learn GitRepo"
+msgstr "学习GitRepo"
+
+msgid "Learn how to %{no_packages_link_start}publish and share your packages%{no_packages_link_end} with GitRepo."
+msgstr "了解如何使用GitRepo%{no_packages_link_start}发布和共享您的包%{no_packages_link_end}。"
+
+msgid "Learn more about GitRepo"
+msgstr "进一步了解 GitRepo"
+
+msgid "Learn more about adding certificates to your project by following the %{docs_link_start}documentation on GitRepo Pages%{docs_link_end}."
+msgstr "通过%{docs_link_start}GitRepo Pages上的文档%{docs_link_end}了解更多关于向项目添加证书的信息。"
+
+msgid "Let's Encrypt is a free, automated, and open certificate authority (CA) that gives digital certificates in order to enable HTTPS (SSL/TLS) for websites. Learn more about Let's Encrypt configuration by following the %{docs_link_start}documentation on GitRepo Pages%{docs_link_end}."
+msgstr "Let's Encrypt是一个免费、自动化和开放的证书授权(CA)机构。它可以提供网站启用HTTPS (SSL/TLS)所需的数字证书。通过%{docs_link_start}GitRepo Pages上的文档%{docs_link_end}来了解Let's Encrypt配置的更多信息。"
+
+msgid "Link Sentry to GitRepo to discover and view the errors your application generates."
+msgstr "将 Sentry 连接到 GitRepo 以发现和查看您的应用程序生成的错误。"
+
+msgid "Link to go to GitRepo pipeline documentation"
+msgstr "链接以转到GitLa流水线文档"
+
+msgid "Loading the GitRepo IDE..."
+msgstr "加载GitRepo IDE..."
+
+msgid "LoggedOutMarketingHeader|About GitRepo"
+msgstr "关于 GitRepo"
+
+msgid "LoggedOutMarketingHeader|Explore GitRepo"
+msgstr "浏览 GitRepo"
+
+msgid "LoggedOutMarketingHeader|GitRepo Learn"
+msgstr "GitRepo 学习"
+
+msgid "LoggedOutMarketingHeader|GitRepo docs"
+msgstr "GitRepo 文档"
+
+msgid "LoggedOutMarketingHeader|GitRepo: the DevOps platform"
+msgstr "GitRepo：DevOps 平台"
+
+msgid "LoggedOutMarketingHeader|How GitRepo compares"
+msgstr "与同类产品相比"
+
+msgid "LoggedOutMarketingHeader|Install GitRepo"
+msgstr "安装 GitRepo"
+
+msgid "Make adjustments to how your GitRepo instance is set up."
+msgstr "调整您 GitRepo 实例的设置方式。"
+
+msgid "Manage"
+msgstr "管理"
+
+msgid "Manage applications that can use GitRepo as an OAuth provider, and applications that you've authorized to use your account."
+msgstr "管理可以将GitRepo用作OAuth提供程序的应用程序，以及您已授权使用您的帐户的应用程序。"
+
+msgid "Manage applications that use GitRepo as an OAuth provider."
+msgstr "管理使用 GitRepo 作为 OAuth 提供程序的应用程序。"
+
+msgid "Map a FogBugz account ID to a GitRepo user"
+msgstr "将FogBugz帐户ID映射为GitRepo用户"
+
+msgid "Mirror settings are only available to GitRepo administrators."
+msgstr "镜像设置仅GitRepo管理员可用。"
+
+msgid "Monitor the health and performance of GitRepo with Prometheus."
+msgstr "用Prometheus监控 GitRepo 的健康和性能。"
+
+msgid "Note that pushing to GitRepo requires write access to this repository."
+msgstr "请注意，推送到GitRepo需要对此仓库的写权限。"
+
+msgid "Note: Consider asking your GitRepo administrator to configure %{github_integration_link}, which will allow login via GitHub and allow importing repositories without generating a Personal Access Token."
+msgstr "提示：如GitRepo管理员配置 %{github_integration_link}，将允许通过GitHub登录并允许导入Github代码仓库而不需要个人访问令牌。"
+
+msgid "Now, personalize your GitRepo experience"
+msgstr "现在，个性化您的 GitRepo 体验"
+
+msgid "One or more of your %{provider} projects cannot be imported into GitRepo directly because they use Subversion or Mercurial for version control, rather than Git."
+msgstr "您的一个或多个%{provider}项目无法直接导入GitRepo，因为它们使用Subversion或Mercurial进行版本控制，而不是Git。"
+
+msgid "Only allow anyone to register for accounts on GitRepo instances that you intend to be used by anyone. Allowing anyone to register makes GitRepo instances more vulnerable."
+msgstr "只允许任何人在您打算被任何人使用的 GitRepo 实例上注册帐户。允许任何人注册会使 GitRepo 实例更容易受到攻击。"
+
+msgid "Optionally, you can %{link_to_customize} how FogBugz email addresses and usernames are imported into GitRepo."
+msgstr "您可以选择 %{link_to_customize} FogBugz的电子邮件地址和用户名如何被导入到GitRepo。"
+
+msgid "OutdatedBrowser|GitRepo may not work properly, because you are using an outdated web browser."
+msgstr "GitRepo可能无法正常工作，因为您正在使用过时的浏览器。"
+
+msgid "Perform common operations on GitRepo project"
+msgstr "在GitRepo项目上执行常见操作"
+
+msgid "Pipelines|This GitRepo CI configuration is invalid:"
+msgstr "此GitRepo CI配置无效："
+
+msgid "Pipelines|This GitRepo CI configuration is valid."
+msgstr "此GitRepo CI配置有效。"
+
+msgid "Pipelines|Validating GitRepo CI configuration…"
+msgstr "验证GitRepo CI配置中…"
+
+msgid "Please contact your GitRepo administrator if you think this is an error."
+msgstr "如果您认为这是一个错误，请联系您的GitRepo 管理员。"
+
+msgid "Please note that this application is not provided by GitRepo and you should verify its authenticity before allowing access."
+msgstr "请注意，GitRepo不提供此应用程序，您应该在允许访问之前验证其真实性。"
+
+msgid "Point to any links you like: documentation, built binaries, or other related materials. These can be internal or external links from your GitRepo instance. Each URL and link title must be unique."
+msgstr "指向您喜欢的任何链接：文档、构建的二进制文件或其他相关材料。这些可以是来自 GitRepo 实例的内部或外部链接。每个 URL 和链接标题必须是唯一的。"
+
+msgid "Profiles|GitRepo is unable to verify your identity automatically. For security purposes, you must set a password by %{openingTag}resetting your password%{closingTag} to delete your account."
+msgstr "GitRepo 无法自动验证您的身份。为了安全起见，您必须通过 %{openingTag}重置您的密码%{closingTag} 进行密码设置来删除您的账号。"
+
+msgid "ProjectService|Perform common operations on GitRepo project: %{project_name}"
+msgstr "在GitRepo项目上执行常见操作: %{project_name}"
+
+msgid "ProjectSettings|All threads must be resolved"
+msgstr "必须解决所有讨论"
+
+msgid "ProjectSettings|Automatically resolve merge request diff threads when they become outdated"
+msgstr "自动解决合并请求中已过时的差异讨论"
+
+msgid "ProjectSettings|How do they differ?"
+msgstr "这些方式有何区别？"
+
+msgid "Projects are where you store your code, access issues, wiki and other features of GitRepo."
+msgstr "项目是您存储您的代码、访问议题、wiki 和其它功能的地方。"
+
+msgid "PrometheusService|Configure GitRepo to query a Prometheus installed in one of your clusters."
+msgstr "配置 GitRepo 以查询安装在您的集群之一中的 Prometheus。"
+
+msgid "Push the target branch up to GitRepo."
+msgstr "将目标分支推送到 GitRepo。"
+
+msgid "Read more about GitRepo at %{link_to_promo}."
+msgstr "在%{link_to_promo}上阅读更多关于 GitRepo 的信息。"
+
+msgid "Receive any notifications from GitRepo."
+msgstr "接收来自 GitRepo 的任何通知。"
+
+msgid "Requires your primary GitRepo email address."
+msgstr "需要您的主GitRepo电子邮件地址。"
+
+msgid "Restart GitRepo to apply changes."
+msgstr "重启 GitRepo 以应用更改。"
+
+msgid "Runners are processes that pick up and execute CI/CD jobs for GitRepo."
+msgstr "Runner用于接收和执行GitRepo的CI/CD作业的进程。"
+
+msgid "SSH host keys are not available on this system. Please use %{ssh_keyscan} command or contact your GitRepo administrator for more information."
+msgstr "SSH主机密钥在此系统上不可用。请使用%{ssh_keyscan}命令或与您的GitRepo管理员联系以获取更多信息。"
+
+msgid "SSH keys allow you to establish a secure connection between your computer and GitRepo."
+msgstr "SSH密钥用于在您的电脑和GitRepo建立安全连接。"
+
+msgid "Search GitRepo"
+msgstr "搜索 GitRepo"
+
+msgid "See the affected projects in the GitRepo admin panel"
+msgstr "查看 GitRepo 管理面板中的受影响项目"
+
+msgid "Selecting a GitRepo user will add a link to the GitRepo user in the descriptions of issues and comments (e.g. \"By %{link_open}@johnsmith%{link_close}\"). It will also associate and/or assign these issues and comments with the selected user."
+msgstr "选择GitRepo用户将在议题和评论的描述中加入指向该GitRepo用户的链接(例如“由%{link_open}@johnsmith%{link_close}”)。它还将与所选用户关联和/或分配这些议题和评论。"
+
+msgid "Service Accounts keys authorize GitRepo to deploy your Google Cloud project"
+msgstr "服务帐户密钥授权 GitRepo 部署您的 Google Cloud 项目"
+
+msgid "Service Desk allows people to create issues in your GitRepo instance without their own user account. It provides a unique email address for end users to create issues in a project. Replies can be sent either through the GitRepo interface or by email. End users only see threads through email."
+msgstr "服务台允许人们在没有自己的用户账号的情况下在您的 GitRepo 实例中创建议题。它为最终用户在项目中创建议题提供了一个唯一的电子邮件地址。回复可以通过 GitRepo 界面或通过电子邮件发送。最终用户只能通过电子邮件查看主题。"
+
+msgid "ServiceDesk|Use Service Desk to connect with your users and offer customer support through email right inside GitRepo"
+msgstr "使用 Service Desk 与您的用户联系并在 GitRepo 内通过电子邮件提供客户支持"
+
+msgid "Sign in to GitRepo"
+msgstr "登录到GitRepo"
+
+msgid "SignUp|By clicking %{button_text}, I agree that I have read and accepted the GitRepo %{link_start}Terms of Use and Privacy Policy%{link_end}"
+msgstr "点击 %{button_text}，我同意我已阅读并接受 GitRepo %{link_start}使用条款和隐私政策%{link_end}"
+
+msgid "Signed in to GitRepo"
+msgstr "已登录到 GitRepo"
+
+msgid "Signed in to GitRepo as %{user_link}"
+msgstr "以%{user_link}身份登录到 GitRepo"
+
+msgid "Someone, hopefully you, has requested to reset the password for your GitRepo account on %{link_to_gitlab}."
+msgstr "有人（希望是您）要求在 %{link_to_gitlab}上重置您的 GitRepo 账号的密码。"
+
+msgid "SourcegraphAdmin|Configure the URL to a Sourcegraph instance which can read your GitRepo projects."
+msgstr "配置可读取GitRepo项目的Sourcegraph实例网址。"
+
+msgid "Switch to GitRepo Next"
+msgstr "切换到GitRepo 预览版"
+
+msgid "Take a look at the documentation to discover all of GitRepo’s capabilities."
+msgstr "查看文档，发现 GitRepo 的所有功能。"
+
+msgid "Thanks for signing up to GitRepo!"
+msgstr "感谢您注册 GitRepo！"
+
+msgid "The API key used by GitRepo for accessing the Spam Check service endpoint."
+msgstr "用于访问垃圾邮件检查服务端点的 API 密钥."
+
+msgid "The GitRepo user to which the Jira user %{jiraDisplayName} will be mapped"
+msgstr "Jira用户%{jiraDisplayName}将映射到的GitRepo用户"
+
+msgid "The number of changes to fetch from GitRepo when cloning a repository. Lower values can speed up pipeline execution. Set to %{code_open}0%{code_close} or blank to fetch all branches and tags for each job"
+msgstr "克隆仓库时要从 GitRepo 获取的更改数量，较低的值可以加速流水线执行。 设置为 %{code_open}0%{code_close} 或空白以获取每个作业的所有分支和标签"
+
+msgid "The password for your GitRepo account on %{link_to_gitlab} has successfully been changed."
+msgstr "您在 %{link_to_gitlab} 的 GitRepo 帐户密码已成功更改。"
+
+msgid "The same shared runner executes code from multiple projects, unless you configure autoscaling with %{link} set to 1 (which it is on GitRepo.com)."
+msgstr "同一个共享runner可执行多个项目的代码，除非您配置了自动伸缩，将%{link}设置为1 (GitRepo.com 上的设置)。"
+
+msgid "The user map is a mapping of the FogBugz users that participated on your projects to the way their email address and usernames will be imported into GitRepo. You can change this by populating the table below."
+msgstr "用户映射是参与项目的 FogBugz 用户的电子邮件地址和用户名将被导入 GitRepo 的方式。您可以通过以下表格来修改映射关系。"
+
+msgid "These runners are shared across this GitRepo instance."
+msgstr "这些Runner在此 GitRepo 实例中共享。"
+
+msgid "This GitRepo instance does not provide any shared runners yet. Instance administrators can register shared runners in the admin area."
+msgstr "此 GitRepo 实例尚未提供任何共享 Runner，实例管理员可以在管理中心注册共享Runner。"
+
+msgid "This is a self-managed instance of GitRepo."
+msgstr "这是GitRepo的自管理实例。"
+
+msgid "This is an experimental feature developed by GitRepo Incubation Engineering."
+msgstr "这是 GitRepo Incubation Engineering 开发的一项实验性功能。"
+
+msgid "To GitRepo"
+msgstr "GitRepo目标路径"
+
+msgid "To connect GitHub repositories, you first need to authorize GitRepo to access the list of your GitHub repositories."
+msgstr "要连接GitHub仓库，首先需要授权GitRepo访问您的GitHub仓库列表。"
+
+msgid "To help improve GitRepo, we would like to periodically %{docs_link}. This can be changed at any time in %{settings_link}."
+msgstr "为了帮助改进GitRepo，我们会定期%{docs_link}。您可以随时通过%{settings_link}更改设置。"
+
+msgid "To move or copy an entire GitRepo project from another GitRepo installation to this one, navigate to the original project's settings page, generate an export file, and upload it here."
+msgstr "如需将整个GitRepo项目从另一个GitRepo服务器移动或复制到此服务器，请访问原项目的设置页面，生成导出文件，然后在此处上载。"
+
+msgid "To reactivate your account, %{gitlab_link_start}sign in to GitRepo.%{link_end}"
+msgstr "要重新激活您的帐户， %{gitlab_link_start}登录到 GitRepo。%{link_end}"
+
+msgid "Toggle GitRepo Next"
+msgstr "切换GitRepo Next"
+
+msgid "Try out GitRepo Pipelines"
+msgstr "试用 GitRepo 流水线"
+
+msgid "Two-factor authentication has been disabled for your GitRepo account."
+msgstr "您的帐户已禁用双重验证"
+
+msgid "Unfortunately, your email message to GitRepo could not be processed."
+msgstr "很遗憾，您发送给GitRepo的电子邮件无法处理。"
+
+msgid "Use GitRepo Runner in AWS"
+msgstr "在 AWS 中使用 GitRepo Runner"
+
+msgid "Use an AWS CloudFormation Template (CFT) to install and configure GitRepo Runner in AWS."
+msgstr "使用 AWS CloudFormation 模板 (CFT) 在 AWS 中安装和配置 GitRepo Runner。"
+
+msgid "Used by more than 100,000 organizations, GitRepo is the most popular solution to manage git repositories on-premises."
+msgstr "我们被超过 100,000 个组织使用，是管理本地 git 存储库的最受欢迎的解决方案。"
+
+msgid "UserProfile|Snippets in GitRepo can either be private, internal, or public."
+msgstr "GitRepo 中的代码片段可以是私有的、内部或公开。"
+
+msgid "Users can launch a development environment from a GitRepo browser tab when the %{linkStart}Gitpod%{linkEnd} integration is enabled."
+msgstr "%{linkStart}Gitpod%{linkEnd} 集成后，用户可以从 GitRepo 浏览器选项卡启动开发环境。"
+
+msgid "Uses GitRepo as a lightweight alternative to Sentry."
+msgstr "使用 GitRepo 作为 Sentry 的轻量级替代品。"
+
+msgid "Validate your GitRepo CI configuration"
+msgstr "验证您的GitRepo CI配置"
+
+msgid "Validate your GitRepo CI configuration file"
+msgstr "验证您的GitRepo CI配置文件"
+
+msgid "Various settings that affect GitRepo performance."
+msgstr "影响GitRepo性能相关设置。"
+
+msgid "VersionCheck|Your GitRepo Version"
+msgstr "您的 GitRepo 版本"
+
+msgid "View it on GitRepo"
+msgstr "使用GitRepo查看"
+
+msgid "We will notify %{inviter} that you declined their invitation to join GitRepo. You will stop receiving reminders."
+msgstr "我们会通知%{inviter} ，您拒绝了注册GitRepo的邀请。您将不会继续收到提醒。"
+
+msgid "Welcome to GitRepo"
+msgstr "欢迎来到GitRepo"
+
+msgid "Welcome to GitRepo,%{br_tag}%{name}!"
+msgstr "欢迎使用 GitRepo，%{br_tag}%{name}！"
+
+msgid "WikiEmpty|You've enabled the Confluence Workspace integration. Your wiki will be viewable directly within Confluence. We are hard at work integrating Confluence more seamlessly into GitRepo. If you'd like to stay up to date, follow our %{wiki_confluence_epic_link_start}Confluence epic%{wiki_confluence_epic_link_end}."
+msgstr "您已启用Confluence Workspace集成。您的Wiki将可直接在Confluence中查看。我们正在努力将Confluence更无缝地集成到GitRepo中。如果您想了解最新信息，请关注我们的%{wiki_confluence_epic_link_start}Confluence史诗%{wiki_confluence_epic_link_end}。"
+
+msgid "You are an admin, which means granting access to %{client_name} will allow them to interact with GitRepo as an admin as well. Proceed with caution."
+msgstr "您是管理员，这意味着赋予%{client_name}权限将允许他们作为管理员来对GitRepo进行操作。请谨慎行事。"
+
+msgid "You are on a read-only GitRepo instance."
+msgstr "当前正在访问只读 GitRepo 实例。"
+
+msgid "You are receiving this message because you are a GitRepo administrator for %{url}."
+msgstr "您收到此消息是因为您是 %{url} 的GitRepo管理员。"
+
+msgid "You can %{gitlabLinkStart}resolve conflicts on GitRepo%{gitlabLinkEnd} or %{resolveLocallyStart}resolve it locally%{resolveLocallyEnd}."
+msgstr "您可以%{gitlabLinkStart}在 GitRepo 上解决冲突%{gitlabLinkEnd} 或 %{resolveLocallyStart}本地解决%{resolveLocallyEnd}。"
+
+msgid "You can enable Registration Features because Service Ping is enabled. To continue using Registration Features in the future, you will also need to register with GitRepo via a new cloud licensing service."
+msgstr "您可以启用注册功能，因为服务 Ping 已启用。要在未来继续使用注册功能，您还需要通过新的云许可服务向 GitRepo 注册。"
+
+msgid "Your DevOps Reports give an overview of how you are using GitRepo from a feature perspective. Use them to view how you compare with other organizations, and how your teams compare against each other."
+msgstr "您的 DevOps 报告从功能角度概述了您如何使用 GitRepo。使用它们来查看您与其他组织的比较情况，以及您的团队之间的比较情况。"
+
+msgid "Your GitRepo account has been locked due to an excessive number of unsuccessful sign in attempts. You can wait for your account to automatically unlock in %{duration} or you can click the link below to unlock now."
+msgstr "由于大量不成功的登录尝试，您的 GitRepo 帐户已被锁定。您的帐户将在 %{duration} 自动解锁，或者您可以单击下面的链接立即解锁。"
+
+msgid "Your GitRepo account request has been approved!"
+msgstr "您的GitRepo帐户创建请求已被批准！"
+
+msgid "Your device is not compatible with GitRepo. Please try another device"
+msgstr "您的设备与GitRepo不兼容。请尝试其他设备"
+
+msgid "Your device was successfully set up! Give it a name and register it with the GitRepo server."
+msgstr "您的设备已成功设置！请给它命名并将其注册到GitRepo服务器。"
+
+msgid "view it on GitRepo"
+msgstr "使用GitRepo查看"

@@ -108,7 +108,8 @@ module Gitlab
     end
 
     def with_user_locale(user, &block)
-      with_locale(user&.preferred_language, &block)
+      # Use Chinese for anonymous pages while preserving each user's language preference.
+      with_locale(user&.preferred_language || 'zh_CN', &block)
     end
 
     def with_default_locale(&block)

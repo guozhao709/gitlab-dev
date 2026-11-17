@@ -45959,3 +45959,741 @@ msgstr ""
 
 msgid "✔"
 msgstr ""
+
+msgid "%{deployLinkStart}Use a template to deploy to ECS%{deployLinkEnd}, or use a docker image to %{commandsLinkStart}run AWS commands in GitRepo CI/CD%{commandsLinkEnd}."
+msgstr ""
+
+msgid "%{integrations_link_start}Integrations%{link_end} enable you to make third-party applications part of your GitRepo workflow. If the available integrations don't meet your needs, consider using a %{webhooks_link_start}webhook%{link_end}."
+msgstr ""
+
+msgid "%{project_path} is a project that you can use to add a README to your GitRepo profile. Create a public project and initialize the repository with a README to get started. %{help_link_start}Learn more.%{help_link_end}"
+msgstr ""
+
+msgid "%{username} has asked for a GitRepo account on your instance %{host}:"
+msgstr ""
+
+msgid "403|Please contact your GitRepo administrator to get permission."
+msgstr ""
+
+msgid "404|Please contact your GitRepo administrator if you think this is a mistake."
+msgstr ""
+
+msgid "A new email address has been added to your GitRepo account: %{email}"
+msgstr ""
+
+msgid "A project’s repository name defines its URL (the one you use to access the project via a browser) and its place on the file disk where GitRepo is installed. %{link_start}Learn more.%{link_end}"
+msgstr ""
+
+msgid "About GitRepo"
+msgstr ""
+
+msgid "AccessTokens|You can generate a personal access token for each application you use that needs access to the GitRepo API."
+msgstr ""
+
+msgid "Add %{linkStart}assets%{linkEnd} to your Release. GitRepo automatically includes read-only assets, like source code and release evidence."
+msgstr ""
+
+msgid "Add a GPG key for secure access to GitRepo. %{help_link_start}Learn more.%{help_link_end}"
+msgstr ""
+
+msgid "Add a Terms of Service agreement and Privacy Policy for users of this GitRepo instance."
+msgstr ""
+
+msgid "Add a homepage to your wiki that contains information about your project and GitRepo will display it here instead of this message."
+msgstr ""
+
+msgid "Add an SSH key for secure access to GitRepo. %{help_link_start}Learn more.%{help_link_end}"
+msgstr ""
+
+msgid "Add your team members and others to GitRepo."
+msgstr ""
+
+msgid "Adding new applications is disabled in your GitRepo instance. Please contact your GitRepo administrator to get the permission"
+msgstr ""
+
+msgid "Adjust how frequently the GitRepo UI polls for updates."
+msgstr ""
+
+msgid "AdminArea|Get security updates from GitRepo and stay up to date"
+msgstr ""
+
+msgid "AdminArea|Manage applications for your instance that can use GitRepo as an %{docs_link_start}OAuth provider%{docs_link_end}."
+msgstr ""
+
+msgid "AdminArea|Sign up for the GitRepo Security Newsletter to get notified for security updates."
+msgstr ""
+
+msgid "AdminArea|Sign up for the GitRepo newsletter"
+msgstr ""
+
+msgid "AdminSettings|A Let's Encrypt account will be configured for this GitRepo instance using this email address. You will receive emails to warn of expiring certificates. %{link_start}Learn more.%{link_end}"
+msgstr ""
+
+msgid "AdminSettings|Domain verification is an essential security measure for public GitRepo sites. Users are required to demonstrate they control a domain before it is enabled. %{link_start}Learn more.%{link_end}"
+msgstr ""
+
+msgid "AdminSettings|Set the maximum size of GitRepo Pages per project (0 for unlimited). %{link_start}Learn more.%{link_end}"
+msgstr ""
+
+msgid "After the export is complete, download the data file from a notification email or from this page. You can then import the data file from the %{strong_text_start}Create new group%{strong_text_end} page of another GitRepo instance."
+msgstr ""
+
+msgid "All GitRepo"
+msgstr ""
+
+msgid "All paths are relative to the GitRepo URL. Do not include %{relative_url_link_start}relative URLs%{relative_url_link_end}."
+msgstr ""
+
+msgid "All users must accept the Terms of Service and Privacy Policy to access GitRepo"
+msgstr ""
+
+msgid "Allow users to register any application to use GitRepo as an OAuth provider"
+msgstr ""
+
+msgid "Amazon EKS integration allows you to provision EKS clusters from GitRepo."
+msgstr ""
+
+msgid "An Enterprise User GitRepo account has been created for you by your organization:"
+msgstr ""
+
+msgid "An administrator changed the password for your GitRepo account on %{link_to}."
+msgstr ""
+
+msgid "An application called %{link_to_client} is requesting access to your GitRepo account."
+msgstr ""
+
+msgid "Are you sure? The device will be signed out of GitRepo and all remember me tokens revoked."
+msgstr ""
+
+msgid "Branch %{branch_name} was created. To set up auto deploy, choose a GitRepo CI Yaml template and commit your changes. %{link_to_autodeploy_doc}"
+msgstr ""
+
+msgid "ClusterIntegration|Allow GitRepo to manage namespaces and service accounts for this cluster."
+msgstr ""
+
+msgid "ClusterIntegration|Allows GitRepo to query a specifically configured in-cluster Elasticsearch for pod logs."
+msgstr ""
+
+msgid "ClusterIntegration|Allows GitRepo to query a specifically configured in-cluster Prometheus for metrics."
+msgstr ""
+
+msgid "ClusterIntegration|GitRepo-managed cluster"
+msgstr ""
+
+msgid "ClusterIntegration|Integrations allow you to use applications installed in your cluster as part of your GitRepo workflow."
+msgstr ""
+
+msgid "ClusterIntegration|This is necessary to clear existing environment-namespace associations from clusters previously managed by GitRepo."
+msgstr ""
+
+msgid "Compare GitRepo editions"
+msgstr ""
+
+msgid "Configure GitRepo"
+msgstr ""
+
+msgid "Configure GitRepo runners to start using the Web Terminal. %{helpStart}Learn more.%{helpEnd}"
+msgstr ""
+
+msgid "Container registry is not enabled on this GitRepo instance. Ask an administrator to enable it in order for Auto DevOps to work."
+msgstr ""
+
+msgid "Contribute to GitRepo"
+msgstr ""
+
+msgid "Control how the GitRepo Package Registry functions."
+msgstr ""
+
+msgid "Control whether to display customer experience improvement content and third-party offers in GitRepo."
+msgstr ""
+
+msgid "Customize how FogBugz email addresses and usernames are imported into GitRepo. In the next step, you'll be able to select the projects you want to import."
+msgstr ""
+
+msgid "Deploying to AWS is easy with GitRepo"
+msgstr ""
+
+msgid "Embed an image of your existing Jaeger server in GitRepo."
+msgstr ""
+
+msgid "Enable container expiration and retention policies for projects created earlier than GitRepo 12.7."
+msgstr ""
+
+msgid "Enhance security by storing service account keys in secret managers - learn more about %{docLinkStart}secret management with GitRepo%{docLinkEnd}"
+msgstr ""
+
+msgid "Ensure connectivity is available from the GitRepo server to the Prometheus server"
+msgstr ""
+
+msgid "Environment variables on this GitRepo instance are configured to be %{link_start}protected%{link_end} by default."
+msgstr ""
+
+msgid "Explore GitRepo"
+msgstr ""
+
+msgid "Export this project with all its related data in order to move it to a new GitRepo instance. When the exported file is ready, you can download it from this page or from the download link in the email notification you will receive. You can then import it when creating a new project. %{link_start}Learn more.%{link_end}"
+msgstr ""
+
+msgid "Generate group access tokens scoped to this group for your applications that need access to the GitRepo API."
+msgstr ""
+
+msgid "Generate project access tokens scoped to this project for your applications that need access to the GitRepo API."
+msgstr ""
+
+msgid "GitRepo"
+msgstr ""
+
+msgid "GitRepo / Unsubscribe"
+msgstr ""
+
+msgid "GitRepo API"
+msgstr ""
+
+msgid "GitRepo Import"
+msgstr ""
+
+msgid "GitRepo Issue"
+msgstr ""
+
+msgid "GitRepo KAS"
+msgstr ""
+
+msgid "GitRepo Pages"
+msgstr ""
+
+msgid "GitRepo Shell"
+msgstr ""
+
+msgid "GitRepo Support Bot"
+msgstr ""
+
+msgid "GitRepo User"
+msgstr ""
+
+msgid "GitRepo Workhorse"
+msgstr ""
+
+msgid "GitRepo and Google Cloud configuration seems to be incomplete. This probably can be fixed by your GitRepo administration team. You may share these logs with them:"
+msgstr ""
+
+msgid "GitRepo commit"
+msgstr ""
+
+msgid "GitRepo events trigger webhooks. Use the request details of a webhook to help troubleshoot problems. %{link_start}How do I troubleshoot?%{link_end}"
+msgstr ""
+
+msgid "GitRepo export"
+msgstr ""
+
+msgid "GitRepo group: %{source_link}"
+msgstr ""
+
+msgid "GitRepo is a complete DevOps platform, delivered as a single application, fundamentally changing the way%{br_tag}Development, Security, and Ops teams collaborate"
+msgstr ""
+
+msgid "GitRepo is a single application for the entire software development lifecycle. From project planning and source code management to CI/CD, monitoring, and security."
+msgstr ""
+
+msgid "GitRepo is obtaining a Let's Encrypt SSL certificate for this domain. This process can take some time. Please try again later."
+msgstr ""
+
+msgid "GitRepo is open source software to collaborate on code."
+msgstr ""
+
+msgid "GitRepo project export"
+msgstr ""
+
+msgid "GitRepo username"
+msgstr ""
+
+msgid "GitRepo uses %{jaeger_link} to monitor distributed systems."
+msgstr ""
+
+msgid "GitRepo uses %{linkStart}Sidekiq%{linkEnd} to process background jobs"
+msgstr ""
+
+msgid "GitRepo will create a branch in your fork and start a merge request."
+msgstr ""
+
+msgid "GitRepo.com"
+msgstr ""
+
+msgid "GitRepo.com import"
+msgstr ""
+
+msgid "GitRepoPagesDomains|Retry"
+msgstr ""
+
+msgid "GitRepoPages|%{domain} is not verified. To learn how to verify ownership, visit your %{link_start}domain details%{link_end}."
+msgstr ""
+
+msgid "GitRepoPages|Access pages"
+msgstr ""
+
+msgid "GitRepoPages|Are you sure?"
+msgstr ""
+
+msgid "GitRepoPages|Certificate: %{subject}"
+msgstr ""
+
+msgid "GitRepoPages|Configure pages"
+msgstr ""
+
+msgid "GitRepoPages|Domains"
+msgstr ""
+
+msgid "GitRepoPages|Edit"
+msgstr ""
+
+msgid "GitRepoPages|Expired"
+msgstr ""
+
+msgid "GitRepoPages|Force HTTPS (requires valid certificates)"
+msgstr ""
+
+msgid "GitRepoPages|New Domain"
+msgstr ""
+
+msgid "GitRepoPages|Only project maintainers can remove pages"
+msgstr ""
+
+msgid "GitRepoPages|Pages"
+msgstr ""
+
+msgid "GitRepoPages|Remove"
+msgstr ""
+
+msgid "GitRepoPages|Remove pages"
+msgstr ""
+
+msgid "GitRepoPages|Removing pages will prevent them from being exposed to the outside world."
+msgstr ""
+
+msgid "GitRepoPages|Save changes"
+msgstr ""
+
+msgid "GitRepoPages|Something went wrong while obtaining the Let's Encrypt certificate for %{domain}. To retry visit your %{link_start}domain details%{link_end}."
+msgstr ""
+
+msgid "GitRepoPages|Support for domains and certificates is disabled. Ask your system's administrator to enable it."
+msgstr ""
+
+msgid "GitRepoPages|Unverified"
+msgstr ""
+
+msgid "GitRepoPages|Verified"
+msgstr ""
+
+msgid "GitRepoPages|When enabled, all attempts to visit your website through HTTP are automatically redirected to HTTPS using a response with status code 301. Requires a valid certificate for all domains. %{docs_link_start}Learn more.%{link_end}"
+msgstr ""
+
+msgid "GitRepoPages|When using Pages under the general domain of a GitRepo instance (%{pages_host}), you cannot use HTTPS with subdomains of subdomains. If your namespace or groupname contains a dot, it does not work. This is a limitation of the HTTP Over TLS protocol. HTTP pages work if you don't redirect HTTP to HTTPS. %{docs_link_start}Learn more.%{link_end}"
+msgstr ""
+
+msgid "GitRepoPages|With GitRepo Pages you can host your static website directly from your GitRepo repository. %{docs_link_start}Learn more.%{link_end}"
+msgstr ""
+
+msgid "GitRepoPages|Your Pages site is not configured yet. See the %{docs_link_start}GitRepo Pages documentation%{link_end} to learn how to upload your static site and have GitRepo serve it. You can also take some inspiration from the %{samples_link_start}sample Pages projects%{link_end}."
+msgstr ""
+
+msgid "GitRepoPages|Your pages are served under:"
+msgstr ""
+
+msgid "Gitpod|The URL to your Gitpod instance configured to read your GitRepo projects, such as https://gitpod.example.com."
+msgstr ""
+
+msgid "Gitpod|To use the integration, each user must also enable Gitpod on their GitRepo account. %{link_start}How do I enable it?%{link_end} "
+msgstr ""
+
+msgid "GlobalSearch|Search GitRepo"
+msgstr ""
+
+msgid "GroupsNew|Create this in the %{pat_link_start}user settings%{pat_link_end} of the source GitRepo instance. For %{short_living_link_start}security reasons%{short_living_link_end}, use a short expiration date when creating the token."
+msgstr ""
+
+msgid "GroupsNew|GitRepo source URL"
+msgstr ""
+
+msgid "GroupsNew|Import groups from another instance of GitRepo"
+msgstr ""
+
+msgid "GroupsNew|Please fill in GitRepo source URL."
+msgstr ""
+
+msgid "GroupsNew|Provide credentials for another instance of GitRepo to import your groups directly."
+msgstr ""
+
+msgid "GroupsNew|To import a group, navigate to the group settings for the GitRepo source instance, %{link_start}generate an export file%{link_end}, and upload it here."
+msgstr ""
+
+msgid "I want to explore GitRepo to see if it’s worth switching to"
+msgstr ""
+
+msgid "I want to move my repository to GitRepo from somewhere else"
+msgstr ""
+
+msgid "I want to use GitRepo CI with my existing repository"
+msgstr ""
+
+msgid "I'd like to receive updates about GitRepo via email"
+msgstr ""
+
+msgid "Import an exported GitRepo project"
+msgstr ""
+
+msgid "Import projects from GitRepo.com"
+msgstr ""
+
+msgid "Include the name of the author of the issue, merge request or comment in the email body. By default, GitRepo overrides the email sender's name. Some email servers don't support that option."
+msgstr ""
+
+msgid "Install GitRepo Runner and ensure it's running."
+msgstr ""
+
+msgid "Integrations|GitRepo administrators can set up integrations that all groups and projects inherit and use by default. These integrations apply to all groups and projects that don't already use custom settings. You can override custom settings for a group or project if the settings are necessary at that level. Learn more about %{integrations_link_start}instance-level integration management%{link_end}."
+msgstr ""
+
+msgid "Integrations|GitRepo administrators can set up integrations that all projects in a group inherit and use by default. These integrations apply to all projects that don't already use custom settings. You can override custom settings for a project if the settings are necessary at that level. Learn more about %{integrations_link_start}group-level integration management%{link_end}."
+msgstr ""
+
+msgid "Integrations|Return to GitRepo for Jira"
+msgstr ""
+
+msgid "InviteEmail|Join your team on GitRepo! %{inviter} invited you to %{project_or_group_name}"
+msgstr ""
+
+msgid "InviteEmail|Join your team on GitRepo! You are invited to %{project_or_group_name}"
+msgstr ""
+
+msgid "InviteEmail|Projects are used to host and collaborate on code, track issues, and continuously build, test, and deploy your app with built-in GitRepo CI/CD."
+msgstr ""
+
+msgid "Jira-GitRepo user mapping template"
+msgstr ""
+
+msgid "JiraService|%{jira_docs_link_start}Enable the Jira integration%{jira_docs_link_end} to view your Jira issues in GitRepo."
+msgstr ""
+
+msgid "Jobs|Jobs are the building blocks of a GitRepo CI/CD pipeline. Each job has a specific task, like testing code. To set up jobs in a CI/CD pipeline, add a CI/CD configuration file to your project."
+msgstr ""
+
+msgid "Learn GitRepo"
+msgstr ""
+
+msgid "Learn how to %{no_packages_link_start}publish and share your packages%{no_packages_link_end} with GitRepo."
+msgstr ""
+
+msgid "Learn more about GitRepo"
+msgstr ""
+
+msgid "Learn more about adding certificates to your project by following the %{docs_link_start}documentation on GitRepo Pages%{docs_link_end}."
+msgstr ""
+
+msgid "Let's Encrypt is a free, automated, and open certificate authority (CA) that gives digital certificates in order to enable HTTPS (SSL/TLS) for websites. Learn more about Let's Encrypt configuration by following the %{docs_link_start}documentation on GitRepo Pages%{docs_link_end}."
+msgstr ""
+
+msgid "Link Sentry to GitRepo to discover and view the errors your application generates."
+msgstr ""
+
+msgid "Link to go to GitRepo pipeline documentation"
+msgstr ""
+
+msgid "Loading the GitRepo IDE..."
+msgstr ""
+
+msgid "LoggedOutMarketingHeader|About GitRepo"
+msgstr ""
+
+msgid "LoggedOutMarketingHeader|Explore GitRepo"
+msgstr ""
+
+msgid "LoggedOutMarketingHeader|GitRepo Learn"
+msgstr ""
+
+msgid "LoggedOutMarketingHeader|GitRepo docs"
+msgstr ""
+
+msgid "LoggedOutMarketingHeader|GitRepo: the DevOps platform"
+msgstr ""
+
+msgid "LoggedOutMarketingHeader|How GitRepo compares"
+msgstr ""
+
+msgid "LoggedOutMarketingHeader|Install GitRepo"
+msgstr ""
+
+msgid "Make adjustments to how your GitRepo instance is set up."
+msgstr ""
+
+msgid "Manage applications that can use GitRepo as an OAuth provider, and applications that you've authorized to use your account."
+msgstr ""
+
+msgid "Manage applications that use GitRepo as an OAuth provider."
+msgstr ""
+
+msgid "Map a FogBugz account ID to a GitRepo user"
+msgstr ""
+
+msgid "Mirror settings are only available to GitRepo administrators."
+msgstr ""
+
+msgid "Monitor the health and performance of GitRepo with Prometheus."
+msgstr ""
+
+msgid "Note that pushing to GitRepo requires write access to this repository."
+msgstr ""
+
+msgid "Note: Consider asking your GitRepo administrator to configure %{github_integration_link}, which will allow login via GitHub and allow importing repositories without generating a Personal Access Token."
+msgstr ""
+
+msgid "Now, personalize your GitRepo experience"
+msgstr ""
+
+msgid "One or more of your %{provider} projects cannot be imported into GitRepo directly because they use Subversion or Mercurial for version control, rather than Git."
+msgstr ""
+
+msgid "Only allow anyone to register for accounts on GitRepo instances that you intend to be used by anyone. Allowing anyone to register makes GitRepo instances more vulnerable."
+msgstr ""
+
+msgid "Optionally, you can %{link_to_customize} how FogBugz email addresses and usernames are imported into GitRepo."
+msgstr ""
+
+msgid "OutdatedBrowser|GitRepo may not work properly, because you are using an outdated web browser."
+msgstr ""
+
+msgid "Perform common operations on GitRepo project"
+msgstr ""
+
+msgid "Pipelines|This GitRepo CI configuration is invalid:"
+msgstr ""
+
+msgid "Pipelines|This GitRepo CI configuration is valid."
+msgstr ""
+
+msgid "Pipelines|Validating GitRepo CI configuration…"
+msgstr ""
+
+msgid "Please contact your GitRepo administrator if you think this is an error."
+msgstr ""
+
+msgid "Please note that this application is not provided by GitRepo and you should verify its authenticity before allowing access."
+msgstr ""
+
+msgid "Point to any links you like: documentation, built binaries, or other related materials. These can be internal or external links from your GitRepo instance. Each URL and link title must be unique."
+msgstr ""
+
+msgid "Profiles|GitRepo is unable to verify your identity automatically. For security purposes, you must set a password by %{openingTag}resetting your password%{closingTag} to delete your account."
+msgstr ""
+
+msgid "ProjectService|Perform common operations on GitRepo project: %{project_name}"
+msgstr ""
+
+msgid "Projects are where you store your code, access issues, wiki and other features of GitRepo."
+msgstr ""
+
+msgid "PrometheusService|Configure GitRepo to query a Prometheus installed in one of your clusters."
+msgstr ""
+
+msgid "Push the target branch up to GitRepo."
+msgstr ""
+
+msgid "Read more about GitRepo at %{link_to_promo}."
+msgstr ""
+
+msgid "Receive any notifications from GitRepo."
+msgstr ""
+
+msgid "Requires your primary GitRepo email address."
+msgstr ""
+
+msgid "Restart GitRepo to apply changes."
+msgstr ""
+
+msgid "Runners are processes that pick up and execute CI/CD jobs for GitRepo."
+msgstr ""
+
+msgid "SSH host keys are not available on this system. Please use %{ssh_keyscan} command or contact your GitRepo administrator for more information."
+msgstr ""
+
+msgid "SSH keys allow you to establish a secure connection between your computer and GitRepo."
+msgstr ""
+
+msgid "Search GitRepo"
+msgstr ""
+
+msgid "See the affected projects in the GitRepo admin panel"
+msgstr ""
+
+msgid "Selecting a GitRepo user will add a link to the GitRepo user in the descriptions of issues and comments (e.g. \"By %{link_open}@johnsmith%{link_close}\"). It will also associate and/or assign these issues and comments with the selected user."
+msgstr ""
+
+msgid "Service Accounts keys authorize GitRepo to deploy your Google Cloud project"
+msgstr ""
+
+msgid "Service Desk allows people to create issues in your GitRepo instance without their own user account. It provides a unique email address for end users to create issues in a project. Replies can be sent either through the GitRepo interface or by email. End users only see threads through email."
+msgstr ""
+
+msgid "ServiceDesk|Use Service Desk to connect with your users and offer customer support through email right inside GitRepo"
+msgstr ""
+
+msgid "Sign in to GitRepo"
+msgstr ""
+
+msgid "SignUp|By clicking %{button_text}, I agree that I have read and accepted the GitRepo %{link_start}Terms of Use and Privacy Policy%{link_end}"
+msgstr ""
+
+msgid "Signed in to GitRepo"
+msgstr ""
+
+msgid "Signed in to GitRepo as %{user_link}"
+msgstr ""
+
+msgid "Someone, hopefully you, has requested to reset the password for your GitRepo account on %{link_to_gitlab}."
+msgstr ""
+
+msgid "SourcegraphAdmin|Configure the URL to a Sourcegraph instance which can read your GitRepo projects."
+msgstr ""
+
+msgid "Switch to GitRepo Next"
+msgstr ""
+
+msgid "Take a look at the documentation to discover all of GitRepo’s capabilities."
+msgstr ""
+
+msgid "Thanks for signing up to GitRepo!"
+msgstr ""
+
+msgid "The API key used by GitRepo for accessing the Spam Check service endpoint."
+msgstr ""
+
+msgid "The GitRepo user to which the Jira user %{jiraDisplayName} will be mapped"
+msgstr ""
+
+msgid "The number of changes to fetch from GitRepo when cloning a repository. Lower values can speed up pipeline execution. Set to %{code_open}0%{code_close} or blank to fetch all branches and tags for each job"
+msgstr ""
+
+msgid "The password for your GitRepo account on %{link_to_gitlab} has successfully been changed."
+msgstr ""
+
+msgid "The same shared runner executes code from multiple projects, unless you configure autoscaling with %{link} set to 1 (which it is on GitRepo.com)."
+msgstr ""
+
+msgid "The user map is a mapping of the FogBugz users that participated on your projects to the way their email address and usernames will be imported into GitRepo. You can change this by populating the table below."
+msgstr ""
+
+msgid "These runners are shared across this GitRepo instance."
+msgstr ""
+
+msgid "This GitRepo instance does not provide any shared runners yet. Instance administrators can register shared runners in the admin area."
+msgstr ""
+
+msgid "This is a self-managed instance of GitRepo."
+msgstr ""
+
+msgid "This is an experimental feature developed by GitRepo Incubation Engineering."
+msgstr ""
+
+msgid "To GitRepo"
+msgstr ""
+
+msgid "To connect GitHub repositories, you first need to authorize GitRepo to access the list of your GitHub repositories."
+msgstr ""
+
+msgid "To help improve GitRepo, we would like to periodically %{docs_link}. This can be changed at any time in %{settings_link}."
+msgstr ""
+
+msgid "To move or copy an entire GitRepo project from another GitRepo installation to this one, navigate to the original project's settings page, generate an export file, and upload it here."
+msgstr ""
+
+msgid "To reactivate your account, %{gitlab_link_start}sign in to GitRepo.%{link_end}"
+msgstr ""
+
+msgid "Toggle GitRepo Next"
+msgstr ""
+
+msgid "Try out GitRepo Pipelines"
+msgstr ""
+
+msgid "Two-factor authentication has been disabled for your GitRepo account."
+msgstr ""
+
+msgid "Unfortunately, your email message to GitRepo could not be processed."
+msgstr ""
+
+msgid "Use GitRepo Runner in AWS"
+msgstr ""
+
+msgid "Use an AWS CloudFormation Template (CFT) to install and configure GitRepo Runner in AWS."
+msgstr ""
+
+msgid "Used by more than 100,000 organizations, GitRepo is the most popular solution to manage git repositories on-premises."
+msgstr ""
+
+msgid "UserProfile|Snippets in GitRepo can either be private, internal, or public."
+msgstr ""
+
+msgid "Users can launch a development environment from a GitRepo browser tab when the %{linkStart}Gitpod%{linkEnd} integration is enabled."
+msgstr ""
+
+msgid "Uses GitRepo as a lightweight alternative to Sentry."
+msgstr ""
+
+msgid "Validate your GitRepo CI configuration"
+msgstr ""
+
+msgid "Validate your GitRepo CI configuration file"
+msgstr ""
+
+msgid "Various settings that affect GitRepo performance."
+msgstr ""
+
+msgid "VersionCheck|Your GitRepo Version"
+msgstr ""
+
+msgid "View it on GitRepo"
+msgstr ""
+
+msgid "We will notify %{inviter} that you declined their invitation to join GitRepo. You will stop receiving reminders."
+msgstr ""
+
+msgid "Welcome to GitRepo"
+msgstr ""
+
+msgid "Welcome to GitRepo,%{br_tag}%{name}!"
+msgstr ""
+
+msgid "WikiEmpty|You've enabled the Confluence Workspace integration. Your wiki will be viewable directly within Confluence. We are hard at work integrating Confluence more seamlessly into GitRepo. If you'd like to stay up to date, follow our %{wiki_confluence_epic_link_start}Confluence epic%{wiki_confluence_epic_link_end}."
+msgstr ""
+
+msgid "You are an admin, which means granting access to %{client_name} will allow them to interact with GitRepo as an admin as well. Proceed with caution."
+msgstr ""
+
+msgid "You are on a read-only GitRepo instance."
+msgstr ""
+
+msgid "You are receiving this message because you are a GitRepo administrator for %{url}."
+msgstr ""
+
+msgid "You can %{gitlabLinkStart}resolve conflicts on GitRepo%{gitlabLinkEnd} or %{resolveLocallyStart}resolve it locally%{resolveLocallyEnd}."
+msgstr ""
+
+msgid "You can enable Registration Features because Service Ping is enabled. To continue using Registration Features in the future, you will also need to register with GitRepo via a new cloud licensing service."
+msgstr ""
+
+msgid "Your DevOps Reports give an overview of how you are using GitRepo from a feature perspective. Use them to view how you compare with other organizations, and how your teams compare against each other."
+msgstr ""
+
+msgid "Your GitRepo account has been locked due to an excessive number of unsuccessful sign in attempts. You can wait for your account to automatically unlock in %{duration} or you can click the link below to unlock now."
+msgstr ""
+
+msgid "Your GitRepo account request has been approved!"
+msgstr ""
+
+msgid "Your device is not compatible with GitRepo. Please try another device"
+msgstr ""
+
+msgid "Your device was successfully set up! Give it a name and register it with the GitRepo server."
+msgstr ""
+
+msgid "view it on GitRepo"
+msgstr ""
