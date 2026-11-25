@@ -20,16 +20,16 @@ const PANELS = [
     ),
     illustration: blankProjectIllustration,
   },
-  {
-    key: 'template',
-    name: 'create_from_template',
-    selector: '#create-from-template-pane',
-    title: s__('ProjectsNew|Create from template'),
-    description: s__(
-      'ProjectsNew|Create a project pre-populated with the necessary files to get you started quickly.',
-    ),
-    illustration: createFromTemplateIllustration,
-  },
+  // {
+  //   key: 'template',
+  //   name: 'create_from_template',
+  //   selector: '#create-from-template-pane',
+  //   title: s__('ProjectsNew|Create from template'),
+  //   description: s__(
+  //     'ProjectsNew|Create a project pre-populated with the necessary files to get you started quickly.',
+  //   ),
+  //   illustration: createFromTemplateIllustration,
+  // },
   {
     key: 'import',
     name: 'import_project',

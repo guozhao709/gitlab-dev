@@ -1,6 +1,8 @@
 - add_to_breadcrumbs _("Compare Revisions"), project_compare_index_path(@project)
 - page_title "#{params[:from]}...#{params[:to]}"
 
+= render 'projects/engineering_page_heading', title: '分支与提交比较', description: '选择源引用和目标引用，查看原始提交与代码差异。'
+
 .sub-header-block.no-bottom-space
   .js-signature-container{ data: { 'signatures-path' => signatures_namespace_project_compare_index_path } }
     #js-compare-selector{ data: project_compare_selector_data(@project, @merge_request, params) }

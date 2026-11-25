@@ -1,5 +1,7 @@
 <script>
-import { GlLink, GlIcon, GlTooltipDirective } from '@gitlab/ui';
+// The milestone link is intentionally disabled; preserve the original import for restoration.
+// import { GlLink, GlIcon, GlTooltipDirective } from '@gitlab/ui';
+import { GlIcon, GlTooltipDirective } from '@gitlab/ui';
 import { IssuableStatus } from '~/issues/constants';
 import {
   dateInWords,
@@ -13,7 +15,7 @@ import { __ } from '~/locale';
 
 export default {
   components: {
-    GlLink,
+    // GlLink, // Milestone navigation is intentionally disabled.
     GlIcon,
   },
   directives: {
@@ -35,9 +37,10 @@ export default {
       }
       return __('Milestone');
     },
-    milestoneLink() {
-      return this.issue.milestone.webPath || this.issue.milestone.webUrl;
-    },
+    // Preserve the original destination without exposing a hidden page.
+    // milestoneLink() {
+    //   return this.issue.milestone.webPath || this.issue.milestone.webUrl;
+    // },
     dueDate() {
       return this.issue.dueDate && dateInWords(newDateAsLocaleTime(this.issue.dueDate), true);
     },
@@ -78,10 +81,16 @@ export default {
       class="issuable-milestone gl-mr-3"
       data-testid="issuable-milestone"
     >
+      <!-- Milestone pages are hidden. Preserve the original link for restoration.
       <gl-link v-gl-tooltip :href="milestoneLink" :title="milestoneDate">
         <gl-icon name="clock" />
         {{ issue.milestone.title }}
       </gl-link>
+      -->
+      <span v-gl-tooltip :title="milestoneDate" data-testid="milestone-text">
+        <gl-icon name="clock" />
+        {{ issue.milestone.title }}
+      </span>
     </span>
     <span
       v-if="issue.dueDate"

@@ -132,7 +132,13 @@ export default {
     <div
       class="gl-border-solid gl-border-gray-200 gl-border-0 gl-border-b-1 gl-display-flex gl-align-items-center"
     >
-      <h1 class="gl-my-0 gl-py-4 gl-font-size-h1">
+      <!-- Original page title retained.
+<h1 class="gl-my-0 gl-py-4 gl-font-size-h1">
+        <img :src="$options.gitlabLogo" class="gl-w-6 gl-h-6 gl-mb-2 gl-display-inline gl-mr-2" />
+        {{ s__('BulkImport|Group import history') }}
+      </h1>
+      -->
+      <h1 class="gl-sr-only gl-my-0 gl-py-4 gl-font-size-h1">
         <img :src="$options.gitlabLogo" class="gl-w-6 gl-h-6 gl-mb-2 gl-display-inline gl-mr-2" />
         {{ s__('BulkImport|Group import history') }}
       </h1>

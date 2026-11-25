@@ -1,3 +1,19 @@
+-# Original list presentation retained before surface refinement.
+-# = render_if_exists 'shared/minute_limit_banner', namespace: @project
+-#
+-# - page_title _('Pipelines')
+-# - add_page_specific_style 'page_bundles/pipelines'
+-# - add_page_specific_style 'page_bundles/ci_status'
+-#
+-# = render_if_exists "shared/shared_runners_minutes_limit_flash_message"
+-#
+-# - list_url = project_pipelines_path(@project, format: :json)
+-# - add_page_startup_api_call list_url
+-#
+-# = render 'projects/engineering_page_heading', title: '流水线', description: '查看工程验证流程及其运行状态。'
+-#
+-# #pipelines-list-vue{ data: pipelines_list_data(@project, list_url) }
+
 = render_if_exists 'shared/minute_limit_banner', namespace: @project
 
 - page_title _('Pipelines')
@@ -9,4 +25,7 @@
 - list_url = project_pipelines_path(@project, format: :json)
 - add_page_startup_api_call list_url
 
-#pipelines-list-vue{ data: pipelines_list_data(@project, list_url) }
+= render 'projects/engineering_page_heading', title: '流水线', description: '查看工程验证流程及其运行状态。'
+
+.engineering-list-surface
+  #pipelines-list-vue{ data: pipelines_list_data(@project, list_url) }

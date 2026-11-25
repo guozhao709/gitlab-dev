@@ -2,6 +2,7 @@
 - breadcrumb_title @merge_request.to_reference
 - page_title _("Edit"), "#{@merge_request.title} (#{@merge_request.to_reference}", _("Merge requests")
 
-%h3.page-title
+-# %h3.page-title
+%h3.page-title.gl-sr-only
   Edit merge request #{@merge_request.to_reference}
 = render 'form'

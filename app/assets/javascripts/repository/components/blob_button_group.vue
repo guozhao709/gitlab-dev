@@ -56,6 +56,10 @@ export default {
       type: Boolean,
       required: true,
     },
+    canDelete: {
+      type: Boolean,
+      required: true,
+    },
     emptyRepo: {
       type: Boolean,
       required: true,
@@ -92,8 +96,8 @@ export default {
     },
   },
   methods: {
-    showModal(modalId) {
-      if (this.showForkSuggestion) {
+    showModal(modalId, canDelete = false) {
+      if (this.showForkSuggestion && !canDelete) {
         this.$emit('fork', 'view');
         return;
       }
@@ -121,7 +125,7 @@ export default {
       <gl-button data-testid="replace" @click="showModal($options.replaceBlobModalId)">
         {{ $options.i18n.replace }}
       </gl-button>
-      <gl-button data-testid="delete" @click="showModal(deleteModalId)">
+      <gl-button data-testid="delete" @click="showModal(deleteModalId, canDelete)">
         {{ $options.i18n.delete }}
       </gl-button>
     </gl-button-group>

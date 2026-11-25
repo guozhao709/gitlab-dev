@@ -3,7 +3,8 @@
 - page_title _("New Snippet")
 - @content_class = "limit-container-width" unless fluid_layout
 
-%h3.page-title
+-# %h3.page-title
+%h3.page-title.gl-sr-only
   = _("New Snippet")
 %hr
 = render "shared/snippets/form", url: project_snippets_path(@project, @snippet)

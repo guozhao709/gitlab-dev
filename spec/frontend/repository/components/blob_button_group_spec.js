@@ -9,6 +9,7 @@ const DEFAULT_PROPS = {
   path: 'some/path',
   canPushCode: true,
   canPushToBranch: true,
+  canDelete: false,
   replacePath: 'some/replace/path',
   deletePath: 'some/delete/path',
   emptyRepo: false,
@@ -105,6 +106,16 @@ describe('BlobButtonGroup component', () => {
 
         expect(findDeleteBlobModal().vm.show).not.toHaveBeenCalled();
         expect(wrapper.emitted().fork).toBeTruthy();
+      });
+
+      it('triggers the DeleteBlobModal when the file can be deleted', () => {
+        createComponent({ showForkSuggestion: true, canDelete: true });
+        jest.spyOn(findDeleteBlobModal().vm, 'show');
+
+        findDeleteButton().trigger('click');
+
+        expect(findDeleteBlobModal().vm.show).toHaveBeenCalled();
+        expect(wrapper.emitted().fork).toBeFalsy();
       });
     });
   });

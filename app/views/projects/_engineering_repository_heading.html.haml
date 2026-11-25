@@ -1,0 +1,22 @@
+-# Display the existing project identity on tree routes as well as the landing page.
+- display_project = @project.present(current_user: current_user)
+.project-home-panel.engineering-repository-heading
+  .engineering-repository-identity
+    .engineering-repository-avatar
+      = project_icon(@project, alt: @project.name, class: 'avatar avatar-tile s64', width: 64, height: 64)
+    .engineering-repository-title
+      .engineering-repository-title-line
+        %h1= @project.name
+        %span.engineering-visibility-chip
+          = visibility_level_icon(@project.visibility_level)
+          = @project.private? ? _('Private') : (@project.internal? ? _('Internal') : _('Public'))
+      - if @project.description.present?
+        .engineering-repository-description.md
+          = markdown_field(@project, :description)
+      .engineering-repository-metadata
+        %span= @project.full_path
+        %span= s_('ProjectPage|Project ID: %{project_id}') % { project_id: @project.id }
+        = clipboard_button(title: s_('ProjectPage|Copy project ID'), text: @project.id)
+  - if can?(current_user, :download_code, @project)
+    %nav.project-stats{ 'aria-label': _('Repository') }
+      = render 'projects/stat_anchor_list', anchors: display_project.statistics_anchors(show_auto_devops_callout: show_auto_devops_callout?(@project))

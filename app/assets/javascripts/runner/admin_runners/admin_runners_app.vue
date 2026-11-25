@@ -260,7 +260,8 @@ export default {
 };
 </script>
 <template>
-  <div>
+  <!-- Original root: <div> -->
+  <div class="engineering-runner-page">
     <div
       class="gl-display-flex gl-align-items-center gl-flex-direction-column-reverse gl-md-flex-direction-row gl-mt-3 gl-md-mt-0"
     >
@@ -278,19 +279,38 @@ export default {
         </template>
       </runner-type-tabs>
 
+      <!-- Original registration position retained.
       <registration-dropdown
         class="gl-w-full gl-sm-w-auto gl-mr-auto"
         :registration-token="registrationToken"
         :type="$options.INSTANCE_TYPE"
         right
       />
+      -->
     </div>
 
+    <!-- Original search placement retained.
     <runner-filtered-search-bar
       v-model="search"
       :tokens="searchTokens"
       :namespace="$options.filteredSearchNamespace"
     />
+    -->
+    <div class="engineering-runner-toolbar">
+      <div class="engineering-runner-search">
+        <runner-filtered-search-bar
+          v-model="search"
+          :tokens="searchTokens"
+          :namespace="$options.filteredSearchNamespace"
+        />
+      </div>
+      <registration-dropdown
+        class="engineering-toolbar-action"
+        :registration-token="registrationToken"
+        :type="$options.INSTANCE_TYPE"
+        right
+      />
+    </div>
 
     <runner-stats
       :online-runners-count="onlineRunnersTotal"

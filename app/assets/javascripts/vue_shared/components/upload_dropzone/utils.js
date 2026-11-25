@@ -77,7 +77,10 @@ export const getFilesFromDataTransfer = (dataTransfer) =>
             });
           }
           if (entry.isDirectory) {
-            return readDirectoryEntry(entry, '');
+            // Keep the dropped directory name here. The upload modal removes
+            // that outermost name before committing, so nested paths such as
+            // "ci/model_diff" remain intact.
+            return readDirectoryEntry(entry, entry.name);
           }
           return Promise.resolve([]);
         });

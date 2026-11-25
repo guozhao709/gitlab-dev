@@ -25,3 +25,6 @@
         %span
           = _("Sort by")
       = render 'shared/projects/sort_dropdown'
+
+    - if local_assigns.fetch(:show_create_action, false)
+      = link_to _("New project"), new_project_path, class: 'btn gl-button btn-confirm engineering-toolbar-action', data: { qa_selector: 'new_project_button' }

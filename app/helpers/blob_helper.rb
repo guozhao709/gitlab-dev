@@ -83,9 +83,9 @@ module BlobHelper
 
     if !on_top_of_branch?(project, ref)
       modify_file_button_tooltip(base_button, _("You can only %{action} files when you are on a branch") % { action: action })
-    elsif blob.stored_externally?
+    elsif blob.stored_externally? && action != 'delete'
       modify_file_button_tooltip(base_button, _("It is not possible to %{action} files that are stored in LFS using the web interface") % { action: action })
-    elsif can_modify_blob?(blob, project, ref)
+    elsif can_modify_blob?(blob, project, ref, allow_lfs: action == 'delete')
       button_tag label, class: "#{common_classes}", 'data-target' => "#modal-#{modal_type}-blob", 'data-toggle' => 'modal'
     elsif can?(current_user, :fork_project, project) && can?(current_user, :create_merge_request_in, project)
       edit_fork_button_tag(common_classes, project, label, edit_modify_file_fork_params(action), action)
@@ -118,8 +118,8 @@ module BlobHelper
     )
   end
 
-  def can_modify_blob?(blob, project = @project, ref = @ref)
-    !blob.stored_externally? && can_edit_tree?(project, ref)
+  def can_modify_blob?(blob, project = @project, ref = @ref, allow_lfs: false)
+    (allow_lfs || !blob.stored_externally?) && can_edit_tree?(project, ref)
   end
 
   def leave_edit_message

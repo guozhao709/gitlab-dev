@@ -1,0 +1,561 @@
+/* stylelint-disable selector-max-compound-selectors, max-nesting-depth -- Scoped overrides must match the existing GitLab component and theme selectors. */
+// 界面优化2：仅覆盖外观，保留原有模板、权限、事件与数据来源。
+// 撤回方式：注释 application.scss 末尾对本文件的 import。
+// 深色主工作区沿用原主题；编辑器、DAG、日志及代码差异内部不覆盖。
+body:not(.gl-dark) {
+  --engineering-primary: #2563eb;
+  --engineering-primary-hover: #1d4ed8;
+  --engineering-soft: #eff6ff;
+  --engineering-primary-border: #93c5fd;
+  --engineering-page: #f4f7fb;
+  --engineering-surface: #fff;
+  --engineering-muted-surface: #f8fafc;
+  --engineering-text: #172033;
+  --engineering-secondary: #5d6b82;
+  --engineering-border: #d9e1ec;
+  --engineering-divider: #e8edf4;
+  --engineering-sidebar: #102a43;
+  --engineering-sidebar-hover: #163a5f;
+  --engineering-sidebar-active: #1d4f82;
+  --engineering-sidebar-text: #dce8f5;
+
+  background-color: var(--engineering-page);
+  color: var(--engineering-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+
+  // 保留现有顶栏高度、侧栏宽度和响应式偏移，避免遮挡调试条或折叠菜单。
+  .navbar-gitlab {
+    background: var(--engineering-surface);
+    color: var(--engineering-secondary);
+    border-bottom: 1px solid var(--engineering-border);
+    box-shadow: 0 1px 3px rgba(16, 42, 67, 0.04);
+
+    .title a {
+      color: var(--engineering-primary);
+      font-weight: 600;
+    }
+
+    .title-container {
+      min-width: 0;
+    }
+
+    .container-fluid .navbar-toggler {
+      color: var(--engineering-secondary);
+
+      &:hover,
+      &:focus {
+        color: var(--engineering-primary);
+        background-color: var(--engineering-soft);
+      }
+    }
+
+    .navbar-sub-nav > li > a,
+    .navbar-sub-nav > li > button,
+    .navbar-nav > li > a,
+    .navbar-nav > li > button {
+      color: var(--engineering-secondary);
+
+      &:hover,
+      &:focus,
+      &[aria-expanded='true'] {
+        background-color: var(--engineering-soft);
+        color: var(--engineering-primary);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--engineering-primary);
+        outline-offset: 2px;
+      }
+    }
+
+    .search-input,
+    #search {
+      background-color: var(--engineering-muted-surface);
+      border: 1px solid var(--engineering-border);
+      color: var(--engineering-text);
+      border-radius: 6px;
+
+      &::placeholder {
+        color: var(--engineering-secondary);
+      }
+
+      &:focus {
+        background-color: var(--engineering-surface);
+        border-color: var(--engineering-primary);
+        box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+      }
+    }
+
+    .search-icon,
+    .search-input-container .search-icon {
+      color: var(--engineering-secondary);
+    }
+
+    .search-input-container .search-keyboard-shortcut {
+      background-color: var(--engineering-surface);
+      color: var(--engineering-secondary);
+      border-color: var(--engineering-border);
+    }
+  }
+
+  // 原 contextual_sidebar.scss 的深色规则使用 !important，须同级兼容。
+  .nav-sidebar {
+    background-color: var(--engineering-sidebar) !important;
+    border-right: 1px solid var(--engineering-sidebar);
+
+    a,
+    .nav-item-name,
+    .sidebar-context-title,
+    .sidebar-top-level-items li > a.gl-link,
+    li > .fly-out-top-item-container {
+      color: var(--engineering-sidebar-text) !important;
+    }
+
+    .nav-icon-container svg {
+      fill: currentColor !important;
+    }
+
+    li > a {
+      border-radius: 6px;
+
+      &:hover {
+        background-color: var(--engineering-sidebar-hover) !important;
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--engineering-primary-border);
+        outline-offset: -2px;
+      }
+    }
+
+    li.active:not(.fly-out-top-item) > a:not(.has-sub-items),
+    &.sidebar-collapsed-desktop li.active:not(.fly-out-top-item) > a {
+      background-color: var(--engineering-sidebar-active) !important;
+      color: var(--engineering-surface) !important;
+      box-shadow: inset 3px 0 0 var(--engineering-primary-border);
+    }
+
+    .nav-sidebar-inner-scroll > div.context-header a {
+      background-color: var(--engineering-sidebar-hover);
+      color: var(--engineering-sidebar-text) !important;
+
+      &:hover {
+        background-color: var(--engineering-sidebar-active) !important;
+      }
+    }
+
+    .sidebar-sub-level-items,
+    .sidebar-top-level-items > li > a.has-sub-items + .sidebar-sub-level-items {
+      background-color: var(--engineering-sidebar) !important;
+    }
+
+    .sidebar-sub-level-items.fly-out-list {
+      background-color: var(--engineering-sidebar-hover) !important;
+      border: 1px solid var(--engineering-sidebar-active);
+    }
+
+    .fly-out-top-item a,
+    .fly-out-top-item.active a,
+    .fly-out-top-item .fly-out-top-item-container {
+      background: var(--engineering-sidebar) !important;
+    }
+
+    .toggle-sidebar-button,
+    .close-nav-button {
+      background-color: var(--engineering-sidebar) !important;
+      color: var(--engineering-sidebar-text);
+      border-top-color: var(--engineering-sidebar-active);
+
+      .collapse-text,
+      .icon-chevron-double-lg-left,
+      .icon-chevron-double-lg-right {
+        color: var(--engineering-sidebar-text) !important;
+      }
+    }
+  }
+
+  .layout-page > .content-wrapper {
+    background-color: var(--engineering-page);
+  }
+
+  .breadcrumbs-container {
+    border-bottom-color: var(--engineering-divider);
+  }
+
+  .breadcrumbs-links {
+    color: var(--engineering-secondary);
+  }
+
+  .page-title-holder,
+  .top-area {
+    border-bottom-color: var(--engineering-border);
+  }
+
+  .page-title,
+  .home-panel-title {
+    color: var(--engineering-text);
+    letter-spacing: -0.025em;
+  }
+
+  .page-title-controls,
+  .wiki-page-header .nav-controls {
+    margin-left: auto;
+  }
+
+  // 仅覆盖普通主操作。删除、成功、警告及各 CI 状态沿用语义色。
+  .btn-confirm:not(.btn-default):not(.btn-danger):not(.btn-success):not(.btn-confirm-secondary):not(.btn-confirm-tertiary):not(:disabled):not(.disabled) {
+    background-color: var(--engineering-primary);
+    border-color: var(--engineering-primary);
+    color: var(--engineering-surface);
+
+    &:hover:not(:disabled):not(.disabled) {
+      background-color: var(--engineering-primary-hover);
+      border-color: var(--engineering-primary-hover);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--engineering-primary);
+      outline-offset: 2px;
+    }
+  }
+
+  .btn-default:not(.btn-danger):not(.btn-success):not(.btn-warning):not(.btn-info) {
+    border-color: var(--engineering-border);
+  }
+
+  .gl-form-input:not(.is-invalid):not(.is-valid):not(.gl-field-error),
+  .gl-form-select:not(.is-invalid):not(.is-valid),
+  input.form-control:not([type='checkbox']):not([type='radio']):not(.is-invalid):not(.is-valid):not(.gl-field-error),
+  select.form-control:not(.is-invalid):not(.is-valid),
+  textarea.form-control:not(.is-invalid):not(.is-valid):not(.gl-field-error) {
+    border-color: var(--engineering-border);
+    border-radius: 5px;
+
+    &:focus {
+      border-color: var(--engineering-primary);
+    }
+  }
+
+  // 保留导航的链接、下拉和页签行为，仅调整状态外观。
+  .nav-links > li.active > a,
+  .nav-links > li > a.active {
+    color: var(--engineering-primary);
+    border-bottom-color: var(--engineering-primary);
+  }
+
+  .card,
+  .gl-card,
+  .file-holder,
+  .info-well {
+    background-color: var(--engineering-surface);
+    border-color: var(--engineering-border);
+    border-radius: 8px;
+  }
+
+  .card-header,
+  .gl-card-header {
+    background-color: var(--engineering-muted-surface);
+    border-bottom-color: var(--engineering-border);
+  }
+
+  .card-footer,
+  .gl-card-footer {
+    border-top-color: var(--engineering-divider);
+  }
+
+  .modal-content {
+    border: 1px solid var(--engineering-border);
+    border-radius: 10px;
+    box-shadow: 0 16px 48px rgba(16, 42, 67, 0.16);
+  }
+
+  .modal-header {
+    background-color: var(--engineering-surface);
+    border-bottom-color: var(--engineering-divider);
+    border-radius: 10px 10px 0 0;
+  }
+
+  .modal-footer {
+    background-color: var(--engineering-muted-surface);
+    border-top-color: var(--engineering-divider);
+    border-radius: 0 0 10px 10px;
+  }
+
+  .modal-body {
+    .dropzone {
+      background-color: var(--engineering-soft);
+      border: 1px dashed var(--engineering-primary-border);
+      border-radius: 6px;
+    }
+
+    .form-group + .form-group {
+      margin-top: 20px;
+    }
+  }
+
+  // 仓库、文件详情与 README：不覆盖源代码、行号、差异或编辑器内容。
+  .project-home-panel {
+    padding: 8px 0 16px;
+    border-bottom: 1px solid var(--engineering-divider);
+
+    .home-panel-title {
+      font-size: 28px;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+
+    .home-panel-description {
+      color: var(--engineering-secondary);
+      max-width: 80ch;
+    }
+
+    .project-stats {
+      margin-top: 20px;
+      padding-top: 12px;
+      border-top: 1px solid var(--engineering-divider);
+    }
+  }
+
+  .tree-holder .tree-header {
+    gap: 12px;
+    padding: 16px 0;
+  }
+
+  .tree-holder .tree-ref-container,
+  .tree-holder .tree-controls {
+    min-width: 0;
+  }
+
+  // The former .tree-holder .tree-commit selector also matched table cells.
+  .tree-holder .well-segment.commit {
+    background-color: var(--engineering-soft);
+    border-color: var(--engineering-primary-border);
+  }
+
+  .tree-holder .table-holder {
+    background-color: var(--engineering-surface);
+    border: 1px solid var(--engineering-border);
+    border-radius: 8px;
+  }
+
+  .tree-holder .tree-table {
+    margin-bottom: 0;
+
+    thead {
+      background-color: var(--engineering-muted-surface);
+    }
+
+    td,
+    th {
+      border-color: var(--engineering-divider);
+      padding-top: 12px;
+      padding-bottom: 12px;
+    }
+
+    tbody tr:hover {
+      background-color: var(--engineering-soft);
+    }
+  }
+
+  .file-title-flex-parent,
+  .file-holder .file-title-flex-parent {
+    background-color: var(--engineering-muted-surface);
+    border-color: var(--engineering-border);
+    gap: 12px;
+
+    .file-header-content {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .file-actions {
+      margin-left: auto;
+      justify-content: flex-end;
+      row-gap: 8px;
+    }
+  }
+
+  .readme-holder {
+    margin-top: 24px;
+
+    .file-content {
+      background-color: var(--engineering-surface);
+    }
+  }
+
+  .wiki-page-header {
+    column-gap: 16px;
+  }
+
+  .wiki-page-header + .gl-mt-5 .js-async-wiki-page-content {
+    background-color: var(--engineering-surface);
+    border: 1px solid var(--engineering-border);
+    border-radius: 8px;
+    padding: 24px;
+  }
+
+  // 议题、合并请求、待办等继续使用原列表及原属性侧栏。
+  .issuable-list,
+  .todos-list {
+    background-color: var(--engineering-surface);
+    border: 1px solid var(--engineering-border);
+    border-radius: 8px;
+  }
+
+  .issuable-list .issuable-item,
+  .todos-list .todo {
+    border-bottom-color: var(--engineering-divider);
+
+    &:hover {
+      background-color: var(--engineering-muted-surface);
+    }
+  }
+
+  .settings-section,
+  #content-body > section.settings {
+    background-color: var(--engineering-surface);
+    border-bottom-color: var(--engineering-border);
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  &[data-page^='profiles:'] .edit-user {
+    background-color: var(--engineering-surface);
+    border: 1px solid var(--engineering-border);
+    border-radius: 8px;
+    padding: 24px;
+  }
+
+  // 项目工作台用真实项目列表排成卡片，分页、筛选、权限和隐藏项均保留。
+  &[data-page^='dashboard:projects:'],
+  &[data-page='root:index'] {
+    .projects-list:not(.compact) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+      margin-bottom: 24px;
+
+      .project-row {
+        align-items: flex-start;
+        min-width: 0;
+        padding: 20px;
+        border: 1px solid var(--engineering-border);
+        border-radius: 8px;
+        background-color: var(--engineering-surface);
+
+        &:hover {
+          border-color: var(--engineering-primary-border);
+          box-shadow: 0 2px 8px rgba(16, 42, 67, 0.04);
+        }
+      }
+
+      .project-details {
+        flex-direction: column;
+        align-items: stretch !important;
+        width: 100%;
+        min-width: 0;
+      }
+
+      .project-details .flex-wrapper {
+        flex-basis: auto;
+      }
+
+      .project-title h2 {
+        min-width: 0;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+
+      .project-full-name {
+        overflow-wrap: anywhere;
+      }
+
+      .description {
+        margin-top: 8px;
+      }
+
+      .controls {
+        align-items: flex-start !important;
+        flex-basis: auto;
+        margin-top: 16px;
+        row-gap: 8px;
+      }
+
+      .controls .icon-wrapper:first-of-type {
+        margin-left: 0;
+      }
+
+      .updated-note {
+        color: var(--engineering-secondary);
+        font-size: 12px;
+      }
+    }
+  }
+
+  // 登录与认证表单不改字段、验证、SSO 或任何提交行为。
+  &.login-page {
+    background-color: var(--engineering-page) !important;
+
+    .new-session-forms-container .login-box {
+      background-color: var(--engineering-surface);
+      border: 1px solid var(--engineering-border);
+      border-radius: 10px;
+      box-shadow: 0 8px 28px rgba(16, 42, 67, 0.06);
+    }
+
+    .brand-holder {
+      color: var(--engineering-secondary);
+    }
+  }
+
+  @media (max-width: 1199.98px) {
+    .navbar-gitlab .title a#logo {
+      max-width: 300px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      display: block;
+      line-height: 32px;
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    &[data-page^='dashboard:projects:'] .projects-list:not(.compact),
+    &[data-page='root:index'] .projects-list:not(.compact) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .project-home-panel .home-panel-title {
+      font-size: 24px;
+    }
+
+    .file-title-flex-parent .file-actions {
+      width: 100%;
+    }
+
+    .settings-section,
+    #content-body > section.settings {
+      padding-right: 12px;
+      padding-left: 12px;
+    }
+
+    .wiki-page-header + .gl-mt-5 .js-async-wiki-page-content {
+      padding: 16px;
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    .navbar-gitlab .title a#logo {
+      max-width: 220px;
+      font-size: 14px;
+    }
+  }
+}
+
+@media print {
+  body:not(.gl-dark),
+  body:not(.gl-dark) .layout-page > .content-wrapper {
+    background-color: var(--engineering-surface);
+  }
+}

@@ -1,6 +1,7 @@
 - page_title _('Abuse Reports')
 
-%h3.page-title= _('Abuse Reports')
+-# %h3.page-title= _('Abuse Reports')
+%h3.page-title.gl-sr-only= _('Abuse Reports')
 
 .row-content-block.second-block
   = form_tag admin_abuse_reports_path, method: :get, class: 'filter-form' do

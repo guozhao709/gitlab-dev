@@ -35,3 +35,24 @@
 /* Rules for overriding cloaking in startup-general.scss */
 @import 'startup/cloaking';
 @include cloak-startup-scss(block);
+
+// 界面优化2：独立前端主题，原样式保留；注释下一行即可恢复原外观。
+@import 'themes/engineering';
+
+// 03 修订后实际页面布局；原样式保留，注释此导入可关闭布局适配。
+@import 'themes/engineering_layout03';
+
+// Repository structure and list-page presentation; original implementation retained.
+@import 'themes/engineering_repository_refinement';
+
+// Fixes requested in the UI issue document v1; previous rules are preserved.
+@import 'themes/engineering_issues_v1';
+
+// Presentation updates requested in issue document v2.
+@import "themes/engineering_issues_v2";
+
+// Compact page toolbars; original heading presentation remains commented.
+@import "themes/engineering_compact_toolbars";
+
+// Consistent native list surfaces and compact page identity.
+@import "themes/engineering_page_consistency";

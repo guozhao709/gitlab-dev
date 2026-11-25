@@ -237,15 +237,17 @@ module SearchHelper
       result.concat([
         { category: "In this project", label: _("Issues"),         url: project_issues_path(@project) },
         { category: "In this project", label: _("Merge requests"), url: project_merge_requests_path(@project) },
-        { category: "In this project", label: _("Milestones"),     url: project_milestones_path(@project) },
+        # Milestone pages are intentionally hidden; keep their search shortcut disabled.
+        # { category: "In this project", label: _("Milestones"),     url: project_milestones_path(@project) },
         { category: "In this project", label: _("Snippets"),       url: project_snippets_path(@project) },
         { category: "In this project", label: _("Members"),        url: project_project_members_path(@project) },
         { category: "In this project", label: _("Wiki"),           url: project_wikis_path(@project) }
       ])
 
-      if can?(current_user, :read_feature_flag, @project)
-        result << { category: "In this project", label: _("Feature Flags"), url: project_feature_flags_path(@project) }
-      end
+      # Feature flag pages are intentionally hidden; keep this shortcut disabled.
+      # if can?(current_user, :read_feature_flag, @project)
+      #   result << { category: "In this project", label: _("Feature Flags"), url: project_feature_flags_path(@project) }
+      # end
 
       result
     else

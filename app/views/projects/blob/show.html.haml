@@ -11,7 +11,8 @@
 #tree-holder.tree-holder
   = render 'blob', blob: @blob
 
-  - if can_modify_blob?(@blob)
+  -# LFS files cannot be edited or replaced in the web UI, but can be deleted.
+  - if can_modify_blob?(@blob, allow_lfs: true)
     = render 'projects/blob/remove'
 
   - title = _("Replace %{blob_name}") % { blob_name: @blob.name }

@@ -1,0 +1,28 @@
+%tr.group-row{ data: { qa_selector: 'group_row_content' } }
+  %td
+    .engineering-admin-identity
+      .avatar-container.rect-avatar.s40.gl-flex-shrink-0
+        = group_icon(group, class: 'avatar s40')
+      %div
+        = link_to group.full_name, [:admin, group], class: 'group-name', data: { qa_selector: 'group_name_link' }
+        - if group.description.present?
+          .engineering-admin-description.md= markdown_field(group, :description)
+        = render_if_exists 'admin/namespace_plan_badge', namespace: group, css_class: 'gl-mt-2'
+        = render_if_exists 'admin/groups/marked_for_deletion_badge', group: group, css_class: 'gl-mt-2'
+  %td
+    .engineering-admin-metrics
+      %span
+        = sprite_icon('bookmark', css_class: 'gl-mr-2')
+        = number_with_delimiter(group.projects.count)
+      %span
+        = sprite_icon('users', css_class: 'gl-mr-2')
+        = number_with_delimiter(group.users_count)
+  %td
+    %span.engineering-admin-visibility.has-tooltip{ title: visibility_icon_description(group) }
+      = visibility_level_icon(group.visibility_level)
+      = group.private? ? _('Private') : (group.internal? ? _('Internal') : _('Public'))
+  %td= storage_counter(group.storage_size)
+  %td.engineering-admin-time= time_ago_with_tooltip(group.updated_at)
+  %td.engineering-admin-actions
+    = link_to _('Edit'), admin_group_edit_path(group), id: "edit_#{dom_id(group)}", class: 'btn gl-button btn-default'
+    = link_to _('Delete'), [:admin, group], aria: { label: _('Remove') }, data: { confirm: _("Are you sure you want to remove %{group_name}?") % { group_name: group.name }, confirm_btn_variant: 'danger' }, method: :delete, class: 'gl-button btn btn-danger'

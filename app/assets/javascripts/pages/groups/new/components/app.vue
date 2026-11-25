@@ -17,14 +17,14 @@ const PANELS = [
     illustration: newGroupIllustration,
     details: createGroupDescriptionDetails,
   },
-  {
-    name: 'import-group-pane',
-    selector: '#import-group-pane',
-    title: s__('GroupsNew|Import group'),
-    description: s__('GroupsNew|Import a group and related data from another GitRepo instance.'),
-    illustration: importGroupIllustration,
-    details: 'Migrate your existing groups from another instance of GitRepo.',
-  },
+  // {
+  //   name: 'import-group-pane',
+  //   selector: '#import-group-pane',
+  //   title: s__('GroupsNew|Import group'),
+  //   description: s__('GroupsNew|Import a group and related data from another GitRepo instance.'),
+  //   illustration: importGroupIllustration,
+  //   details: 'Migrate your existing groups from another instance of GitRepo.',
+  // },
 ];
 
 export default {
@@ -44,7 +44,7 @@ export default {
 
 <template>
   <new-namespace-page
-    :jump-to-last-persisted-panel="hasErrors"
+    :jump-to-last-persisted-panel="true"
     :initial-breadcrumb="__('New group')"
     :panels="$options.PANELS"
     :title="s__('GroupsNew|Create new group')"

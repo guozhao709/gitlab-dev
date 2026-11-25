@@ -416,10 +416,28 @@ describe('Blob content viewer component', () => {
           replacePath,
           deletePath: webPath,
           canPushCode: pushCode,
+          canDelete: true,
           canLock: true,
           isLocked: false,
           emptyRepo: empty,
         });
+      });
+
+      it('allows deleting an LFS file when the user can push to its branch', async () => {
+        await createComponent(
+          {
+            blob: {
+              ...simpleViewerMock,
+              canModifyBlob: false,
+              canCurrentUserPushToBranch: true,
+              storedExternally: true,
+              externalStorage: 'lfs',
+            },
+          },
+          mount,
+        );
+
+        expect(findBlobButtonGroup().props('canDelete')).toBe(true);
       });
 
       it('does not render if not logged in', async () => {

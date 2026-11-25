@@ -3,4 +3,8 @@
 - sidebar       "dashboard"
 - @hide_breadcrumbs = true
 
+- if current_user
+  - nav 'engineering_dashboard'
+  - @left_sidebar = true
+
 = render template: "layouts/application"

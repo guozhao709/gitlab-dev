@@ -17,6 +17,17 @@ RSpec.describe Admin::JobsController do
         expect(assigns(:builds)).to be_a(Kaminari::PaginatableWithoutCount)
         expect(assigns(:builds).count).to be(1)
       end
+
+      it 'counts only builds whose projects still exist', :aggregate_failures do
+        existing_build = create(:ci_build)
+        deleted_project_build = create(:ci_build)
+        Project.where(id: deleted_project_build.project_id).delete_all
+
+        get :index
+
+        expect(assigns(:all_builds)).to contain_exactly(existing_build)
+        expect(assigns(:builds)).to contain_exactly(existing_build)
+      end
     end
 
     context 'without admin access' do

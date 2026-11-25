@@ -1,0 +1,11 @@
+-# Original presentation retained for issue document v2.
+-# .engineering-page-intro
+-#   .engineering-page-intro-copy
+-#     %p.engineering-page-context= @project.full_path
+-#     %h1= title
+-#     - if local_assigns[:description].present?
+-#       %p.engineering-page-description= description
+
+-# Retain the shared styling anchor and an accessible title without the repeated visual intro.
+.engineering-page-intro.engineering-page-intro-compact
+  %h1.gl-sr-only= title

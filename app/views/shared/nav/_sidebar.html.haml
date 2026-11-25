@@ -1,5 +1,6 @@
 %aside.nav-sidebar{ class: ('sidebar-collapsed-desktop' if collapsed_sidebar?), **sidebar_tracking_attributes_by_object(sidebar.container), 'aria-label': sidebar.aria_label }
   .nav-sidebar-inner-scroll
+    = render 'shared/nav/engineering_brand'
     %ul.sidebar-top-level-items{ data: { qa_selector: sidebar_qa_selector(sidebar.container) } }
       - if sidebar.render_raw_scope_menu_partial
         = render sidebar.render_raw_scope_menu_partial
@@ -14,3 +15,5 @@
 
       = render partial: 'shared/nav/sidebar_hidden_menu_item', collection: sidebar.hidden_menu&.renderable_items
     = render 'shared/sidebar_toggle_button'
+
+  = render 'shared/nav/engineering_user'

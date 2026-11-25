@@ -1,0 +1,151 @@
+/* stylelint-disable selector-max-compound-selectors, max-nesting-depth -- Adapt the existing GitLab page and component wrappers. */
+body.engineering-layout:not(.gl-dark) {
+  // Shared card treatment for native list pages; code, diffs, logs and editor tables are excluded.
+  #content-body > .top-area,
+  #content-body > .filtered-search-block,
+  #content-body > .todos-filters,
+  #content-body > .row-content-block,
+  .engineering-runner-toolbar {
+    background: var(--engineering-surface);
+    border: 1px solid var(--engineering-border);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 20px;
+  }
+
+  #content-body > .top-area {
+    margin-top: 0;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+  }
+
+  #content-body > .content-list,
+  #content-body > .table-holder,
+  #content-body > .table-responsive,
+  #content-body > .tab-content .content-list,
+  .admin-builds-table,
+  .todos-list,
+  .engineering-runner-page [data-testid='runner-list'] {
+    background: var(--engineering-surface);
+    border: 1px solid var(--engineering-border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  #content-body > .table-responsive {
+    overflow-x: auto;
+  }
+
+  #content-body > .content-list > li,
+  #content-body > .tab-content .content-list > li,
+  .admin-builds-table > li,
+  .todos-list > li {
+    padding: 16px;
+    border-bottom-color: var(--engineering-divider);
+
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+
+  #content-body > .table-responsive > table,
+  #content-body > .table-holder > table,
+  .engineering-runner-page .gl-table {
+    margin-bottom: 0;
+    color: var(--engineering-text);
+
+    th {
+      background: var(--engineering-muted-surface);
+      color: var(--engineering-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      border-bottom-color: var(--engineering-border);
+    }
+
+    th,
+    td {
+      padding: 16px;
+      vertical-align: middle;
+      border-color: var(--engineering-divider);
+    }
+
+    tbody tr:hover {
+      background: var(--engineering-muted-surface);
+    }
+  }
+
+  .engineering-runner-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .engineering-runner-search {
+    flex: 1;
+    min-width: 280px;
+
+    [data-testid='runners-filtered-search'] {
+      background: transparent !important;
+      border: 0 !important;
+      padding: 0 !important;
+    }
+  }
+
+  .engineering-runner-page > div:first-child {
+    background: var(--engineering-surface);
+    border: 1px solid var(--engineering-border);
+    border-radius: 8px;
+    padding: 0 16px;
+    margin-bottom: 12px;
+  }
+
+  .engineering-resource-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px;
+    margin: 0 0 20px;
+    border: 1px solid var(--engineering-border);
+    border-radius: 8px;
+    background: var(--engineering-surface);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .page-title-holder:has(> .gl-sr-only):not(:has(.page-title-controls)) {
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  // Keep system statistics as data cards, rather than treating their numeric values as titles.
+  &[data-page^='admin:system_info:'] .info-well {
+    border: 1px solid var(--engineering-border);
+    border-radius: 8px;
+    background: var(--engineering-surface) !important;
+  }
+
+  @media (max-width: 767.98px) {
+    .engineering-runner-search {
+      min-width: 0;
+      flex-basis: 100%;
+    }
+
+    #content-body > .top-area .nav-controls {
+      margin-left: 0;
+      width: 100%;
+    }
+  }
+}

@@ -1,0 +1,339 @@
+/* stylelint-disable selector-max-compound-selectors, max-nesting-depth -- Scoped compatibility with the existing GitLab UI utilities. */
+body.engineering-layout:not(.gl-dark) {
+  .nav-sidebar .nav-sidebar-inner-scroll {
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-bottom: 64px;
+
+    &::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+  }
+
+  .engineering-brand-copy strong.engineering-platform-name {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.4;
+    white-space: normal;
+  }
+
+  .engineering-workspace-return {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    margin: 0 12px 16px;
+    padding: 8px 10px;
+    border: 1px solid var(--engineering-sidebar-active);
+    border-radius: 6px;
+    color: var(--engineering-sidebar-text) !important;
+    font-size: 12px;
+
+    &:hover,
+    &:focus-visible {
+      background: var(--engineering-sidebar-hover);
+    }
+
+    .nav-item-name {
+      white-space: nowrap;
+    }
+  }
+
+  .engineering-header-context a.engineering-header-home {
+    color: var(--engineering-secondary);
+    font-size: 13px;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--engineering-primary);
+    }
+  }
+
+  .navbar-gitlab .navbar-sub-nav .top-nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 84px;
+    min-height: 36px;
+    height: 36px;
+    font-size: 14px;
+    line-height: 20px;
+    border-radius: 6px;
+
+    svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+  }
+
+  .navbar-gitlab .container-fluid .navbar-toggler {
+    min-width: 72px;
+    font-size: 14px;
+    height: 36px;
+  }
+
+  // Keep icon geometry safe even while page-specific bundles are loading.
+  .navbar-gitlab .gl-icon,
+  .breadcrumbs .gl-icon,
+  .nav-sidebar .gl-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  .engineering-admin-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 24px;
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--engineering-text);
+    }
+
+    > .btn {
+      margin-top: 26px;
+      flex-shrink: 0;
+    }
+  }
+
+  .engineering-admin-heading-copy {
+    min-width: 0;
+  }
+
+  .engineering-admin-toolbar,
+  .engineering-admin-content {
+    min-width: 0;
+    border: 1px solid var(--engineering-border);
+    border-radius: 8px;
+    background-color: var(--engineering-surface);
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+
+  .engineering-admin-toolbar .search-holder {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .engineering-admin-toolbar .search-field-holder {
+    flex: 1;
+    min-width: 180px;
+  }
+
+  .engineering-admin-content {
+    > .top-area {
+      margin-top: 0;
+      padding-top: 0;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom-color: var(--engineering-divider);
+    }
+
+    .filtered-search-block {
+      background-color: var(--engineering-muted-surface);
+      border-color: var(--engineering-divider);
+      border-radius: 6px;
+    }
+
+    .search-holder {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+  }
+
+  .engineering-admin-table-wrap {
+    min-width: 0;
+    overflow-x: auto;
+    background-color: var(--engineering-surface);
+    border: 1px solid var(--engineering-border);
+    border-radius: 8px;
+  }
+
+  .engineering-admin-content .engineering-admin-table-wrap {
+    margin-top: 20px;
+  }
+
+  .engineering-admin-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    font-size: 13px;
+
+    tr {
+      display: table-row;
+    }
+
+    th {
+      background-color: var(--engineering-muted-surface);
+      color: var(--engineering-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    td,
+    th {
+      display: table-cell;
+      vertical-align: middle;
+      border-bottom: 1px solid var(--engineering-divider);
+      padding: 16px;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    tbody tr:hover {
+      background-color: var(--engineering-muted-surface);
+    }
+
+    td:first-child {
+      min-width: 220px;
+      width: 34%;
+    }
+  }
+
+  .engineering-admin-identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+
+    > div:last-child {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .group-name,
+    .project-name {
+      font-weight: 600;
+      color: var(--engineering-text);
+    }
+  }
+
+  .engineering-admin-description {
+    margin-top: 5px;
+    max-width: 44ch;
+    color: var(--engineering-secondary);
+    font-size: 12px;
+
+    p {
+      margin-bottom: 0;
+    }
+  }
+
+  .engineering-admin-metrics,
+  .engineering-admin-visibility {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    white-space: nowrap;
+    color: var(--engineering-secondary);
+  }
+
+  .engineering-admin-metrics > span {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .engineering-admin-time {
+    white-space: nowrap;
+    color: var(--engineering-secondary);
+    font-size: 12px;
+  }
+
+  .engineering-admin-actions {
+    text-align: right;
+    white-space: nowrap;
+
+    .btn + .btn {
+      margin-left: 6px;
+    }
+  }
+
+  .engineering-admin-empty {
+    text-align: center;
+    color: var(--engineering-secondary);
+    padding: 40px;
+  }
+
+  .engineering-admin-status {
+    display: inline-block;
+    padding: 3px 7px;
+    border-radius: 4px;
+    background-color: var(--engineering-soft);
+    color: var(--engineering-secondary);
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  @media (min-width: 768px) {
+    .sidebar-collapsed-desktop .engineering-workspace-return {
+      justify-content: center;
+      margin: 0 4px 12px;
+      padding: 8px 0;
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 1199.98px) {
+    .nav-sidebar:not(.sidebar-expanded-mobile) .engineering-workspace-return {
+      justify-content: center;
+      margin: 0 4px 12px;
+      padding: 8px 0;
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    .engineering-admin-heading {
+      flex-wrap: wrap;
+      gap: 14px;
+
+      h1 {
+        font-size: 24px;
+      }
+
+      > .btn {
+        margin-top: 0;
+      }
+    }
+
+    .engineering-admin-toolbar,
+    .engineering-admin-content {
+      padding: 14px;
+    }
+  }
+}
+
+body.engineering-auth .engineering-platform-name {
+  display: flex;
+  flex-direction: column;
+  font-size: 16px !important;
+  line-height: 1.35;
+  letter-spacing: 0 !important;
+}
+
+@media (max-width: 767.98px) {
+  body.engineering-auth .engineering-auth-header > span {
+    display: none;
+  }
+}

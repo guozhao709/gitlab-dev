@@ -180,6 +180,17 @@ RSpec.describe SearchHelper do
           allow(self).to receive(:can?).with(user, :read_feature_flag, @project).and_return(false)
         end
 
+        it 'does not expose hidden milestone or feature flag shortcuts', :aggregate_failures do
+          allow(self).to receive(:can?).with(user, :read_feature_flag, @project).and_return(true)
+
+          urls = send(:project_autocomplete).map { |item| item[:url] }
+
+          expect(urls).not_to include(project_milestones_path(@project))
+          expect(urls).not_to include(project_feature_flags_path(@project))
+          expect(urls).to include(project_snippets_path(@project))
+          expect(urls).to include(project_issues_path(@project))
+        end
+
         it 'returns repository related labels based on users abilities', :aggregate_failures do
           expect(search_autocomplete_opts("Files").size).to eq(1)
           expect(search_autocomplete_opts("Commits").size).to eq(1)

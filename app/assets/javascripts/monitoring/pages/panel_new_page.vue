@@ -38,7 +38,10 @@ export default {
         :title="$options.i18n.backToDashboard"
         class="gl-mr-5"
       />
-      <h1 class="gl-font-size-h1 gl-my-0">{{ s__('Metrics|Add panel') }}</h1>
+      <!-- Original page title retained.
+<h1 class="gl-font-size-h1 gl-my-0">{{ s__('Metrics|Add panel') }}</h1>
+      -->
+      <h1 class="gl-sr-only gl-font-size-h1 gl-my-0">{{ s__('Metrics|Add panel') }}</h1>
     </div>
     <dashboard-panel-builder />
   </div>
