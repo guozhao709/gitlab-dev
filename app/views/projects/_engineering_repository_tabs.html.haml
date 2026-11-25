@@ -1,0 +1,5 @@
+-# Use only existing destinations; conceptual model-asset features are not exposed.
+%nav.engineering-repository-tabs{ 'aria-label': '仓库内容' }
+  = link_to '文件', project_tree_path(project, ref), class: 'engineering-repository-tab is-active', aria: { current: 'page' }
+  - if readme_path = project.repository.readme_path
+    = link_to '工程说明', project_blob_path(project, tree_join(ref, readme_path)), class: 'engineering-repository-tab'

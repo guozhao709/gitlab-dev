@@ -2,7 +2,8 @@
 - breadcrumb_title @application.name
 - page_title _("Edit"), @application.name, _("Applications")
 
-%h3.page-title
+-# %h3.page-title
+%h3.page-title.gl-sr-only
   = _('Edit application')
 - @url = admin_application_path(@application)
 = render 'form', application: @application

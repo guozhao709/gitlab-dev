@@ -3,6 +3,7 @@
 - page_title _("New Issue")
 
 .top-area.flex-lg-row
-  %h3.page-title= _("New Issue")
+  -# %h3.page-title= _("New Issue")
+  %h3.page-title.gl-sr-only= _("New Issue")
 
 = render "form"

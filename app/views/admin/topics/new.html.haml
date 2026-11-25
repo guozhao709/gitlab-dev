@@ -1,4 +1,5 @@
 - page_title _("New topic")
-%h3.page-title= _('New topic')
+-# %h3.page-title= _('New topic')
+%h3.page-title.gl-sr-only= _('New topic')
 %hr
 = render 'form', url: admin_topics_path(@topic)

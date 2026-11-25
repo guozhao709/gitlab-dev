@@ -4,12 +4,17 @@
 = content_for :flash_message do
   = render 'shared/project_limit'
 
-.page-title-holder.d-flex.align-items-center
-  %h1.page-title= _('Projects')
-
-  - if current_user.can_create_project?
-    .page-title-controls
-      = link_to _("New project"), new_project_path, class: "gl-button btn btn-confirm", data: { qa_selector: 'new_project_button' }
+-# .page-title-holder.d-flex.align-items-center
+-#   -# 原标题：%h1.page-title= _('Projects')
+-#   .engineering-page-heading
+-#     %h1.page-title 项目工作台
+-#     %p.engineering-page-description 集中浏览工程项目，继续代码、模型与文档协作。
+-#
+-#   - if current_user.can_create_project?
+-#     .page-title-controls
+-#       = link_to _("New project"), new_project_path, class: "gl-button btn btn-confirm", data: { qa_selector: 'new_project_button' }
+-#
+%h1.gl-sr-only 项目工作台
 
 .top-area.scrolling-tabs-container.inner-page-scroll-tabs
   .fade-left= sprite_icon('chevron-lg-left', size: 12)
@@ -19,6 +24,9 @@
     .nav-controls
       = render 'shared/projects/search_form'
       = render 'shared/projects/dropdown'
+      - if current_user.can_create_project?
+        = link_to _("New project"), new_project_path, class: 'btn gl-button btn-confirm engineering-toolbar-action', data: { qa_selector: 'new_project_button' }
 - if feature_project_list_filter_bar
   .project-filters
-    = render 'shared/projects/search_bar', project_tab_filter: project_tab_filter
+    -# = render 'shared/projects/search_bar', project_tab_filter: project_tab_filter
+    = render 'shared/projects/search_bar', project_tab_filter: project_tab_filter, show_create_action: current_user.can_create_project?

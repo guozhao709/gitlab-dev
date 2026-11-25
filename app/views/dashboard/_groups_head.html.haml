@@ -1,9 +1,11 @@
-.page-title-holder.d-flex.align-items-center
-  %h1.page-title= _('Groups')
-
-  - if current_user.can_create_group?
-    .page-title-controls
-      = link_to _("New group"), new_group_path, class: "gl-button btn btn-confirm", data: { testid: "new-group-button" }
+-# .page-title-holder.d-flex.align-items-center
+-#   %h1.page-title= _('Groups')
+-#
+-#   - if current_user.can_create_group?
+-#     .page-title-controls
+-#       = link_to _("New group"), new_group_path, class: "gl-button btn btn-confirm", data: { testid: "new-group-button" }
+-#
+%h1.gl-sr-only= _('Groups')
 
 .top-area
   = gl_tabs_nav({ class: 'gl-flex-grow-1 gl-border-0' }) do
@@ -12,3 +14,5 @@
   .nav-controls
     = render 'shared/groups/search_form'
     = render 'shared/groups/dropdown'
+    - if current_user.can_create_group?
+      = link_to _("New group"), new_group_path, class: 'gl-button btn btn-confirm engineering-toolbar-action', data: { testid: 'new-group-button' }

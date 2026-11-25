@@ -1,6 +1,8 @@
 - page_title _('Branches')
 - add_to_breadcrumbs(_('Repository'), project_tree_path(@project))
 
+= render 'projects/engineering_page_heading', title: '分支', description: '管理开发分支，查看活跃状态并比较变更。'
+
 .top-area.gl-border-0
   = gl_tabs_nav({ class: 'gl-flex-grow-1 gl-border-b-0' }) do
     = gl_tab_link_to s_('Branches|Overview'), project_branches_path(@project), { item_active: @mode == 'overview', title: s_('Branches|Show overview of the branches') }

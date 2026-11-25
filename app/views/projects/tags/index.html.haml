@@ -2,6 +2,8 @@
 = content_for :meta_tags do
   = auto_discovery_link_tag(:atom, project_tags_url(@project, rss_url_options), title: "#{@project.name} tags")
 
+= render 'projects/engineering_page_heading', title: '标签', description: '标记工程历史中的重要版本。'
+
 .flex-list
   .top-area.adjust
     .nav-text.row-main-content

@@ -1,13 +1,21 @@
-- is_your_projects_path = current_page?(dashboard_projects_path) || current_page?(root_path)
-- is_explore_projects_path = current_page?(explore_root_path) || current_page?(trending_explore_projects_path) || current_page?(starred_explore_projects_path) || current_page?(explore_projects_path)
+-# Original project tabs retained before the 03 layout revision.
+  - is_your_projects_path = current_page?(dashboard_projects_path) || current_page?(root_path)
+  - is_explore_projects_path = current_page?(explore_root_path) || current_page?(trending_explore_projects_path) || current_page?(starred_explore_projects_path) || current_page?(explore_projects_path)
 
-= gl_tabs_nav({ class: 'scrolling-tabs nav-links gl-display-flex gl-flex-grow-1 gl-flex-nowrap gl-border-0' }) do
-  = gl_tab_link_to dashboard_projects_path, { item_active: is_your_projects_path, class: 'shortcuts-activity', data: { placement: 'right' } } do
-    = _("Your projects")
-    = gl_tab_counter_badge(limited_counter_with_delimiter(@total_user_projects_count))
-  = gl_tab_link_to starred_dashboard_projects_path, { data: { placement: 'right' } } do
-    = _("Starred projects")
-    = gl_tab_counter_badge(limited_counter_with_delimiter(@total_starred_projects_count))
-  = gl_tab_link_to _("Explore projects"), explore_root_path, { item_active: is_explore_projects_path, data: { placement: 'right' } }
-  = gl_tab_link_to _("Explore topics"), topics_explore_projects_path, { data: { placement: 'right' } }
-  = render_if_exists "dashboard/removed_projects_tab"
+  = gl_tabs_nav({ class: 'scrolling-tabs nav-links gl-display-flex gl-flex-grow-1 gl-flex-nowrap gl-border-0' }) do
+    = gl_tab_link_to dashboard_projects_path, { item_active: is_your_projects_path, class: 'shortcuts-activity', data: { placement: 'right' } } do
+      = _("Your projects")
+      = gl_tab_counter_badge(limited_counter_with_delimiter(@total_user_projects_count))
+    = gl_tab_link_to starred_dashboard_projects_path, { data: { placement: 'right' } } do
+      = _("Starred projects")
+      = gl_tab_counter_badge(limited_counter_with_delimiter(@total_starred_projects_count))
+    = gl_tab_link_to _("Explore projects"), explore_root_path, { item_active: is_explore_projects_path, data: { placement: 'right' } }
+    = gl_tab_link_to _("Explore topics"), topics_explore_projects_path, { data: { placement: 'right' } }
+    = render_if_exists "dashboard/removed_projects_tab"
+
+-# Reuse existing project scopes, permissions and queries.
+= gl_tabs_nav({ class: 'scrolling-tabs nav-links gl-display-flex gl-flex-grow-1 gl-flex-nowrap gl-border-0 engineering-project-scopes' }) do
+  = gl_tab_link_to '全部可浏览', explore_projects_path, item_active: current_page?(explore_root_path) || current_page?(explore_projects_path)
+  = gl_tab_link_to '我参与的', dashboard_projects_path, item_active: current_page?(dashboard_projects_path) || current_page?(root_path)
+  = gl_tab_link_to '星标项目', starred_dashboard_projects_path, item_active: current_page?(starred_dashboard_projects_path)
+  = render_if_exists 'dashboard/removed_projects_tab'

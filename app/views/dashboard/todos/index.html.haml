@@ -6,8 +6,10 @@
 = render_dashboard_ultimate_trial(current_user)
 - add_page_specific_style 'page_bundles/todos'
 
-.page-title-holder.d-flex.align-items-center
-  %h1.page-title= _("To-Do List")
+-# .page-title-holder.d-flex.align-items-center
+-#   %h1.page-title= _("To-Do List")
+-#
+%h1.gl-sr-only= _("To-Do List")
 
 - if current_user.todos.any?
   .top-area

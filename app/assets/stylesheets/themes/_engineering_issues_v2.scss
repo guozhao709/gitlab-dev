@@ -1,0 +1,120 @@
+/* stylelint-disable selector-max-compound-selectors, max-nesting-depth -- Match existing GitLab navigation and utility selectors. */
+body.engineering-layout:not(.gl-dark) {
+  .navbar-gitlab .title-container {
+    align-items: center !important;
+    gap: 20px;
+    min-width: 0;
+    flex-shrink: 1;
+  }
+
+  .navbar-gitlab .title {
+    flex-shrink: 0;
+    margin-right: 0;
+  }
+
+  .engineering-header-context {
+    flex: 0 1 auto;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--engineering-secondary);
+
+    a,
+    a.engineering-header-home {
+      color: var(--engineering-secondary);
+      font-size: inherit;
+      font-weight: 400;
+    }
+
+    ol.engineering-header-location {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+      color: inherit;
+
+      li {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+        list-style: none;
+        color: inherit;
+
+        &::before,
+        &::marker {
+          content: none;
+        }
+
+        + li::before {
+          content: '/';
+          color: var(--engineering-secondary);
+        }
+      }
+    }
+  }
+
+  // Apply to both the initial HAML link and its mounted Vue replacement.
+  .navbar-gitlab .navbar-sub-nav .top-nav-toggle {
+    min-width: 96px;
+    min-height: 42px;
+    height: 42px;
+    padding: 0 16px !important;
+    border: 1px solid var(--engineering-border) !important;
+    border-radius: 7px;
+    background-color: var(--engineering-muted-surface);
+    font-size: 15px !important;
+    line-height: 22px;
+    font-weight: 600;
+
+    .gl-icon {
+      width: 20px;
+      height: 20px;
+    }
+
+    &:hover,
+    &:focus,
+    &[aria-expanded='true'] {
+      background-color: var(--engineering-soft);
+      border-color: var(--engineering-primary-border) !important;
+    }
+  }
+
+  // Text visibility and native collapse classes change together, without a width lag.
+  .nav-sidebar,
+  .nav-sidebar .toggle-sidebar-button,
+  .page-with-contextual-sidebar,
+  .navbar-gitlab {
+    transition: none !important;
+  }
+
+  .engineering-page-intro.engineering-page-intro-compact {
+    margin: 0;
+    padding: 0;
+  }
+
+  @media (min-width: 1200px) {
+    .navbar-gitlab .title-container {
+      margin-right: 20px;
+    }
+  }
+
+  @media (max-width: 1199.98px) {
+    .navbar-gitlab .title-container {
+      gap: 12px;
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    .navbar-gitlab .container-fluid .navbar-toggler {
+      min-height: 40px;
+      height: 40px;
+      border: 1px solid var(--engineering-border) !important;
+      border-radius: 6px;
+      background-color: var(--engineering-muted-surface);
+      font-size: 15px;
+    }
+  }
+}

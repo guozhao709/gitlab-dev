@@ -4,4 +4,8 @@
 - unless current_user
   - header_title _("Explore GitRepo"), explore_root_path
 
+- if current_user
+  - nav 'engineering_dashboard'
+  - @left_sidebar = true
+
 = render template: "layouts/application"

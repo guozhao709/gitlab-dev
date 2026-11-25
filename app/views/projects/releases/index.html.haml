@@ -2,4 +2,6 @@
 - if use_startup_query_for_index_page?
   - add_page_startup_graphql_call('releases/all_releases', index_page_startup_query_variables)
 
+= render 'projects/engineering_page_heading', title: '发布', description: '查看发布说明、版本标签与已有交付资源。'
+
 #js-releases-page{ data: data_for_releases_page }

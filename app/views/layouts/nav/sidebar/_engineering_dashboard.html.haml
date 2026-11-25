@@ -1,0 +1,24 @@
+-# 03 global workspace: reuse existing routes and pages.
+%aside.nav-sidebar.engineering-global-sidebar{ class: ('sidebar-collapsed-desktop' if collapsed_sidebar?), 'aria-label': '全局工作区导航' }
+  .nav-sidebar-inner-scroll
+    = render 'shared/nav/engineering_brand'
+    .engineering-navigation-caption 全局工作区
+    %ul.sidebar-top-level-items
+      = nav_link(path: ['root#index', 'dashboard/projects#index', 'dashboard/projects#starred', 'explore/projects#index']) do
+        = link_to explore_projects_path do
+          .nav-icon-container= sprite_icon('project')
+          %span.nav-item-name 项目工作台
+      = nav_link(controller: 'dashboard/groups') do
+        = link_to dashboard_groups_path do
+          .nav-icon-container= sprite_icon('group')
+          %span.nav-item-name 群组
+      = nav_link(controller: 'dashboard/todos') do
+        = link_to dashboard_todos_path do
+          .nav-icon-container= sprite_icon('todo-done')
+          %span.nav-item-name 待办事项
+      = nav_link(controller: 'profiles') do
+        = link_to profile_path do
+          .nav-icon-container= sprite_icon('settings')
+          %span.nav-item-name 个人设置
+    = render 'shared/sidebar_toggle_button'
+  = render 'shared/nav/engineering_user'

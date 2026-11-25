@@ -1,0 +1,42 @@
+-# Only existing, authorized project data is shown in the auxiliary column.
+%section.engineering-summary-section
+  %h2 工程概览
+  %dl.engineering-summary-list
+    %div
+      %dt 当前引用
+      %dd= ref
+    %div
+      %dt 默认分支
+      %dd= project.default_branch
+    %div
+      %dt 项目路径
+      %dd= project.full_path
+    %div
+      %dt 项目 ID
+      %dd= project.id
+    - if @last_commit
+      %div
+        %dt 最近提交
+        %dd= time_ago_with_tooltip(@last_commit.committed_date)
+- if can?(current_user, :download_code, project)
+  - languages = project.present(current_user: current_user).repository_languages
+  - if languages.present?
+    %section.engineering-summary-section
+      %h2 仓库语言
+      .progress.repository-languages-bar.engineering-language-bar
+        - languages.each do |language|
+          = language_progress(language)
+      %ul.engineering-language-list
+        - languages.each do |language|
+          %li
+            %span.engineering-language-name
+              %span.engineering-language-dot{ style: "background-color: #{language.color}", 'aria-hidden': true }
+              = language.name
+            %span= number_to_percentage(language.share, precision: 1)
+  - if readme_path = project.repository.readme_path
+    %section.engineering-summary-section
+      %h2 工程文档
+      = link_to project_blob_path(project, tree_join(ref, readme_path)), class: 'engineering-document-link' do
+        = sprite_icon('document', css_class: 'gl-mr-2')
+        %span README
+        = sprite_icon('chevron-right', css_class: 'gl-ml-auto')

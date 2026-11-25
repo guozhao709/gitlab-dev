@@ -10,5 +10,7 @@
 - else
   = render 'explore/head'
 
-= render 'explore/projects/nav' unless Feature.enabled?(:project_list_filter_bar) && current_user
+-# 原浏览项目二级导航保留；登录后采用同一工作台范围导航。
+-# = render 'explore/projects/nav' unless Feature.enabled?(:project_list_filter_bar) && current_user
+= render 'explore/projects/nav' unless current_user
 = render 'projects', projects: @projects

@@ -1,5 +1,7 @@
 %aside.nav-sidebar.qa-admin-sidebar{ class: ("sidebar-collapsed-desktop" if collapsed_sidebar?), 'aria-label': _('Admin navigation') }
   .nav-sidebar-inner-scroll
+    = render 'shared/nav/engineering_brand'
+    = render 'shared/nav/engineering_workspace_return'
     .context-header
       = link_to admin_projects_path, title: _('Admin Overview'), class: 'has-tooltip', data: { container: 'body', placement: 'right' } do
         %span{ class: ['avatar-container', 'settings-avatar', 'rect-avatar', 's32'] }
@@ -192,3 +194,5 @@
                   = _('Preferences')
 
     = render 'shared/sidebar_toggle_button'
+
+  = render 'shared/nav/engineering_user'

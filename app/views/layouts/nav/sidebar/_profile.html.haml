@@ -1,5 +1,7 @@
 %aside.nav-sidebar{ class: ("sidebar-collapsed-desktop" if collapsed_sidebar?), **sidebar_tracking_attributes_by_object(current_user), 'aria-label': _('User settings') }
   .nav-sidebar-inner-scroll
+    = render 'shared/nav/engineering_brand'
+    = render 'shared/nav/engineering_workspace_return'
     .context-header
       = link_to profile_path, title: _('Profile Settings'), class: 'has-tooltip', data: { container: 'body', placement: 'right' } do
         %span{ class: ['avatar-container', 'settings-avatar', 's32'] }
@@ -155,3 +157,5 @@
         = render_if_exists 'layouts/nav/sidebar/profile_usage_quotas_link'
 
     = render 'shared/sidebar_toggle_button'
+
+  = render 'shared/nav/engineering_user'

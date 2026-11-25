@@ -2,13 +2,19 @@
 - page_classes = page_classes.flatten.compact
 - body_classes = [user_application_theme, user_tab_width, @body_class, client_class_list, *custom_diff_color_classes]
 
+- body_classes << 'engineering-layout'
+
 !!! 5
 %html{ lang: I18n.locale, class: page_classes }
   = render "layouts/head"
   %body{ class: body_classes, data: body_data }
     = render "layouts/init_auto_complete" if @gfm_form
     = render "layouts/init_client_detection_flags"
-    = render 'peek/bar'
+    -# 原诊断条直接输出保留：= render 'peek/bar'
+    - if performance_bar_enabled?
+      %details.engineering-diagnostics
+        %summary 性能诊断
+        = render 'peek/bar'
     = header_message
     = render partial: "layouts/header/default", locals: { project: @project, group: @group }
     = render 'layouts/page', sidebar: sidebar, nav: nav

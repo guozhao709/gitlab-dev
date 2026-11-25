@@ -4,6 +4,8 @@
 = content_for :meta_tags do
   = auto_discovery_link_tag(:atom, project_commits_path(@project, @ref, rss_url_options), title: "#{@project.name}:#{@ref} commits")
 
+= render 'projects/engineering_page_heading', title: '提交记录', description: '按分支查看工程变更与提交历史。'
+
 .js-project-commits-show{ 'data-commits-limit' => @limit }
   .tree-holder
     .nav-block

@@ -4,6 +4,8 @@
 - add_page_specific_style 'page_bundles/ci_status'
 - admin = local_assigns.fetch(:admin, false)
 
+= render 'projects/engineering_page_heading', title: '作业', description: '查看原流水线作业、状态和执行结果。'
+
 - if Feature.enabled?(:jobs_table_vue, @project)
   #js-jobs-table{ data: { admin: admin, full_path: @project.full_path, job_statuses: job_statuses.to_json, pipeline_editor_path: project_ci_pipeline_editor_path(@project), empty_state_svg_path: image_path('jobs-empty-state.svg') } }
 - else

@@ -2,7 +2,8 @@
 - add_to_breadcrumbs @user.name, admin_user_identities_path(@user)
 - breadcrumb_title _('Edit Identity')
 - page_title _("Edit"), @identity.provider, _("Identities"), @user.name, _("Users")
-%h3.page-title
+-# %h3.page-title
+%h3.page-title.gl-sr-only
   = _('Edit identity for %{user_name}') % { user_name: @user.name }
 %hr
 

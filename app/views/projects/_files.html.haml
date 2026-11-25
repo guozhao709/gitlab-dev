@@ -1,3 +1,30 @@
+-# Original presentation retained before repository layout refinement.
+-# - is_project_overview = local_assigns.fetch(:is_project_overview, false)
+-# - ref = local_assigns.fetch(:ref) { current_ref }
+-# - project = local_assigns.fetch(:project) { @project }
+-# - show_auto_devops_callout = show_auto_devops_callout?(@project)
+-# - add_page_startup_api_call logs_file_project_ref_path(@project, ref, @path, format: "json", offset: 0)
+-# - if readme_path = @project.repository.readme_path
+-#   - add_page_startup_api_call project_blob_path(@project, tree_join(@ref, readme_path), viewer: "rich", format: "json")
+-#
+-# #tree-holder.tree-holder.clearfix
+-#   .nav-block.gl-display-flex.gl-xs-flex-direction-column.gl-align-items-stretch
+-#     = render 'projects/tree/tree_header', tree: @tree, is_project_overview: is_project_overview
+-#
+-#   .info-well.gl-display-none.gl-sm-display-flex.project-last-commit.gl-flex-direction-column
+-#     #js-last-commit.gl-m-auto
+-#       = gl_loading_icon(size: 'md')
+-#     #js-code-owners
+-#
+-#   - if is_project_overview
+-#     .project-buttons.gl-mb-3.js-show-on-project-root
+-#       = render 'stat_anchor_list', anchors: @project.statistics_buttons(show_auto_devops_callout: show_auto_devops_callout), project_buttons: true
+-#
+-#   #js-tree-list{ data: vue_file_list_data(project, ref) }
+-#   - if can_edit_tree?
+-#     = render 'projects/blob/new_dir'
+-#
+
 - is_project_overview = local_assigns.fetch(:is_project_overview, false)
 - ref = local_assigns.fetch(:ref) { current_ref }
 - project = local_assigns.fetch(:project) { @project }
@@ -6,20 +33,29 @@
 - if readme_path = @project.repository.readme_path
   - add_page_startup_api_call project_blob_path(@project, tree_join(@ref, readme_path), viewer: "rich", format: "json")
 
-#tree-holder.tree-holder.clearfix
-  .nav-block.gl-display-flex.gl-xs-flex-direction-column.gl-align-items-stretch
-    = render 'projects/tree/tree_header', tree: @tree, is_project_overview: is_project_overview
+.engineering-repository-layout
+  .engineering-repository-main
+    = render 'projects/engineering_repository_tabs', project: project, ref: ref
+    #tree-holder.tree-holder.clearfix
+      .nav-block.gl-display-flex.gl-xs-flex-direction-column.gl-align-items-stretch
+        = render 'projects/tree/tree_header', tree: @tree, is_project_overview: is_project_overview
 
-  .info-well.gl-display-none.gl-sm-display-flex.project-last-commit.gl-flex-direction-column
-    #js-last-commit.gl-m-auto
-      = gl_loading_icon(size: 'md')
-    #js-code-owners
+      .info-well.gl-display-none.gl-sm-display-flex.project-last-commit.gl-flex-direction-column
+        #js-last-commit.gl-m-auto
+          = gl_loading_icon(size: 'md')
+        #js-code-owners
 
-  - if is_project_overview
-    .project-buttons.gl-mb-3.js-show-on-project-root
-      = render 'stat_anchor_list', anchors: @project.statistics_buttons(show_auto_devops_callout: show_auto_devops_callout), project_buttons: true
+      -# Inline quick actions are retained in the expandable area below.
 
-  #js-tree-list{ data: vue_file_list_data(project, ref) }
-  - if can_edit_tree?
-    = render 'projects/blob/new_dir'
+      #js-tree-list{ data: vue_file_list_data(project, ref) }
+      - if can_edit_tree?
+        = render 'projects/blob/new_dir'
 
+      - if is_project_overview
+        %details.engineering-repository-shortcuts.js-show-on-project-root
+          %summary 仓库快捷操作
+          .project-buttons.gl-mb-3.js-show-on-project-root
+            = render 'stat_anchor_list', anchors: @project.statistics_buttons(show_auto_devops_callout: show_auto_devops_callout), project_buttons: true
+
+  %aside.engineering-repository-summary{ 'aria-label': '工程信息' }
+    = render 'projects/engineering_repository_summary', project: project, ref: ref
