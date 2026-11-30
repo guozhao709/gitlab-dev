@@ -1,19 +1,52 @@
--# Original presentation retained for issue document v1.
--# - page_title _("Users")
--#
--# = render 'tabs'
--#
--# .tab-content
--#   .tab-pane.active
--#     = render 'users'
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-admin'].compact.join(' ')
+-# Apply Chinese only when rendering this desktop template.
+- content_for :engineering_chinese_ui, "true"
+- Gitlab::I18n.with_locale('zh_CN') do
+  - @hide_search_settings = true
+  - @hide_breadcrumbs = true
+  -# ===== 本轮修改前的原实现（按用户要求就地注释保留） =====
+  -# -# Original presentation retained for issue document v1.
+  -# -# - page_title _("Users")
+  -# -#
+  -# -# = render 'tabs'
+  -# -#
+  -# -# .tab-content
+  -# -#   .tab-pane.active
+  -# -#     = render 'users'
+  -# 
+  -# - page_title _("Users")
+  -# 
+  -# = render 'admin/engineering_heading', title: '用户管理', description: '按原有筛选查看账户、状态及已有管理操作。', action_path: new_admin_user_path, action_label: s_('AdminUsers|New user')
+  -# 
+  -# .engineering-admin-content
+  -#   = render 'tabs'
+  -# 
+  -#   .tab-content
+  -#     .tab-pane.active
+  -#       = render 'users'
+  -# ===== 新前端实现 =====
+  .ui3-page.gz5-workspace.ui3-page-list{ data: { ui3_screen: 'admin-users' } }
+    .ui3-page-header
+      %div
+        %h1 用户管理
+    .ui3-native-body
+      -# Original presentation retained for issue document v1.
+      -# - page_title _("Users")
+      -#
+      -# = render 'tabs'
+      -#
+      -# .tab-content
+      -#   .tab-pane.active
+      -#     = render 'users'
 
-- page_title _("Users")
+      - page_title _("Users")
 
-= render 'admin/engineering_heading', title: '用户管理', description: '按原有筛选查看账户、状态及已有管理操作。', action_path: new_admin_user_path, action_label: s_('AdminUsers|New user')
+      = render 'admin/engineering_heading', title: '用户管理', description: '按原有筛选查看账户、状态及已有管理操作。', action_path: new_admin_user_path, action_label: s_('AdminUsers|New user')
 
-.engineering-admin-content
-  = render 'tabs'
+      .engineering-admin-content
+        = render 'tabs'
 
-  .tab-content
-    .tab-pane.active
-      = render 'users'
+        .tab-content
+          .tab-pane.active
+            = render 'users'

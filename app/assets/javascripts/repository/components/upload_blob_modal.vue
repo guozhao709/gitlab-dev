@@ -237,6 +237,7 @@ export default {
   validFileMimetypes: [],
 };
 </script>
+<!-- 本轮修改前的原模板（按用户要求就地注释）
 <template>
   <gl-form>
     <gl-modal
@@ -249,6 +250,74 @@ export default {
     >
       <upload-dropzone
         class="gl-h-200! gl-mb-4"
+        :valid-file-mimetypes="$options.validFileMimetypes"
+        :is-file-valid="() => true"
+        @change="setFiles"
+        directory
+      >
+        <div
+          v-if="files.length"
+          class="card upload-dropzone-card upload-dropzone-border gl-w-full gl-h-full gl-align-items-center gl-p-3"
+          style="overflow-y: auto;"
+        >
+          <div
+            v-for="({ file, path }, index) in files"
+            :key="path"
+            class="gl-display-flex gl-align-items-center gl-py-2 gl-w-full"
+            :class="{ 'gl-border-b-1': index < files.length - 1 }"
+          >
+            <gl-icon name="doc-text" :size="16" class="gl-mr-3 gl-text-secondary gl-flex-shrink-0" />
+            <div class="gl-flex-grow-1 gl-min-w-0">
+              <div class="gl-font-weight-bold gl-text-truncate">{{ path }}</div>
+              <div class="gl-text-secondary gl-font-sm">{{ fileSize(file.size) }}</div>
+            </div>
+            <gl-button
+              category="tertiary"
+              variant="danger"
+              :disabled="loading"
+              icon="remove"
+              :aria-label="$options.i18n.REMOVE_FILE_TEXT"
+              @click="removeFile(index)"
+            />
+          </div>
+        </div>
+      </upload-dropzone>
+      <gl-form-group :label="$options.i18n.COMMIT_LABEL" label-for="commit_message">
+        <gl-form-textarea v-model="commit" name="commit_message" :disabled="loading" />
+      </gl-form-group>
+      <gl-form-group
+        v-if="canPushCode"
+        :label="$options.i18n.TARGET_BRANCH_LABEL"
+        label-for="branch_name"
+      >
+        <gl-form-input v-model="target" :disabled="loading" name="branch_name" />
+      </gl-form-group>
+      <gl-toggle
+        v-if="showCreateNewMrToggle"
+        v-model="createNewMr"
+        :disabled="loading"
+        :label="$options.i18n.TOGGLE_CREATE_MR_LABEL"
+      />
+      <gl-alert v-if="!canPushCode" variant="info" :dismissible="false" class="gl-mt-3">
+        {{ $options.i18n.NEW_BRANCH_IN_FORK }}
+      </gl-alert>
+    </gl-modal>
+  </gl-form>
+</template>
+-->
+<template>
+  <gl-form class="ui3-upload-form">
+    <gl-modal
+      modal-class="ui3-native-dialog"
+      :ref="modalId"
+      :modal-id="modalId"
+      :title="modalTitle"
+      :action-primary="primaryOptions"
+      :action-cancel="cancelOptions"
+      @primary.prevent="submitForm"
+    >
+      <upload-dropzone
+        class="ui3-upload-dropzone gl-h-200! gl-mb-4"
         :valid-file-mimetypes="$options.validFileMimetypes"
         :is-file-valid="() => true"
         @change="setFiles"

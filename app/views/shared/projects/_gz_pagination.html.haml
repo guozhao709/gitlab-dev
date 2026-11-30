@@ -1,0 +1,38 @@
+- directory_path = request.path.sub(/\.json\z/, '')
+- pagination_params = params.permit(:sort, :scope, :group, :tag, :visibility_level, :name, :personal, :archived, :shared, :namespace_id).to_h
+- numbered_pages = ([1, total_pages] + ((current_page - 2)..(current_page + 2)).to_a).select { |page| page >= 1 && page <= total_pages }.uniq.sort
+.gz-numbered-pagination{ data: { total: total_count, page: current_page, total_pages: total_pages, per_page: 10 } }
+  .gz-pagination-summary
+    %span= "共 #{number_with_delimiter(total_count)} 条"
+    %span.gz-page-size 10条/页
+  %nav{ 'aria-label': '项目列表分页' }
+    %ul.gz-page-numbers
+      %li
+        - if current_page > 1
+          = link_to directory_path + '?' + pagination_params.merge('page' => current_page - 1).to_query, class: 'gz-page-link', rel: 'prev', 'aria-label': '上一页' do
+            = sprite_icon('chevron-left', size: 16)
+        - else
+          %span.gz-page-link.is-disabled{ 'aria-disabled': 'true', 'aria-label': '上一页' }= sprite_icon('chevron-left', size: 16)
+      - previous_page = nil
+      - numbered_pages.each do |page|
+        - if previous_page && page - previous_page > 1
+          %li.gz-page-gap{ 'aria-hidden': 'true' } …
+        %li
+          - if page == current_page
+            %span.gz-page-link.is-current{ 'aria-current': 'page', 'aria-label': "第 #{page} 页" }= page
+          - else
+            = link_to page, directory_path + '?' + pagination_params.merge('page' => page).to_query, class: 'gz-page-link', 'aria-label': "第 #{page} 页"
+        - previous_page = page
+      %li
+        - if current_page < total_pages
+          = link_to directory_path + '?' + pagination_params.merge('page' => current_page + 1).to_query, class: 'gz-page-link', rel: 'next', 'aria-label': '下一页' do
+            = sprite_icon('chevron-right', size: 16)
+        - else
+          %span.gz-page-link.is-disabled{ 'aria-disabled': 'true', 'aria-label': '下一页' }= sprite_icon('chevron-right', size: 16)
+  = form_tag directory_path, method: :get, class: 'gz-page-jump' do
+    - pagination_params.each do |key, value|
+      = hidden_field_tag key, value
+    %label{ for: 'gz-project-page' } 前往
+    = number_field_tag :page, current_page, id: 'gz-project-page', min: 1, max: total_pages, required: true, 'aria-label': '跳转页码'
+    %span 页
+    %button.btn.gl-button.btn-default.btn-sm{ type: 'submit' } 跳转

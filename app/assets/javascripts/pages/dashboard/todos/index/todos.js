@@ -180,6 +180,25 @@ export default class Todos {
 
   updateBadges(data) {
     $(document).trigger('todo:toggle', data.count);
+    const displayedCount = document.querySelector('.js-gz-displayed-count');
+    const listContainer = document.querySelector('.js-todos-list-container');
+    if (displayedCount && listContainer) {
+      displayedCount.textContent = listContainer.classList.contains('hidden')
+        ? '0'
+        : addDelimiter(listContainer.querySelectorAll('.engineering-todo-row').length);
+    }
+    const pendingSummary = document.querySelector('.js-engineering-pending-count');
+    const doneSummary = document.querySelector('.js-engineering-done-count');
+    if (pendingSummary) pendingSummary.textContent = addDelimiter(data.count);
+    if (doneSummary) doneSummary.textContent = addDelimiter(data.done_count);
+    document.querySelectorAll('.engineering-todo-row').forEach((row) => {
+      const status = row.querySelector('.engineering-todo-status');
+      if (!status) return;
+      const done = row.classList.contains('done-reversible') || row.classList.contains('todo-done');
+      status.textContent = done ? '已完成' : '待处理';
+      status.classList.toggle('is-done', done);
+      status.classList.toggle('is-pending', !done);
+    });
     document.querySelector('.js-todos-pending .js-todos-badge').innerHTML = addDelimiter(
       data.count,
     );

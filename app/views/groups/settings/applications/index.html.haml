@@ -1,8 +1,30 @@
-- page_title _("Group applications")
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-group gz5-settings'].compact.join(' ')
+-# Apply Chinese only when rendering this desktop template.
+- content_for :engineering_chinese_ui, "true"
+- Gitlab::I18n.with_locale('zh_CN') do
+  - @hide_search_settings = true
+  - @hide_breadcrumbs = true
+  -# ===== 本轮修改前的原实现（按用户要求就地注释保留） =====
+  -# - page_title _("Group applications")
+  -# 
+  -# = render 'shared/doorkeeper/applications/index',
+  -#         oauth_applications_enabled: user_oauth_applications?,
+  -#         oauth_authorized_applications_enabled: false,
+  -#         form_url: group_settings_applications_path(@group),
+  -#         application_url: ->(application) { group_settings_application_path(@group, application) },
+  -#         edit_application_url: ->(application) { edit_group_settings_application_path(@group, application) }
+  -# ===== 新前端实现 =====
+  .ui3-page.gz5-workspace.ui3-page-list{ data: { ui3_screen: 'group-apps' } }
+    .ui3-page-header
+      %div
+        %h1 群组应用
+    .ui3-native-body
+      - page_title _("Group applications")
 
-= render 'shared/doorkeeper/applications/index',
-        oauth_applications_enabled: user_oauth_applications?,
-        oauth_authorized_applications_enabled: false,
-        form_url: group_settings_applications_path(@group),
-        application_url: ->(application) { group_settings_application_path(@group, application) },
-        edit_application_url: ->(application) { edit_group_settings_application_path(@group, application) }
+      = render 'shared/doorkeeper/applications/index',
+              oauth_applications_enabled: user_oauth_applications?,
+              oauth_authorized_applications_enabled: false,
+              form_url: group_settings_applications_path(@group),
+              application_url: ->(application) { group_settings_application_path(@group, application) },
+              edit_application_url: ->(application) { edit_group_settings_application_path(@group, application) }

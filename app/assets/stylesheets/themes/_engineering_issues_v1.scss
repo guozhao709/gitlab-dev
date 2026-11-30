@@ -303,25 +303,27 @@ body.engineering-layout:not(.gl-dark) {
     }
   }
 
-  @media (max-width: 767.98px) {
-    .engineering-admin-heading {
-      flex-wrap: wrap;
-      gap: 14px;
+// 用户要求仅桌面端；以下自定义移动端适配注释保留。
+//   @media (max-width: 767.98px) {
+//     .engineering-admin-heading {
+//       flex-wrap: wrap;
+//       gap: 14px;
+// 
+//       h1 {
+//         font-size: 24px;
+//       }
+// 
+//       > .btn {
+//         margin-top: 0;
+//       }
+//     }
+// 
+//     .engineering-admin-toolbar,
+//     .engineering-admin-content {
+//       padding: 14px;
+//     }
+//   }
 
-      h1 {
-        font-size: 24px;
-      }
-
-      > .btn {
-        margin-top: 0;
-      }
-    }
-
-    .engineering-admin-toolbar,
-    .engineering-admin-content {
-      padding: 14px;
-    }
-  }
 }
 
 body.engineering-auth .engineering-platform-name {
@@ -332,8 +334,10 @@ body.engineering-auth .engineering-platform-name {
   letter-spacing: 0 !important;
 }
 
-@media (max-width: 767.98px) {
-  body.engineering-auth .engineering-auth-header > span {
-    display: none;
-  }
-}
+// 用户要求仅桌面端；以下自定义移动端适配注释保留。
+// @media (max-width: 767.98px) {
+//   body.engineering-auth .engineering-auth-header > span {
+//     display: none;
+//   }
+// }
+

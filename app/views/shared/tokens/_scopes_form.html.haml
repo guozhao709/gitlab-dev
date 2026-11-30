@@ -5,7 +5,8 @@
 
 %fieldset
   - scopes.each do |scope|
-    - help_text = t scope, scope: scope_description(prefix)
+    -# - help_text = t scope, scope: scope_description(prefix)
+    - help_text = t(scope, scope: scope_description(prefix), locale: :'zh-CN', default: t(scope, scope: scope_description(prefix)))
     = f.gitlab_ui_checkbox_component :scopes, scope,
       help_text: help_text,
       checkbox_options: { checked: token.scopes.include?(scope), id: "#{prefix}_scopes_#{scope}", multiple: true, data: { qa_selector: "#{scope}_checkbox" } },

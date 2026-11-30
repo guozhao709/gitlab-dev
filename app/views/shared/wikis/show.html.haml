@@ -1,32 +1,75 @@
-- wiki_page_title @page
-- add_page_specific_style 'page_bundles/wiki'
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-project'].compact.join(' ')
+- @hide_search_settings = true
+- @hide_breadcrumbs = true
+-# ===== 本轮修改前的原实现（按用户要求就地注释保留） =====
+-# - wiki_page_title @page
+-# - add_page_specific_style 'page_bundles/wiki'
+-# 
+-# .wiki-page-header.top-area.has-sidebar-toggle.flex-column.flex-lg-row
+-#   = wiki_sidebar_toggle_button
+-# 
+-#   .nav-text.flex-fill
+-#     %span.wiki-last-edit-by
+-#       - if @page.last_version
+-#         = wiki_page_version_author_header(@page.last_version)
+-#         = time_ago_with_tooltip(@page.last_version.authored_date)
+-# 
+-#   .nav-controls.pb-md-3.pb-lg-0
+-#     = render 'shared/wikis/main_links'
+-# 
+-# - if @page.historical?
+-#   .warning_message
+-#     = s_("WikiHistoricalPage|This is an old version of this page.")
+-#     - most_recent_link = link_to s_("WikiHistoricalPage|most recent version"), wiki_page_path(@wiki, @page)
+-#     - history_link = link_to s_("WikiHistoricalPage|history"), wiki_page_path(@wiki, @page, action: :history)
+-#     = (s_("WikiHistoricalPage|You can view the %{most_recent_link} or browse the %{history_link}.") % { most_recent_link: most_recent_link, history_link: history_link }).html_safe
+-# 
+-# .gl-mt-5.gl-mb-3
+-#   .gl-display-flex.gl-justify-content-space-between
+-#     %h2.gl-mt-0.gl-mb-5{ data: { qa_selector: 'wiki_page_title', testid: 'wiki_page_title' } }= @page.human_title
+-#     -# Original edit icon retained; actions now use the upper toolbar.
+-#     -# %div
+-#     -#   - if can?(current_user, :create_wiki, @wiki.container) && @page.latest? && @valid_encoding
+-#     -#     = link_to sprite_icon('pencil', css_class: 'gl-icon'), wiki_page_path(@wiki, @page, action: :edit), title: 'Edit', role: "button", class: 'btn gl-button btn-icon btn-default js-wiki-edit', data: { qa_selector: 'edit_page_button', testid: 'wiki_edit_button' }
+-#   .js-async-wiki-page-content.md.gl-pt-2{ data: { qa_selector: 'wiki_page_content', testid: 'wiki_page_content', tracking_context: wiki_page_tracking_context(@page).to_json, get_wiki_content_url: wiki_page_render_api_endpoint(@page) } }
+-# 
+-# = render 'shared/wikis/sidebar'
+-# ===== 新前端实现 =====
+.ui3-page.gz5-workspace.ui3-page-list{ data: { ui3_screen: 'wiki' } }
+  .ui3-page-header
+    %div
+      %h1 Wiki
+  .ui3-native-body
+    - wiki_page_title @page
+    - add_page_specific_style 'page_bundles/wiki'
 
-.wiki-page-header.top-area.has-sidebar-toggle.flex-column.flex-lg-row
-  = wiki_sidebar_toggle_button
+    .wiki-page-header.top-area.has-sidebar-toggle.flex-column.flex-lg-row
+      = wiki_sidebar_toggle_button
 
-  .nav-text.flex-fill
-    %span.wiki-last-edit-by
-      - if @page.last_version
-        = wiki_page_version_author_header(@page.last_version)
-        = time_ago_with_tooltip(@page.last_version.authored_date)
+      .nav-text.flex-fill
+        %span.wiki-last-edit-by
+          - if @page.last_version
+            = wiki_page_version_author_header(@page.last_version)
+            = time_ago_with_tooltip(@page.last_version.authored_date)
 
-  .nav-controls.pb-md-3.pb-lg-0
-    = render 'shared/wikis/main_links'
+      .nav-controls.pb-md-3.pb-lg-0
+        = render 'shared/wikis/main_links'
 
-- if @page.historical?
-  .warning_message
-    = s_("WikiHistoricalPage|This is an old version of this page.")
-    - most_recent_link = link_to s_("WikiHistoricalPage|most recent version"), wiki_page_path(@wiki, @page)
-    - history_link = link_to s_("WikiHistoricalPage|history"), wiki_page_path(@wiki, @page, action: :history)
-    = (s_("WikiHistoricalPage|You can view the %{most_recent_link} or browse the %{history_link}.") % { most_recent_link: most_recent_link, history_link: history_link }).html_safe
+    - if @page.historical?
+      .warning_message
+        = s_("WikiHistoricalPage|This is an old version of this page.")
+        - most_recent_link = link_to s_("WikiHistoricalPage|most recent version"), wiki_page_path(@wiki, @page)
+        - history_link = link_to s_("WikiHistoricalPage|history"), wiki_page_path(@wiki, @page, action: :history)
+        = (s_("WikiHistoricalPage|You can view the %{most_recent_link} or browse the %{history_link}.") % { most_recent_link: most_recent_link, history_link: history_link }).html_safe
 
-.gl-mt-5.gl-mb-3
-  .gl-display-flex.gl-justify-content-space-between
-    %h2.gl-mt-0.gl-mb-5{ data: { qa_selector: 'wiki_page_title', testid: 'wiki_page_title' } }= @page.human_title
-    -# Original edit icon retained; actions now use the upper toolbar.
-    -# %div
-    -#   - if can?(current_user, :create_wiki, @wiki.container) && @page.latest? && @valid_encoding
-    -#     = link_to sprite_icon('pencil', css_class: 'gl-icon'), wiki_page_path(@wiki, @page, action: :edit), title: 'Edit', role: "button", class: 'btn gl-button btn-icon btn-default js-wiki-edit', data: { qa_selector: 'edit_page_button', testid: 'wiki_edit_button' }
-  .js-async-wiki-page-content.md.gl-pt-2{ data: { qa_selector: 'wiki_page_content', testid: 'wiki_page_content', tracking_context: wiki_page_tracking_context(@page).to_json, get_wiki_content_url: wiki_page_render_api_endpoint(@page) } }
+    .gl-mt-5.gl-mb-3
+      .gl-display-flex.gl-justify-content-space-between
+        %h2.gl-mt-0.gl-mb-5{ data: { qa_selector: 'wiki_page_title', testid: 'wiki_page_title' } }= @page.human_title
+        -# Original edit icon retained; actions now use the upper toolbar.
+        -# %div
+        -#   - if can?(current_user, :create_wiki, @wiki.container) && @page.latest? && @valid_encoding
+        -#     = link_to sprite_icon('pencil', css_class: 'gl-icon'), wiki_page_path(@wiki, @page, action: :edit), title: 'Edit', role: "button", class: 'btn gl-button btn-icon btn-default js-wiki-edit', data: { qa_selector: 'edit_page_button', testid: 'wiki_edit_button' }
+      .js-async-wiki-page-content.md.gl-pt-2{ data: { qa_selector: 'wiki_page_content', testid: 'wiki_page_content', tracking_context: wiki_page_tracking_context(@page).to_json, get_wiki_content_url: wiki_page_render_api_endpoint(@page) } }
 
-= render 'shared/wikis/sidebar'
+    = render 'shared/wikis/sidebar'

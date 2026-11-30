@@ -381,8 +381,55 @@ export default {
 };
 </script>
 
+<!-- 本轮修改前的原模板（按用户要求就地注释）
 <template>
   <div class="gl-mt-4 gl-relative" data-qa-selector="pipeline_editor_app">
+    <gl-loading-icon v-if="isBlobContentLoading" size="lg" class="gl-m-3" />
+    <pipeline-editor-empty-state
+      v-else-if="showStartScreen"
+      @createEmptyConfigFile="setNewEmptyCiConfigFile"
+      @refetchContent="refetchContent"
+    />
+    <div v-else>
+      <pipeline-editor-messages
+        :failure-type="failureType"
+        :failure-reasons="failureReasons"
+        :show-failure="showFailure"
+        :show-success="showSuccess"
+        :success-type="successType"
+        @hide-success="hideSuccess"
+        @hide-failure="hideFailure"
+      />
+      <pipeline-editor-home
+        :ci-config-data="ciConfigData"
+        :ci-file-content="currentCiFileContent"
+        :commit-sha="commitSha"
+        :has-unsaved-changes="hasUnsavedChanges"
+        :is-new-ci-config-file="isNewCiConfigFile"
+        @commit="updateOnCommit"
+        @resetContent="confirmReset"
+        @showError="showErrorAlert"
+        @refetchContent="refetchContent"
+        @updateCiConfig="updateCiConfig"
+        @updateCommitSha="updateCommitSha"
+      />
+      <gl-modal
+        v-model="showResetConfirmationModal"
+        modal-id="reset-content"
+        :title="$options.i18n.resetModal.title"
+        :action-cancel="$options.i18n.resetModal.actionCancel"
+        :action-primary="$options.i18n.resetModal.actionPrimary"
+        @primary="resetContent"
+      >
+        {{ $options.i18n.resetModal.body }}
+      </gl-modal>
+      <confirm-unsaved-changes-dialog :has-unsaved-changes="hasUnsavedChanges" />
+    </div>
+  </div>
+</template>
+-->
+<template>
+  <div class="ui3-page ui3-page-workspace ui3-editor gl-relative" data-qa-selector="pipeline_editor_app">
     <gl-loading-icon v-if="isBlobContentLoading" size="lg" class="gl-m-3" />
     <pipeline-editor-empty-state
       v-else-if="showStartScreen"

@@ -1,12 +1,14 @@
-- page_title    _("User Settings")
-- header_title  _("User Settings"), profile_path unless header_title
-- sidebar       "dashboard"
-- nav           "profile"
-- @left_sidebar = true
+-# Apply Chinese only when rendering this desktop template.
+- Gitlab::I18n.with_locale('zh_CN') do
+  - page_title    _("User Settings")
+  - header_title  _("User Settings"), profile_path unless header_title
+  - sidebar       "dashboard"
+  - nav           "profile"
+  - @left_sidebar = true
 
-- enable_search_settings locals: { container_class: 'gl-my-5' }
+  - enable_search_settings locals: { container_class: 'gl-my-5' }
 
-- content_for :flash_message do
-  = render "layouts/header/storage_enforcement_banner", namespace: current_user.namespace
+  - content_for :flash_message do
+    = render "layouts/header/storage_enforcement_banner", namespace: current_user.namespace
 
-= render template: "layouts/application"
+  = render template: "layouts/application"

@@ -1,0 +1,118 @@
+// Project CI/CD only. Native forms, Vue tables, DAG, Monaco and xterm remain mounted.
+body.engineering-layout.gz5-enabled:not(.gl-dark) .gz-cicd-page {
+  color: #172033;
+  .ui3-page-header { margin-bottom: 22px; }
+  .ui3-page-header h1 { font-size: 28px; font-weight: 700; margin: 0 0 8px; }
+  .ui3-page-header p { font-size: 14px; color: #63738b; margin: 0; line-height: 1.7; }
+  > .ui3-native-body { background: #fff; border: 1px solid #dce5f1; border-radius: 10px; padding: 20px; }
+  .engineering-list-surface { padding: 0; border: 0; background: transparent; box-shadow: none; }
+  .top-area { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; min-height: 50px; padding: 0 0 16px; margin: 0 0 18px; border-bottom: 1px solid #eaf0f7 !important; }
+  .top-area .nav-links { margin: 0; flex: 1 1 auto; width: auto; }
+  // Vue replaces #pipelines-list-vue on mount; target the persistent component class.
+  .gz-cicd-actions, .top-area .nav-controls {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    flex: 0 0 auto !important;
+    width: max-content !important;
+    max-width: 100%;
+    margin: 0 0 0 auto !important;
+    padding: 0;
+  }
+  .gz-cicd-actions > .btn, .top-area .nav-controls > .btn {
+    display: inline-flex !important;
+    width: auto !important;
+    min-width: 0;
+    margin: 0 !important;
+    flex: 0 0 auto !important;
+    white-space: nowrap;
+    float: none !important;
+    min-height: 36px;
+    border-radius: 6px;
+  }
+  .btn-confirm { background: #2563eb; border-color: #2563eb; }
+  .pipelines-container .row-content-block { background: #f8faff; border: 1px solid #e4ebf5; border-radius: 7px; padding: 12px; margin: 0 0 18px; gap: 12px; }
+  .filtered-search-box { border-color: #d7e1ee; border-radius: 6px; background: #fff; }
+  .ci-table, .table-holder { border: 1px solid #e4ebf5; border-radius: 8px; }
+  .ci-table table { margin-bottom: 0; }
+  .ci-table th, .table thead th, .gl-table thead th { background: #f3f6fb; color: #63738b; font-size: 12px; font-weight: 500; padding: 14px 16px; border-top: 0; border-bottom: 1px solid #e4ebf5; }
+  .ci-table td, .table tbody td, .gl-table tbody td { padding: 16px; font-size: 13px; vertical-align: middle; border-color: #eaf0f7; }
+  .ci-table tbody tr:hover, .table tbody tr:hover { background: #fbfcff; }
+  .nav-links .nav-link { padding: 12px 16px; color: #63738b; border-bottom-width: 3px; }
+  .nav-links .nav-link.active { color: #2563eb; border-bottom-color: #2563eb; }
+  .gl-pagination, .pagination { margin: 20px 0 0; }
+  .pipeline-header-container, .pipeline-info { padding: 16px 0; border-color: #eaf0f7; }
+  .ui3-editor { margin: 0; padding: 0; background: transparent; }
+  [data-qa-selector='pipeline_editor_app'] .gl-tabs-nav { background: #fff; border-bottom: 1px solid #dce5f1; }
+  // Frame the native editor; leave its internal code and selection styles intact.
+  [data-qa-selector='pipeline_editor_app'] .monaco-editor-container { border: 1px solid #e4ebf5; border-radius: 6px; overflow: hidden; }
+  .pipeline-schedule-form { max-width: 100%; }
+  .pipeline-schedule-form > .form-group { margin: 0 0 22px; }
+  .pipeline-schedule-form label, .ui3-native-body > form label { font-size: 13px; color: #24364b; }
+  .pipeline-schedule-form .form-control { border: 1px solid #d7e1ee; border-radius: 6px; min-height: 40px; }
+  .pipeline-schedule-form .col-md-9 { flex-basis: 100%; max-width: 100%; }
+  .empty-state, .nothing-here-block { padding: 32px 20px; }
+  .card.bg-light { background: #f8faff !important; border: 1px solid #e4ebf5; border-radius: 8px; }
+  // Do not change log text, ANSI colours, cursor layers or job control selectors.
+  .build-page .build-trace { border-radius: 8px; }
+  @media(max-width: 767px) {
+    > .ui3-native-body { padding: 14px; }
+    .top-area { align-items: flex-start; }
+    .gz-cicd-actions, .top-area .nav-controls { justify-content: flex-start; overflow-x: auto; padding-bottom: 4px; }
+    .table-holder { overflow-x: auto; }
+  }
+}
+// Reference composition: identity/actions above, native records in a separate workspace.
+body.engineering-layout.gz5-enabled:not(.gl-dark) .gz-cicd-page {
+  position: relative;
+  > .ui3-page-header { min-height: 66px; align-items: flex-start; padding-right: 360px; }
+  .gz-cicd-panel-heading { display: flex; align-items: center; gap: 12px; padding: 0 0 18px; margin-bottom: 18px; border-bottom: 1px solid #eaf0f7; }
+  .gz-cicd-panel-heading h2 { font-size: 17px; font-weight: 650; color: #172033; margin: 0; }
+  .gz-cicd-panel-heading svg { width: 20px; height: 20px; color: #2563eb; }
+  .gz-cicd-actions { position: absolute; right: 0; top: 0; }
+  &[data-ui3-screen='schedules'] .top-area > .nav-controls { position: absolute; right: 0; top: 0; }
+  .pipelines-container .top-area > .nav-links { flex: 1 1 100%; width: 100%; }
+  .pipelines-container .top-area { min-height: 0; }
+  .pipelines-container .row-content-block { margin-bottom: 20px; }
+  &[data-ui3-screen='pipeline-detail'] .js-pipeline-container > .pipeline-header-container { background: #f8faff; border: 1px solid #e4ebf5; border-radius: 8px; padding: 18px; margin-bottom: 20px; }
+  // The editor's branch row, workspace and commit form are separate cards.
+  &.ui3-page-workspace:has(.gz-pe-home) > .ui3-native-body { padding: 0; border: 0; background: transparent; }
+  .gz-pe-home { display: grid; gap: 18px; }
+  .gz-pe-file-nav { margin: 0 !important; padding: 0 0 6px; }
+  .gz-pe-workspace { border: 1px solid #dce5f1; border-radius: 10px; background: #fff; overflow: hidden; }
+  .gz-pe-workspace .ui3-editor-main { border: 0; background: transparent; border-radius: 0; }
+  .gz-pe-commit-card { background: #fff; border: 1px solid #dce5f1; border-radius: 10px; padding: 22px; }
+  .gz-pe-commit-card > h2 { font-size: 18px; margin: 0 0 20px; color: #172033; }
+  .gz-pe-commit-card .form-group { margin-bottom: 20px; }
+  .gz-pe-commit-card textarea { min-height: 110px; border: 1px solid #d7e1ee; border-radius: 6px; }
+  .gz-pe-commit-card #source-branch-field { max-width: 560px; border: 1px solid #d7e1ee; min-height: 40px; border-radius: 6px; }
+  .gz-pe-commit-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 18px; margin-top: 20px; border-top: 1px solid #e4ebf5; }
+  .pipeline-schedule-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px 28px; }
+  .pipeline-schedule-form > .form-group { margin: 0; }
+  .pipeline-schedule-form > .form-group > .col-md-9 { padding: 0; }
+  .pipeline-schedule-form > .js-ci-variable-list-section, .pipeline-schedule-form > .footer-block, .pipeline-schedule-form > .alert { grid-column: 1 / -1; }
+  .pipeline-schedule-form > .footer-block { display: flex; justify-content: flex-end; gap: 10px; padding: 20px 0 0; margin: 0; background: #fff; border-top: 1px solid #e4ebf5; }
+  @media(max-width: 1100px) {
+    > .ui3-page-header { padding-right: 0; }
+    .gz-cicd-actions, &[data-ui3-screen='schedules'] .top-area > .nav-controls { position: static; }
+  }
+  @media(max-width: 767px) {
+    .pipeline-schedule-form { grid-template-columns: minmax(0, 1fr); }
+    .gz-pe-commit-card { padding: 16px; }
+  }
+}
+
+body.engineering-layout.gz5-enabled:not(.gl-dark) .gz-cicd-page {
+  &[data-ui3-screen='pipelines'] > .ui3-native-body,
+  &[data-ui3-screen='pipelines'] .engineering-list-surface,
+  &[data-ui3-screen='pipelines'] .pipelines-container,
+  &[data-ui3-screen='pipelines'] .pipelines-container > .top-area,
+  &[data-ui3-screen='schedules'] > .ui3-native-body,
+  &[data-ui3-screen='schedules'] .top-area { position: static !important; }
+  .ci-table thead th, .ci-table .table thead th, .gl-table thead th { background: #f3f6fb !important; }
+  .nav-links li.active > a, .gl-tabs-nav .nav-link.active { border-bottom-color: #2563eb !important; color: #2563eb !important; }
+  &.ui3-page-workspace:has(.gz-pe-home) { padding: 24px 16px 0; }
+}

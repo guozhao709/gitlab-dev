@@ -1,3 +1,5 @@
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-group'].compact.join(' ')
 - add_to_breadcrumbs _('Runners'), group_runners_path(@group)
 
 = render 'shared/runners/runner_details', runner: @runner

@@ -1,54 +1,122 @@
-- breadcrumb_title _("CI/CD Settings")
-- page_title _("CI/CD")
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-group gz5-settings'].compact.join(' ')
+-# Apply Chinese only when rendering this desktop template.
+- content_for :engineering_chinese_ui, "true"
+- Gitlab::I18n.with_locale('zh_CN') do
+  - @hide_search_settings = true
+  - @hide_breadcrumbs = true
+  -# ===== 本轮修改前的原实现（按用户要求就地注释保留） =====
+  -# - breadcrumb_title _("CI/CD Settings")
+  -# - page_title _("CI/CD")
+  -# 
+  -# - expanded = expanded_by_default?
+  -# - general_expanded = @group.errors.empty? ? expanded : true
+  -# = render_if_exists 'shared/minute_limit_banner', namespace: @group
+  -# 
+  -# -# Given we only have one field in this form which is also admin-only,
+  -# -# we don't want to show an empty section to non-admin users,
+  -# - if can?(current_user, :update_max_artifacts_size, @group)
+  -#   %section.settings#js-general-pipeline-settings.no-animate{ class: ('expanded' if general_expanded) }
+  -#     .settings-header
+  -#       %h4.settings-title.js-settings-toggle.js-settings-toggle-trigger-only
+  -#         = _("General pipelines")
+  -#       %button.btn.gl-button.js-settings-toggle{ type: 'button' }
+  -#         = expanded ? _('Collapse') : _('Expand')
+  -#       %p
+  -#         = _("Customize your pipeline configuration.")
+  -#     .settings-content
+  -#       = render 'groups/settings/ci_cd/form', group: @group
+  -# 
+  -# %section.settings#ci-variables.no-animate{ class: ('expanded' if expanded) }
+  -#   .settings-header
+  -#     = render 'ci/variables/header', expanded: expanded
+  -#   .settings-content
+  -#     = render 'ci/variables/index', save_endpoint: group_variables_path
+  -# 
+  -# %section.settings#runners-settings.no-animate{ class: ('expanded' if expanded) }
+  -#   .settings-header
+  -#     %h4.settings-title.js-settings-toggle.js-settings-toggle-trigger-only
+  -#       = _('Runners')
+  -#     %button.btn.gl-button.btn-default.js-settings-toggle{ type: "button" }
+  -#       = expanded ? _('Collapse') : _('Expand')
+  -#     %p
+  -#       = _("Runners are processes that pick up and execute CI/CD jobs for GitRepo.")
+  -#       = link_to s_('How do I configure runners?'), help_page_path('ci/runners/index'), target: '_blank', rel: 'noopener noreferrer'
+  -#   .settings-content
+  -#     = render 'groups/runners/settings'
+  -# 
+  -# %section.settings#auto-devops-settings.no-animate{ class: ('expanded' if expanded) }
+  -#   .settings-header
+  -#     %h4.settings-title.js-settings-toggle.js-settings-toggle-trigger-only
+  -#       = _('Auto DevOps')
+  -#     %button.btn.gl-button.btn-default.js-settings-toggle{ type: "button" }
+  -#       = expanded ? _('Collapse') : _('Expand')
+  -#     %p
+  -#       - auto_devops_url = help_page_path('topics/autodevops/index')
+  -#       - quickstart_url = help_page_path('topics/autodevops/quick_start_guide')
+  -#       - auto_devops_start = '<a href="%{url}" target="_blank" rel="noopener noreferrer">'.html_safe % { url: auto_devops_url }
+  -#       - quickstart_start = '<a href="%{url}" target="_blank" rel="noopener noreferrer">'.html_safe % { url: quickstart_url }
+  -#       = s_('AutoDevOps|%{auto_devops_start}Automate building, testing, and deploying%{auto_devops_end} your applications based on your continuous integration and delivery configuration. %{quickstart_start}How do I get started?%{quickstart_end}').html_safe % { auto_devops_start: auto_devops_start, auto_devops_end: '</a>'.html_safe, quickstart_start: quickstart_start, quickstart_end: '</a>'.html_safe }
+  -# 
+  -#   .settings-content
+  -#     = render 'groups/settings/ci_cd/auto_devops_form', group: @group
+  -# ===== 新前端实现 =====
+  .ui3-page.gz5-workspace.ui3-page-settings{ data: { ui3_screen: 'group-ci' } }
+    .ui3-page-header
+      %div
+        %h1 群组 CI/CD 设置
+    .ui3-native-body
+      - breadcrumb_title _("CI/CD Settings")
+      - page_title _("CI/CD")
 
-- expanded = expanded_by_default?
-- general_expanded = @group.errors.empty? ? expanded : true
-= render_if_exists 'shared/minute_limit_banner', namespace: @group
+      - expanded = expanded_by_default?
+      - general_expanded = @group.errors.empty? ? expanded : true
+      = render_if_exists 'shared/minute_limit_banner', namespace: @group
 
--# Given we only have one field in this form which is also admin-only,
--# we don't want to show an empty section to non-admin users,
-- if can?(current_user, :update_max_artifacts_size, @group)
-  %section.settings#js-general-pipeline-settings.no-animate{ class: ('expanded' if general_expanded) }
-    .settings-header
-      %h4.settings-title.js-settings-toggle.js-settings-toggle-trigger-only
-        = _("General pipelines")
-      %button.btn.gl-button.js-settings-toggle{ type: 'button' }
-        = expanded ? _('Collapse') : _('Expand')
-      %p
-        = _("Customize your pipeline configuration.")
-    .settings-content
-      = render 'groups/settings/ci_cd/form', group: @group
+      -# Given we only have one field in this form which is also admin-only,
+      -# we don't want to show an empty section to non-admin users,
+      - if can?(current_user, :update_max_artifacts_size, @group)
+        %section.settings#js-general-pipeline-settings.no-animate{ class: ('expanded' if general_expanded) }
+          .settings-header
+            %h4.settings-title.js-settings-toggle.js-settings-toggle-trigger-only
+              = _("General pipelines")
+            %button.btn.gl-button.js-settings-toggle{ type: 'button' }
+              = expanded ? _('Collapse') : _('Expand')
+            %p
+              = _("Customize your pipeline configuration.")
+          .settings-content
+            = render 'groups/settings/ci_cd/form', group: @group
 
-%section.settings#ci-variables.no-animate{ class: ('expanded' if expanded) }
-  .settings-header
-    = render 'ci/variables/header', expanded: expanded
-  .settings-content
-    = render 'ci/variables/index', save_endpoint: group_variables_path
+      %section.settings#ci-variables.no-animate{ class: ('expanded' if expanded) }
+        .settings-header
+          = render 'ci/variables/header', expanded: expanded
+        .settings-content
+          = render 'ci/variables/index', save_endpoint: group_variables_path
 
-%section.settings#runners-settings.no-animate{ class: ('expanded' if expanded) }
-  .settings-header
-    %h4.settings-title.js-settings-toggle.js-settings-toggle-trigger-only
-      = _('Runners')
-    %button.btn.gl-button.btn-default.js-settings-toggle{ type: "button" }
-      = expanded ? _('Collapse') : _('Expand')
-    %p
-      = _("Runners are processes that pick up and execute CI/CD jobs for GitRepo.")
-      = link_to s_('How do I configure runners?'), help_page_path('ci/runners/index'), target: '_blank', rel: 'noopener noreferrer'
-  .settings-content
-    = render 'groups/runners/settings'
+      %section.settings#runners-settings.no-animate{ class: ('expanded' if expanded) }
+        .settings-header
+          %h4.settings-title.js-settings-toggle.js-settings-toggle-trigger-only
+            = _('Runners')
+          %button.btn.gl-button.btn-default.js-settings-toggle{ type: "button" }
+            = expanded ? _('Collapse') : _('Expand')
+          %p
+            = _("Runners are processes that pick up and execute CI/CD jobs for GitRepo.")
+            = link_to s_('How do I configure runners?'), help_page_path('ci/runners/index'), target: '_blank', rel: 'noopener noreferrer'
+        .settings-content
+          = render 'groups/runners/settings'
 
-%section.settings#auto-devops-settings.no-animate{ class: ('expanded' if expanded) }
-  .settings-header
-    %h4.settings-title.js-settings-toggle.js-settings-toggle-trigger-only
-      = _('Auto DevOps')
-    %button.btn.gl-button.btn-default.js-settings-toggle{ type: "button" }
-      = expanded ? _('Collapse') : _('Expand')
-    %p
-      - auto_devops_url = help_page_path('topics/autodevops/index')
-      - quickstart_url = help_page_path('topics/autodevops/quick_start_guide')
-      - auto_devops_start = '<a href="%{url}" target="_blank" rel="noopener noreferrer">'.html_safe % { url: auto_devops_url }
-      - quickstart_start = '<a href="%{url}" target="_blank" rel="noopener noreferrer">'.html_safe % { url: quickstart_url }
-      = s_('AutoDevOps|%{auto_devops_start}Automate building, testing, and deploying%{auto_devops_end} your applications based on your continuous integration and delivery configuration. %{quickstart_start}How do I get started?%{quickstart_end}').html_safe % { auto_devops_start: auto_devops_start, auto_devops_end: '</a>'.html_safe, quickstart_start: quickstart_start, quickstart_end: '</a>'.html_safe }
+      %section.settings#auto-devops-settings.no-animate{ class: ('expanded' if expanded) }
+        .settings-header
+          %h4.settings-title.js-settings-toggle.js-settings-toggle-trigger-only
+            = _('Auto DevOps')
+          %button.btn.gl-button.btn-default.js-settings-toggle{ type: "button" }
+            = expanded ? _('Collapse') : _('Expand')
+          %p
+            - auto_devops_url = help_page_path('topics/autodevops/index')
+            - quickstart_url = help_page_path('topics/autodevops/quick_start_guide')
+            - auto_devops_start = '<a href="%{url}" target="_blank" rel="noopener noreferrer">'.html_safe % { url: auto_devops_url }
+            - quickstart_start = '<a href="%{url}" target="_blank" rel="noopener noreferrer">'.html_safe % { url: quickstart_url }
+            = s_('AutoDevOps|%{auto_devops_start}Automate building, testing, and deploying%{auto_devops_end} your applications based on your continuous integration and delivery configuration. %{quickstart_start}How do I get started?%{quickstart_end}').html_safe % { auto_devops_start: auto_devops_start, auto_devops_end: '</a>'.html_safe, quickstart_start: quickstart_start, quickstart_end: '</a>'.html_safe }
 
-  .settings-content
-    = render 'groups/settings/ci_cd/auto_devops_form', group: @group
+        .settings-content
+          = render 'groups/settings/ci_cd/auto_devops_form', group: @group

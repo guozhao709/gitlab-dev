@@ -1,0 +1,18 @@
+%header.gz-directory-heading
+  %div
+    %h1 群组
+    %p 按团队与组织浏览群组，进入共享项目空间。
+  - if current_user&.can_create_group?
+    = link_to new_group_path, class: 'btn gl-button btn-confirm', data: { testid: 'new-group-button' } do
+      = sprite_icon('plus', size: 16)
+      创建群组
+.gz-directory-tabs
+  = gl_tabs_nav({ class: 'gl-flex-grow-1 gl-border-0' }) do
+    = gl_tab_link_to '我的群组', dashboard_groups_path if current_user
+    = gl_tab_link_to '浏览群组', explore_groups_path
+.gz-group-toolbar
+  %h2= current_page?(dashboard_groups_path) ? '我的群组 · 组织与项目空间' : '浏览群组 · 组织与项目空间'
+  .gz-directory-search
+    = render 'shared/groups/search_form'
+  .gz-directory-sort
+    = render 'shared/groups/dropdown'

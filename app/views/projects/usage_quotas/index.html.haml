@@ -1,19 +1,52 @@
-- page_title s_("UsageQuota|Usage")
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-project'].compact.join(' ')
+-# Apply Chinese only when rendering this desktop template.
+- content_for :engineering_chinese_ui, "true"
+- Gitlab::I18n.with_locale('zh_CN') do
+  - @hide_search_settings = true
+  - @hide_breadcrumbs = true
+  -# ===== 本轮修改前的原实现（按用户要求就地注释保留） =====
+  -# - page_title s_("UsageQuota|Usage")
+  -# 
+  -# -# %h3.page-title
+  -# %h3.page-title.gl-sr-only
+  -#   = s_('UsageQuota|Usage Quotas')
+  -# 
+  -# .row
+  -#   .col-sm-12
+  -#     = s_('UsageQuota|Usage of project resources across the %{strong_start}%{project_name}%{strong_end} project').html_safe % { strong_start: '<strong>'.html_safe, strong_end: '</strong>'.html_safe, project_name: @project.name } + '.'
+  -#     %a{ href: help_page_path('user/usage_quotas.md'), target: '_blank', rel: 'noopener noreferrer' }
+  -#       = s_('UsageQuota|Learn more about usage quotas') + '.'
+  -# 
+  -# = gl_tabs_nav do
+  -#   = gl_tab_link_to '#storage-quota-tab', item_active: true do
+  -#     = s_('UsageQuota|Storage')
+  -# 
+  -# .tab-content
+  -#   .tab-pane.active#storage-quota-tab
+  -#     #js-project-storage-count-app{ data: { project_path: @project.full_path } }
+  -# ===== 新前端实现 =====
+  .ui3-page.gz5-workspace.ui3-page-list{ data: { ui3_screen: 'quotas' } }
+    .ui3-page-header
+      %div
+        %h1 使用配额
+    .ui3-native-body
+      - page_title s_("UsageQuota|Usage")
 
--# %h3.page-title
-%h3.page-title.gl-sr-only
-  = s_('UsageQuota|Usage Quotas')
+      -# %h3.page-title.gl-sr-only
+      %h3.page-title.gl-sr-only
+        = s_('UsageQuota|Usage Quotas')
 
-.row
-  .col-sm-12
-    = s_('UsageQuota|Usage of project resources across the %{strong_start}%{project_name}%{strong_end} project').html_safe % { strong_start: '<strong>'.html_safe, strong_end: '</strong>'.html_safe, project_name: @project.name } + '.'
-    %a{ href: help_page_path('user/usage_quotas.md'), target: '_blank', rel: 'noopener noreferrer' }
-      = s_('UsageQuota|Learn more about usage quotas') + '.'
+      .row
+        .col-sm-12
+          = s_('UsageQuota|Usage of project resources across the %{strong_start}%{project_name}%{strong_end} project').html_safe % { strong_start: '<strong>'.html_safe, strong_end: '</strong>'.html_safe, project_name: @project.name } + '.'
+          %a{ href: help_page_path('user/usage_quotas.md'), target: '_blank', rel: 'noopener noreferrer' }
+            = s_('UsageQuota|Learn more about usage quotas') + '.'
 
-= gl_tabs_nav do
-  = gl_tab_link_to '#storage-quota-tab', item_active: true do
-    = s_('UsageQuota|Storage')
+      = gl_tabs_nav do
+        = gl_tab_link_to '#storage-quota-tab', item_active: true do
+          = s_('UsageQuota|Storage')
 
-.tab-content
-  .tab-pane.active#storage-quota-tab
-    #js-project-storage-count-app{ data: { project_path: @project.full_path } }
+      .tab-content
+        .tab-pane.active#storage-quota-tab
+          #js-project-storage-count-app{ data: { project_path: @project.full_path } }

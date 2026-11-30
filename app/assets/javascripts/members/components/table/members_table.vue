@@ -89,6 +89,16 @@ export default {
     initUserPopovers(this.$el.querySelectorAll('.js-user-link'));
   },
   methods: {
+    roleLabel(value) {
+      const labels = {
+        Guest: '访客',
+        Reporter: '报告者',
+        Developer: '开发者',
+        Maintainer: '维护者',
+        Owner: '所有者',
+      };
+      return labels[value] || value;
+    },
     hasActionButtons(member) {
       return (
         canRemove(member) ||
@@ -277,7 +287,7 @@ export default {
       <template #cell(maxRole)="{ item: member }">
         <members-table-cell #default="{ permissions }" :member="member">
           <role-dropdown v-if="permissions.canUpdate" :permissions="permissions" :member="member" />
-          <gl-badge v-else>{{ member.accessLevel.stringValue }}</gl-badge>
+          <gl-badge v-else>{{ roleLabel(member.accessLevel.stringValue) }}</gl-badge>
         </members-table-cell>
       </template>
 

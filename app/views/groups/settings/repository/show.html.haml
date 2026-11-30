@@ -1,7 +1,28 @@
-- breadcrumb_title _('Repository Settings')
-- page_title _('Repository')
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-group gz5-settings'].compact.join(' ')
+-# Apply Chinese only when rendering this desktop template.
+- content_for :engineering_chinese_ui, "true"
+- Gitlab::I18n.with_locale('zh_CN') do
+  - @hide_search_settings = true
+  - @hide_breadcrumbs = true
+  -# ===== 本轮修改前的原实现（按用户要求就地注释保留） =====
+  -# - breadcrumb_title _('Repository Settings')
+  -# - page_title _('Repository')
+  -# 
+  -# - deploy_token_description = s_('DeployTokens|Group deploy tokens allow access to the packages, repositories, and registry images within the group.')
+  -# 
+  -# = render "shared/deploy_tokens/index", group_or_project: @group, description: deploy_token_description
+  -# = render "default_branch", group: @group
+  -# ===== 新前端实现 =====
+  .ui3-page.gz5-workspace.ui3-page-settings{ data: { ui3_screen: 'group-repository' } }
+    .ui3-page-header
+      %div
+        %h1 群组仓库设置
+    .ui3-native-body
+      - breadcrumb_title _('Repository Settings')
+      - page_title _('Repository')
 
-- deploy_token_description = s_('DeployTokens|Group deploy tokens allow access to the packages, repositories, and registry images within the group.')
+      - deploy_token_description = s_('DeployTokens|Group deploy tokens allow access to the packages, repositories, and registry images within the group.')
 
-= render "shared/deploy_tokens/index", group_or_project: @group, description: deploy_token_description
-= render "default_branch", group: @group
+      = render "shared/deploy_tokens/index", group_or_project: @group, description: deploy_token_description
+      = render "default_branch", group: @group

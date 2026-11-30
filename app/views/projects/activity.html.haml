@@ -1,4 +1,22 @@
-- page_title _("Activity")
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-project'].compact.join(' ')
+-# Apply Chinese only when rendering this desktop template.
+- content_for :engineering_chinese_ui, "true"
+- Gitlab::I18n.with_locale('zh_CN') do
+  - @hide_search_settings = true
+  - @hide_breadcrumbs = true
+  -# ===== 本轮修改前的原实现（按用户要求就地注释保留） =====
+  -# - page_title _("Activity")
+  -# 
+  -# = render 'projects/last_push'
+  -# = render 'projects/activity'
+  -# ===== 新前端实现 =====
+  .ui3-page.gz5-workspace.ui3-page-list{ data: { ui3_screen: 'activity' } }
+    .ui3-page-header
+      %div
+        %h1 项目动态
+    .ui3-native-body
+      - page_title _("Activity")
 
-= render 'projects/last_push'
-= render 'projects/activity'
+      = render 'projects/last_push'
+      = render 'projects/activity'

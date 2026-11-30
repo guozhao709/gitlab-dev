@@ -1,3 +1,5 @@
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-project'].compact.join(' ')
 = render layout: 'shared/captcha_check', locals: { spammable: @issue } do
   -# These fields are for values which are passed via URL parameters, and not included in the
   -# issue's params, so they must be yielded to the block to be rendered.

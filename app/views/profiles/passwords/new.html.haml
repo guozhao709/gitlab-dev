@@ -1,32 +1,78 @@
-- page_title _('New Password')
-- breadcrumb_title _('New Password')
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-personal gz5-settings'].compact.join(' ')
+-# Apply Chinese only when rendering this desktop template.
+- content_for :engineering_chinese_ui, "true"
+- Gitlab::I18n.with_locale('zh_CN') do
+  - @hide_search_settings = true
+  - @hide_breadcrumbs = true
+  -# ===== 本轮修改前的原实现（按用户要求就地注释保留） =====
+  -# - page_title _('New Password')
+  -# - breadcrumb_title _('New Password')
+  -# 
+  -# -# %h3.page-title= _('Set up new password')
+  -# %h3.page-title.gl-sr-only= _('Set up new password')
+  -# %hr
+  -# = form_for @user, url: profile_password_path, method: :post do |f|
+  -#   %p.slead
+  -#     = _('Please set a new password before proceeding.')
+  -#     %br
+  -#     = _('After a successful password update you will be redirected to login screen.')
+  -# 
+  -#   = form_errors(@user)
+  -# 
+  -#   - unless @user.password_automatically_set?
+  -#     .form-group.row
+  -#       .col-sm-2.col-form-label
+  -#         = f.label :password, _('Current password')
+  -#       .col-sm-10
+  -#         = f.password_field :password, required: true, autocomplete: 'current-password', class: 'form-control gl-form-input', data: { qa_selector: 'current_password_field' }
+  -#   .form-group.row
+  -#     .col-sm-2.col-form-label
+  -#       = f.label :new_password, _('New password')
+  -#     .col-sm-10
+  -#       = f.password_field :new_password, required: true, autocomplete: 'new-password', class: 'form-control gl-form-input', data: { qa_selector: 'new_password_field' }
+  -#   .form-group.row
+  -#     .col-sm-2.col-form-label
+  -#       = f.label :password_confirmation, _('Password confirmation')
+  -#     .col-sm-10
+  -#       = f.password_field :password_confirmation, required: true, autocomplete: 'new-password', class: 'form-control gl-form-input', data: { qa_selector: 'confirm_password_field' }
+  -#   .form-actions
+  -#     = f.submit _('Set new password'), class: 'gl-button btn btn-confirm', data: { qa_selector: 'set_new_password_button' }
+  -# ===== 新前端实现 =====
+  .ui3-page.gz5-workspace.ui3-page-settings{ data: { ui3_screen: 'password-new' } }
+    .ui3-page-header
+      %div
+        %h1 设置密码
+    .ui3-native-body
+      - page_title _('New Password')
+      - breadcrumb_title _('New Password')
 
--# %h3.page-title= _('Set up new password')
-%h3.page-title.gl-sr-only= _('Set up new password')
-%hr
-= form_for @user, url: profile_password_path, method: :post do |f|
-  %p.slead
-    = _('Please set a new password before proceeding.')
-    %br
-    = _('After a successful password update you will be redirected to login screen.')
+      -# %h3.page-title.gl-sr-only= _('Set up new password')
+      %h3.page-title.gl-sr-only= _('Set up new password')
+      %hr
+      = form_for @user, url: profile_password_path, method: :post do |f|
+        %p.slead
+          = _('Please set a new password before proceeding.')
+          %br
+          = _('After a successful password update you will be redirected to login screen.')
 
-  = form_errors(@user)
+        = form_errors(@user)
 
-  - unless @user.password_automatically_set?
-    .form-group.row
-      .col-sm-2.col-form-label
-        = f.label :password, _('Current password')
-      .col-sm-10
-        = f.password_field :password, required: true, autocomplete: 'current-password', class: 'form-control gl-form-input', data: { qa_selector: 'current_password_field' }
-  .form-group.row
-    .col-sm-2.col-form-label
-      = f.label :new_password, _('New password')
-    .col-sm-10
-      = f.password_field :new_password, required: true, autocomplete: 'new-password', class: 'form-control gl-form-input', data: { qa_selector: 'new_password_field' }
-  .form-group.row
-    .col-sm-2.col-form-label
-      = f.label :password_confirmation, _('Password confirmation')
-    .col-sm-10
-      = f.password_field :password_confirmation, required: true, autocomplete: 'new-password', class: 'form-control gl-form-input', data: { qa_selector: 'confirm_password_field' }
-  .form-actions
-    = f.submit _('Set new password'), class: 'gl-button btn btn-confirm', data: { qa_selector: 'set_new_password_button' }
+        - unless @user.password_automatically_set?
+          .form-group.row
+            .col-sm-2.col-form-label
+              = f.label :password, _('Current password')
+            .col-sm-10
+              = f.password_field :password, required: true, autocomplete: 'current-password', class: 'form-control gl-form-input', data: { qa_selector: 'current_password_field' }
+        .form-group.row
+          .col-sm-2.col-form-label
+            = f.label :new_password, _('New password')
+          .col-sm-10
+            = f.password_field :new_password, required: true, autocomplete: 'new-password', class: 'form-control gl-form-input', data: { qa_selector: 'new_password_field' }
+        .form-group.row
+          .col-sm-2.col-form-label
+            = f.label :password_confirmation, _('Password confirmation')
+          .col-sm-10
+            = f.password_field :password_confirmation, required: true, autocomplete: 'new-password', class: 'form-control gl-form-input', data: { qa_selector: 'confirm_password_field' }
+        .form-actions
+          = f.submit _('Set new password'), class: 'gl-button btn btn-confirm', data: { qa_selector: 'set_new_password_button' }

@@ -1,10 +1,34 @@
-- add_to_breadcrumbs _("Merge requests"), project_merge_requests_path(@project)
-- breadcrumb_title _("New")
-- page_title _("New merge request")
-- add_page_specific_style 'page_bundles/pipelines'
-- add_page_specific_style 'page_bundles/ci_status'
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-project'].compact.join(' ')
+-# Apply Chinese only when rendering this desktop template.
+- content_for :engineering_chinese_ui, "true"
+- Gitlab::I18n.with_locale('zh_CN') do
+  - @hide_search_settings = true
+  - @hide_breadcrumbs = true
+  -# ===== 本轮修改前的原实现（按用户要求就地注释保留） =====
+  -# - add_to_breadcrumbs _("Merge requests"), project_merge_requests_path(@project)
+  -# - breadcrumb_title _("New")
+  -# - page_title _("New merge request")
+  -# - add_page_specific_style 'page_bundles/pipelines'
+  -# - add_page_specific_style 'page_bundles/ci_status'
+  -# 
+  -# - if @merge_request.can_be_created && !params[:change_branches]
+  -#   = render 'new_submit'
+  -# - else
+  -#   = render 'new_compare'
+  -# ===== 新前端实现 =====
+  .ui3-page.gz5-workspace.ui3-page-settings{ data: { ui3_screen: 'mr-new' } }
+    .ui3-page-header
+      %div
+        %h1 创建合并请求
+    .ui3-native-body
+      - add_to_breadcrumbs _("Merge requests"), project_merge_requests_path(@project)
+      - breadcrumb_title _("New")
+      - page_title _("New merge request")
+      - add_page_specific_style 'page_bundles/pipelines'
+      - add_page_specific_style 'page_bundles/ci_status'
 
-- if @merge_request.can_be_created && !params[:change_branches]
-  = render 'new_submit'
-- else
-  = render 'new_compare'
+      - if @merge_request.can_be_created && !params[:change_branches]
+        = render 'new_submit'
+      - else
+        = render 'new_compare'

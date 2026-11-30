@@ -14,7 +14,7 @@
         = hidden_field_tag 'merge_request[force_remove_source_branch]', '0', id: nil
         = check_box_tag 'merge_request[force_remove_source_branch]', '1', issuable.force_remove_source_branch?, class: 'form-check-input'
         = label_tag 'merge_request[force_remove_source_branch]', class: 'form-check-label' do
-          Delete source branch when merge request is accepted.
+          合并请求被接受时删除源分支。
     - if !project.squash_never?
       .form-check
         - if project.squash_always?
@@ -24,8 +24,8 @@
           = hidden_field_tag 'merge_request[squash]', '0', id: nil
           = check_box_tag 'merge_request[squash]', '1', issuable_squash_option?(issuable, project), class: 'form-check-input'
         = label_tag 'merge_request[squash]', class: 'form-check-label' do
-          Squash commits when merge request is accepted.
+          合并请求被接受时压缩提交。
           = link_to sprite_icon('question-o'), help_page_path('user/project/merge_requests/squash_and_merge'), target: '_blank', rel: 'noopener noreferrer'
         - if project.squash_always?
           .gl-text-gray-400
-            = _('Required in this project.')
+            = '此项目要求启用。'

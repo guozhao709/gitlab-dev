@@ -1,65 +1,144 @@
-- breadcrumb_title _("Repository")
-- page_title _("Repository")
-- @content_class = "limit-container-width" unless fluid_layout
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-admin gz5-settings'].compact.join(' ')
+-# Apply Chinese only when rendering this desktop template.
+- content_for :engineering_chinese_ui, "true"
+- Gitlab::I18n.with_locale('zh_CN') do
+  - @hide_search_settings = true
+  - @hide_breadcrumbs = true
+  -# ===== 本轮修改前的原实现（按用户要求就地注释保留） =====
+  -# - breadcrumb_title _("Repository")
+  -# - page_title _("Repository")
+  -# - @content_class = "limit-container-width" unless fluid_layout
+  -# 
+  -# %section.settings.as-default-branch-name.no-animate#js-default-branch-name{ class: ('expanded' if expanded_by_default?) }
+  -#   .settings-header
+  -#     %h4
+  -#       = _('Default branch')
+  -#     %button.btn.gl-button.btn-default.js-settings-toggle{ type: 'button' }
+  -#       = expanded_by_default? ? _('Collapse') : _('Expand')
+  -#     %p
+  -#       = s_('AdminSettings|Set the initial name and protections for the default branch of new repositories created in the instance.')
+  -#   .settings-content
+  -#     = render 'default_branch'
+  -# 
+  -# %section.settings.as-mirror.no-animate#js-mirror-settings{ class: ('expanded' if expanded_by_default?) }
+  -#   .settings-header
+  -#     %h4
+  -#       = _('Repository mirroring')
+  -#     %button.btn.gl-button.btn-default.js-settings-toggle{ type: 'button' }
+  -#       = expanded_by_default? ? 'Collapse' : 'Expand'
+  -#     %p
+  -#       = _('Configure repository mirroring.')
+  -#       = link_to s_('Learn more.'), help_page_path('user/project/repository/mirror/index.md'), target: '_blank', rel: 'noopener noreferrer'
+  -#   .settings-content
+  -#     = render partial: 'repository_mirrors_form'
+  -# 
+  -# %section.settings.as-repository-storage.no-animate#js-repository-storage-settings{ class: ('expanded' if expanded_by_default?), data: { qa_selector: 'repository_storage_settings_content' } }
+  -#   .settings-header
+  -#     %h4
+  -#       = _('Repository storage')
+  -#     %button.btn.gl-button.btn-default.js-settings-toggle{ type: 'button' }
+  -#       = expanded_by_default? ? _('Collapse') : _('Expand')
+  -#     %p
+  -#       = _('Configure repository storage.')
+  -#       = link_to s_('Learn more.'), help_page_path('administration/repository_storage_paths.md'), target: '_blank', rel: 'noopener noreferrer'
+  -#   .settings-content
+  -#     = render 'repository_storage'
+  -# 
+  -# %section.settings.as-repository-check.no-animate#js-repository-check-settings{ class: ('expanded' if expanded_by_default?) }
+  -#   .settings-header
+  -#     %h4
+  -#       = _('Repository maintenance')
+  -#     %button.btn.gl-button.btn-default.js-settings-toggle{ type: 'button' }
+  -#       = expanded_by_default? ? _('Collapse') : _('Expand')
+  -#     %p
+  -#       - repository_checks_link_url = help_page_path('administration/repository_checks.md')
+  -#       - repository_checks_link_start = '<a href="%{url}" target="_blank" rel="noopener noreferrer">'.html_safe % { url: repository_checks_link_url }
+  -#       - housekeeping_link_url = help_page_path('administration/housekeeping.md')
+  -#       - housekeeping_link_start = '<a href="%{url}" target="_blank" rel="noopener noreferrer">'.html_safe % { url: housekeeping_link_url }
+  -#       = html_escape(s_('Configure %{repository_checks_link_start}repository checks%{link_end} and %{housekeeping_link_start}housekeeping%{link_end} on repositories.')) % { repository_checks_link_start: repository_checks_link_start, housekeeping_link_start: housekeeping_link_start, link_end: '</a>'.html_safe }
+  -#   .settings-content
+  -#     = render 'repository_check'
+  -# 
+  -# %section.settings.as-repository-static-objects.no-animate#js-repository-static-objects-settings{ class: ('expanded' if expanded_by_default?) }
+  -#   .settings-header
+  -#     %h4
+  -#       = _('External storage for repository static objects')
+  -#     %button.btn.gl-button.btn-default.js-settings-toggle{ type: 'button' }
+  -#       = expanded_by_default? ? _('Collapse') : _('Expand')
+  -#     %p
+  -#       = _('Serve repository static objects (for example, archives and blobs) from external storage.')
+  -#       = link_to s_('Learn more.'), help_page_path('administration/static_objects_external_storage.md'), target: '_blank', rel: 'noopener noreferrer'
+  -#   .settings-content
+  -#     = render 'repository_static_objects'
+  -# ===== 新前端实现 =====
+  .ui3-page.gz5-workspace.ui3-page-settings{ data: { ui3_screen: 'admin-settings-repository' } }
+    .ui3-page-header
+      %div
+        %h1 实例设置 / 仓库
+    .ui3-native-body
+      - breadcrumb_title _("Repository")
+      - page_title _("Repository")
+      - @content_class = "limit-container-width" unless fluid_layout
 
-%section.settings.as-default-branch-name.no-animate#js-default-branch-name{ class: ('expanded' if expanded_by_default?) }
-  .settings-header
-    %h4
-      = _('Default branch')
-    %button.btn.gl-button.btn-default.js-settings-toggle{ type: 'button' }
-      = expanded_by_default? ? _('Collapse') : _('Expand')
-    %p
-      = s_('AdminSettings|Set the initial name and protections for the default branch of new repositories created in the instance.')
-  .settings-content
-    = render 'default_branch'
+      %section.settings.as-default-branch-name.no-animate#js-default-branch-name{ class: ('expanded' if expanded_by_default?) }
+        .settings-header
+          %h4
+            = _('Default branch')
+          %button.btn.gl-button.btn-default.js-settings-toggle{ type: 'button' }
+            = expanded_by_default? ? _('Collapse') : _('Expand')
+          %p
+            = s_('AdminSettings|Set the initial name and protections for the default branch of new repositories created in the instance.')
+        .settings-content
+          = render 'default_branch'
 
-%section.settings.as-mirror.no-animate#js-mirror-settings{ class: ('expanded' if expanded_by_default?) }
-  .settings-header
-    %h4
-      = _('Repository mirroring')
-    %button.btn.gl-button.btn-default.js-settings-toggle{ type: 'button' }
-      = expanded_by_default? ? 'Collapse' : 'Expand'
-    %p
-      = _('Configure repository mirroring.')
-      = link_to s_('Learn more.'), help_page_path('user/project/repository/mirror/index.md'), target: '_blank', rel: 'noopener noreferrer'
-  .settings-content
-    = render partial: 'repository_mirrors_form'
+      %section.settings.as-mirror.no-animate#js-mirror-settings{ class: ('expanded' if expanded_by_default?) }
+        .settings-header
+          %h4
+            = _('Repository mirroring')
+          %button.btn.gl-button.btn-default.js-settings-toggle{ type: 'button' }
+            = expanded_by_default? ? 'Collapse' : 'Expand'
+          %p
+            = _('Configure repository mirroring.')
+            = link_to s_('Learn more.'), help_page_path('user/project/repository/mirror/index.md'), target: '_blank', rel: 'noopener noreferrer'
+        .settings-content
+          = render partial: 'repository_mirrors_form'
 
-%section.settings.as-repository-storage.no-animate#js-repository-storage-settings{ class: ('expanded' if expanded_by_default?), data: { qa_selector: 'repository_storage_settings_content' } }
-  .settings-header
-    %h4
-      = _('Repository storage')
-    %button.btn.gl-button.btn-default.js-settings-toggle{ type: 'button' }
-      = expanded_by_default? ? _('Collapse') : _('Expand')
-    %p
-      = _('Configure repository storage.')
-      = link_to s_('Learn more.'), help_page_path('administration/repository_storage_paths.md'), target: '_blank', rel: 'noopener noreferrer'
-  .settings-content
-    = render 'repository_storage'
+      %section.settings.as-repository-storage.no-animate#js-repository-storage-settings{ class: ('expanded' if expanded_by_default?), data: { qa_selector: 'repository_storage_settings_content' } }
+        .settings-header
+          %h4
+            = _('Repository storage')
+          %button.btn.gl-button.btn-default.js-settings-toggle{ type: 'button' }
+            = expanded_by_default? ? _('Collapse') : _('Expand')
+          %p
+            = _('Configure repository storage.')
+            = link_to s_('Learn more.'), help_page_path('administration/repository_storage_paths.md'), target: '_blank', rel: 'noopener noreferrer'
+        .settings-content
+          = render 'repository_storage'
 
-%section.settings.as-repository-check.no-animate#js-repository-check-settings{ class: ('expanded' if expanded_by_default?) }
-  .settings-header
-    %h4
-      = _('Repository maintenance')
-    %button.btn.gl-button.btn-default.js-settings-toggle{ type: 'button' }
-      = expanded_by_default? ? _('Collapse') : _('Expand')
-    %p
-      - repository_checks_link_url = help_page_path('administration/repository_checks.md')
-      - repository_checks_link_start = '<a href="%{url}" target="_blank" rel="noopener noreferrer">'.html_safe % { url: repository_checks_link_url }
-      - housekeeping_link_url = help_page_path('administration/housekeeping.md')
-      - housekeeping_link_start = '<a href="%{url}" target="_blank" rel="noopener noreferrer">'.html_safe % { url: housekeeping_link_url }
-      = html_escape(s_('Configure %{repository_checks_link_start}repository checks%{link_end} and %{housekeeping_link_start}housekeeping%{link_end} on repositories.')) % { repository_checks_link_start: repository_checks_link_start, housekeeping_link_start: housekeeping_link_start, link_end: '</a>'.html_safe }
-  .settings-content
-    = render 'repository_check'
+      %section.settings.as-repository-check.no-animate#js-repository-check-settings{ class: ('expanded' if expanded_by_default?) }
+        .settings-header
+          %h4
+            = _('Repository maintenance')
+          %button.btn.gl-button.btn-default.js-settings-toggle{ type: 'button' }
+            = expanded_by_default? ? _('Collapse') : _('Expand')
+          %p
+            - repository_checks_link_url = help_page_path('administration/repository_checks.md')
+            - repository_checks_link_start = '<a href="%{url}" target="_blank" rel="noopener noreferrer">'.html_safe % { url: repository_checks_link_url }
+            - housekeeping_link_url = help_page_path('administration/housekeeping.md')
+            - housekeeping_link_start = '<a href="%{url}" target="_blank" rel="noopener noreferrer">'.html_safe % { url: housekeeping_link_url }
+            = html_escape(s_('Configure %{repository_checks_link_start}repository checks%{link_end} and %{housekeeping_link_start}housekeeping%{link_end} on repositories.')) % { repository_checks_link_start: repository_checks_link_start, housekeeping_link_start: housekeeping_link_start, link_end: '</a>'.html_safe }
+        .settings-content
+          = render 'repository_check'
 
-%section.settings.as-repository-static-objects.no-animate#js-repository-static-objects-settings{ class: ('expanded' if expanded_by_default?) }
-  .settings-header
-    %h4
-      = _('External storage for repository static objects')
-    %button.btn.gl-button.btn-default.js-settings-toggle{ type: 'button' }
-      = expanded_by_default? ? _('Collapse') : _('Expand')
-    %p
-      = _('Serve repository static objects (for example, archives and blobs) from external storage.')
-      = link_to s_('Learn more.'), help_page_path('administration/static_objects_external_storage.md'), target: '_blank', rel: 'noopener noreferrer'
-  .settings-content
-    = render 'repository_static_objects'
+      %section.settings.as-repository-static-objects.no-animate#js-repository-static-objects-settings{ class: ('expanded' if expanded_by_default?) }
+        .settings-header
+          %h4
+            = _('External storage for repository static objects')
+          %button.btn.gl-button.btn-default.js-settings-toggle{ type: 'button' }
+            = expanded_by_default? ? _('Collapse') : _('Expand')
+          %p
+            = _('Serve repository static objects (for example, archives and blobs) from external storage.')
+            = link_to s_('Learn more.'), help_page_path('administration/static_objects_external_storage.md'), target: '_blank', rel: 'noopener noreferrer'
+        .settings-content
+          = render 'repository_static_objects'

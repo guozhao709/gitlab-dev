@@ -1,18 +1,54 @@
-- breadcrumb_title _('Pipelines')
-- page_title s_('Pipeline|Run pipeline')
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-project'].compact.join(' ')
+-# Apply Chinese only when rendering this desktop template.
+- content_for :engineering_chinese_ui, "true"
+- Gitlab::I18n.with_locale('zh_CN') do
+  - @hide_search_settings = true
+  - @hide_breadcrumbs = true
+  -# ===== 本轮修改前的原实现（按用户要求就地注释保留） =====
+  -# - breadcrumb_title _('Pipelines')
+  -# - page_title s_('Pipeline|Run pipeline')
+  -# 
+  -# -# %h3.page-title
+  -# %h3.page-title.gl-sr-only
+  -#   = s_('Pipeline|Run pipeline')
+  -# %hr
+  -# 
+  -# #js-new-pipeline{ data: { project_id: @project.id,
+  -#   pipelines_path: project_pipelines_path(@project),
+  -#   config_variables_path: config_variables_namespace_project_pipelines_path(@project.namespace, @project),
+  -#   default_branch: @project.default_branch,
+  -#   ref_param: params[:ref] || @project.default_branch,
+  -#   var_param: params[:var].to_json,
+  -#   file_param: params[:file_var].to_json,
+  -#   project_refs_endpoint: refs_project_path(@project, sort: 'updated_desc'),
+  -#   settings_link: project_settings_ci_cd_path(@project),
+  -#   max_warnings: ::Gitlab::Ci::Warnings::MAX_LIMIT } }
+  -# ===== 新前端实现 =====
+  .ui3-page.gz-cicd-page.gz5-workspace.ui3-page-settings{ data: { ui3_screen: 'pipeline-new' } }
+    .ui3-page-header
+      %div
+        %h1 运行流水线
+        %p 选择分支或标签，使用原有变量配置运行流水线。
+    .ui3-native-body
+      .gz-cicd-panel-heading
+        = sprite_icon('play', size: 20)
+        %h2 运行配置
+      - breadcrumb_title _('Pipelines')
+      - page_title s_('Pipeline|Run pipeline')
 
--# %h3.page-title
-%h3.page-title.gl-sr-only
-  = s_('Pipeline|Run pipeline')
-%hr
+      -# %h3.page-title.gl-sr-only
+      %h3.page-title.gl-sr-only
+        = s_('Pipeline|Run pipeline')
+      %hr
 
-#js-new-pipeline{ data: { project_id: @project.id,
-  pipelines_path: project_pipelines_path(@project),
-  config_variables_path: config_variables_namespace_project_pipelines_path(@project.namespace, @project),
-  default_branch: @project.default_branch,
-  ref_param: params[:ref] || @project.default_branch,
-  var_param: params[:var].to_json,
-  file_param: params[:file_var].to_json,
-  project_refs_endpoint: refs_project_path(@project, sort: 'updated_desc'),
-  settings_link: project_settings_ci_cd_path(@project),
-  max_warnings: ::Gitlab::Ci::Warnings::MAX_LIMIT } }
+      #js-new-pipeline{ data: { project_id: @project.id,
+        pipelines_path: project_pipelines_path(@project),
+        config_variables_path: config_variables_namespace_project_pipelines_path(@project.namespace, @project),
+        default_branch: @project.default_branch,
+        ref_param: params[:ref] || @project.default_branch,
+        var_param: params[:var].to_json,
+        file_param: params[:file_var].to_json,
+        project_refs_endpoint: refs_project_path(@project, sort: 'updated_desc'),
+        settings_link: project_settings_ci_cd_path(@project),
+        max_warnings: ::Gitlab::Ci::Warnings::MAX_LIMIT } }

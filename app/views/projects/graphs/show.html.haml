@@ -1,10 +1,34 @@
-- page_title _('Contributors')
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-project'].compact.join(' ')
+-# Apply Chinese only when rendering this desktop template.
+- content_for :engineering_chinese_ui, "true"
+- Gitlab::I18n.with_locale('zh_CN') do
+  - @hide_search_settings = true
+  - @hide_breadcrumbs = true
+  -# ===== 本轮修改前的原实现（按用户要求就地注释保留） =====
+  -# - page_title _('Contributors')
+  -# 
+  -# = render 'projects/engineering_page_heading', title: '贡献者', description: '查看当前分支的提交贡献与变化趋势。'
+  -# 
+  -# .sub-header-block.bg-gray-light.gl-p-5
+  -#   .tree-ref-holder.inline.vertical-align-middle
+  -#     = render 'shared/ref_switcher', destination: 'graphs'
+  -#   = link_to s_('Commits|History'), project_commits_path(@project, current_ref), class: 'btn gl-button btn-default'
+  -# 
+  -# .js-contributors-graph{ class: container_class, data: { project_graph_path: project_graph_path(@project, current_ref, format: :json), project_branch: current_ref, default_branch: @project.default_branch } }
+  -# ===== 新前端实现 =====
+  .ui3-page.gz5-workspace.ui3-page-list{ data: { ui3_screen: 'graph' } }
+    .ui3-page-header
+      %div
+        %h1 贡献者
+    .ui3-native-body
+      - page_title _('Contributors')
 
-= render 'projects/engineering_page_heading', title: '贡献者', description: '查看当前分支的提交贡献与变化趋势。'
+      = render 'projects/engineering_page_heading', title: '贡献者', description: '查看当前分支的提交贡献与变化趋势。'
 
-.sub-header-block.bg-gray-light.gl-p-5
-  .tree-ref-holder.inline.vertical-align-middle
-    = render 'shared/ref_switcher', destination: 'graphs'
-  = link_to s_('Commits|History'), project_commits_path(@project, current_ref), class: 'btn gl-button btn-default'
+      .sub-header-block.bg-gray-light.gl-p-5
+        .tree-ref-holder.inline.vertical-align-middle
+          = render 'shared/ref_switcher', destination: 'graphs'
+        = link_to s_('Commits|History'), project_commits_path(@project, current_ref), class: 'btn gl-button btn-default'
 
-.js-contributors-graph{ class: container_class, data: { project_graph_path: project_graph_path(@project, current_ref, format: :json), project_branch: current_ref, default_branch: @project.default_branch } }
+      .js-contributors-graph{ class: container_class, data: { project_graph_path: project_graph_path(@project, current_ref, format: :json), project_branch: current_ref, default_branch: @project.default_branch } }

@@ -1,7 +1,10 @@
 import * as Sentry from '@sentry/browser';
+import waitForPromises from 'helpers/wait_for_promises';
 import { setHTMLFixture, resetHTMLFixture } from 'helpers/fixtures';
 import createFlash, {
   hideFlash,
+  initPageFlashes,
+  rememberAdminProjectDeletion,
   addDismissFlashClickListener,
   FLASH_TYPES,
   FLASH_CLOSED_EVENT,
@@ -12,6 +15,79 @@ import createFlash, {
 jest.mock('@sentry/browser');
 
 describe('Flash', () => {
+  describe('page notifications', () => {
+    const fixture = (type, extra = '') =>
+      setHTMLFixture(`<div class="flash-container">
+        <div class="flash-${type}" ${extra}><button class="js-close-icon"></button></div>
+      </div>`);
+    const advance = (duration) => jest.advanceTimersByTime(duration);
+
+    afterEach(() => {
+      jest.clearAllTimers();
+      resetHTMLFixture();
+    });
+
+    it.each(['notice', 'success'])('closes a passive %s without a transition event', (type) => {
+      fixture(type);
+      initPageFlashes();
+      advance(8250);
+      expect(document.querySelector(`.flash-${type}`)).toBeNull();
+    });
+
+    it.each([
+      ['alert', ''],
+      ['warning', ''],
+      ['notice', 'data-flash-persistent'],
+    ])('keeps a persistent %s visible until dismissed', (type, attrs) => {
+      fixture(type, attrs);
+      initPageFlashes();
+      advance(12000);
+      const flash = document.querySelector(`.flash-${type}`);
+      expect(flash).not.toBeNull();
+      flash.querySelector('button').click();
+      advance(250);
+      expect(flash.isConnected).toBe(false);
+    });
+
+    it('keeps the notice while its close button has keyboard focus', () => {
+      fixture('notice');
+      initPageFlashes();
+      const button = document.querySelector('.js-close-icon');
+      button.focus();
+      advance(12000);
+      expect(button.isConnected).toBe(true);
+      button.blur();
+      advance(8250);
+      expect(button.isConnected).toBe(false);
+    });
+
+    it('closes the deletion notice when the admin project detail returns 404', async () => {
+      const originalFetch = window.fetch;
+      window.fetch = jest.fn().mockResolvedValueOnce({ status: 200 }).mockResolvedValueOnce({
+        status: 404,
+      });
+
+      try {
+        fixture('notice', 'data-flash-persistent data-flash-project-deletion');
+        rememberAdminProjectDeletion('/admin/projects/team/example');
+        initPageFlashes();
+        advance(3000);
+        await waitForPromises();
+        expect(document.querySelector('.flash-notice')).not.toBeNull();
+        advance(3000);
+        await waitForPromises();
+        advance(250);
+        expect(document.querySelector('.flash-notice')).toBeNull();
+        expect(window.fetch).toHaveBeenCalledWith(
+          expect.stringContaining('/admin/projects/team/example'),
+          expect.objectContaining({ method: 'HEAD' }),
+        );
+      } finally {
+        window.fetch = originalFetch;
+      }
+    });
+  });
+
   describe('hideFlash', () => {
     let el;
 

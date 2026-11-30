@@ -1,5 +1,5 @@
 <script>
-import { GlSkeletonLoader, GlTable } from '@gitlab/ui';
+import { GlBadge, GlSkeletonLoader, GlTable } from '@gitlab/ui';
 import createFlash from '~/flash';
 import { convertNodeIdsFromGraphQLIds } from '~/graphql_shared/utils';
 import { thWidthClass } from '~/lib/utils/table_utility';
@@ -11,6 +11,7 @@ import UserAvatar from './user_avatar.vue';
 
 export default {
   components: {
+    GlBadge,
     GlSkeletonLoader,
     GlTable,
     UserAvatar,
@@ -70,7 +71,7 @@ export default {
     {
       key: 'name',
       label: __('Name'),
-      thClass: thWidthClass(40),
+      thClass: thWidthClass(24),
     },
     {
       key: 'projectsCount',
@@ -83,9 +84,19 @@ export default {
       thClass: thWidthClass(10),
     },
     {
+      key: 'email',
+      label: __('Email'),
+      thClass: thWidthClass(20),
+    },
+    {
+      key: 'state',
+      label: __('Status'),
+      thClass: thWidthClass(10),
+    },
+    {
       key: 'createdAt',
       label: __('Created on'),
-      thClass: thWidthClass(15),
+      thClass: thWidthClass(10),
     },
     {
       key: 'lastActivityOn',
@@ -94,7 +105,7 @@ export default {
     },
     {
       key: 'settings',
-      label: '',
+      label: __('Actions'),
       thClass: thWidthClass(10),
     },
   ],
@@ -102,17 +113,27 @@ export default {
 </script>
 
 <template>
-  <div>
+  <div class="engineering-user-table">
     <gl-table
       :items="users"
       :fields="$options.fields"
       :empty-text="s__('AdminUsers|No users found')"
       show-empty
       stacked="md"
+      class="engineering-management-table"
       :tbody-tr-attr="{ 'data-qa-selector': 'user_row_content' }"
     >
       <template #cell(name)="{ item: user }">
-        <user-avatar :user="user" :admin-user-path="paths.adminUser" />
+        <user-avatar :user="user" :admin-user-path="paths.adminUser" show-username />
+      </template>
+
+      <template #cell(email)="{ item: user }">
+        <a :href="`mailto:${user.email}`" class="engineering-user-email">{{ user.email }}</a>
+      </template>
+      <template #cell(state)="{ item: user }">
+        <gl-badge :variant="user.state === 'active' ? 'success' : 'muted'">
+          {{ user.state === 'active' ? __('Active') : user.state || '—' }}
+        </gl-badge>
       </template>
 
       <template #cell(createdAt)="{ item: { createdAt } }">
@@ -135,7 +156,7 @@ export default {
       </template>
 
       <template #cell(settings)="{ item: user }">
-        <user-actions :user="user" :paths="paths" />
+        <user-actions :user="user" :paths="paths" show-button-labels />
       </template>
     </gl-table>
   </div>

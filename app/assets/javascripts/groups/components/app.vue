@@ -16,6 +16,11 @@ export default {
     GlLoadingIcon,
   },
   props: {
+    directoryLayout: {
+      type: Boolean,
+      required: false,
+      default: false,
+    },
     action: {
       type: String,
       required: false,
@@ -257,6 +262,7 @@ export default {
     <groups-component
       v-else
       :groups="groups"
+      :directory-layout="directoryLayout"
       :search-empty="isSearchEmpty"
       :search-empty-message="searchEmptyMessage"
       :page-info="pageInfo"

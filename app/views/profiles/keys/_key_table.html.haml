@@ -1,11 +1,30 @@
+-# ===== 本轮修改前的原实现（按用户要求就地注释保留） =====
+-# - is_admin = local_assigns.fetch(:admin, false)
+-# 
+-# - if @keys.any?
+-#   %ul.content-list.ssh-keys-list{ data: { qa_selector: 'ssh_keys_list' } }
+-#     = render partial: 'profiles/keys/key', collection: @keys, locals: { is_admin: is_admin }
+-# - else
+-#   %p.settings-message.text-center
+-#     - if is_admin
+-#       = _('There are no SSH keys associated with this account.')
+-#     - else
+-#       = _('There are no SSH keys with access to your account.')
+-# ===== 新前端实现 =====
 - is_admin = local_assigns.fetch(:admin, false)
-
-- if @keys.any?
-  %ul.content-list.ssh-keys-list{ data: { qa_selector: 'ssh_keys_list' } }
-    = render partial: 'profiles/keys/key', collection: @keys, locals: { is_admin: is_admin }
-- else
-  %p.settings-message.text-center
-    - if is_admin
-      = _('There are no SSH keys associated with this account.')
-    - else
-      = _('There are no SSH keys with access to your account.')
+.ui3-table-wrap
+  %table.ui3-table.ssh-keys-list{ data: { qa_selector: 'ssh_keys_list' } }
+    %thead
+      %tr
+        %th 密钥标题
+        %th 指纹
+        %th 用途
+        %th 到期时间
+        %th.ui3-actions-cell 操作
+    %tbody
+      = render partial: 'profiles/keys/key', collection: @keys, locals: { is_admin: is_admin }
+- unless @keys.any?
+  .ui3-empty
+    = sprite_icon('key', size: 32)
+    %h2 尚未添加 SSH 密钥
+    %p 添加公钥后，即可从你的电脑安全访问 Git 仓库。

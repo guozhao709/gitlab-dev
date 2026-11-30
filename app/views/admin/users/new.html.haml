@@ -1,6 +1,26 @@
-- page_title _("New User")
--# %h3.page-title
-%h3.page-title.gl-sr-only
-  = s_('AdminUsers|New user')
-%hr
-= render 'form'
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-admin'].compact.join(' ')
+-# Apply Chinese only when rendering this desktop template.
+- content_for :engineering_chinese_ui, "true"
+- Gitlab::I18n.with_locale('zh_CN') do
+  - @hide_search_settings = true
+  - @hide_breadcrumbs = true
+  -# ===== 本轮修改前的原实现（按用户要求就地注释保留） =====
+  -# - page_title _("New User")
+  -# -# %h3.page-title
+  -# %h3.page-title.gl-sr-only
+  -#   = s_('AdminUsers|New user')
+  -# %hr
+  -# = render 'form'
+  -# ===== 新前端实现 =====
+  .ui3-page.gz5-workspace.ui3-page-settings{ data: { ui3_screen: 'admin-user-new' } }
+    .ui3-page-header
+      %div
+        %h1 新建用户
+    .ui3-native-body
+      - page_title _("New User")
+      -# %h3.page-title.gl-sr-only
+      %h3.page-title.gl-sr-only
+        = s_('AdminUsers|New user')
+      %hr
+      = render 'form'

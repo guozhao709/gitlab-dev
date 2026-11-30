@@ -1,63 +1,142 @@
-- page_title _('Emails')
-- @content_class = "limit-container-width" unless fluid_layout
-
-.row.gl-mt-3
-  .col-lg-4.profile-settings-sidebar
-    %h4.gl-mt-0
-      = page_title
-    %p
-      = _('Control emails linked to your account')
-  .col-lg-8
-    %h4.gl-mt-0
-      = _('Add email address')
-    = form_for 'email', url: profile_emails_path do |f|
-      .form-group
-        = f.label :email, _('Email'), class: 'label-bold'
-        = f.text_field :email, class: 'form-control gl-form-input', data: { qa_selector: 'email_address_field' }
-      .gl-mt-3
-        = f.submit _('Add email address'), class: 'gl-button btn btn-confirm', data: { qa_selector: 'add_email_address_button' }
-    %hr
-    %h4.gl-mt-0
-      = _('Linked emails (%{email_count})') % { email_count: @emails.load.size + 1 }
-    .account-well.gl-mb-3
-      %ul
-        %li
-          - profile_message = _('Your primary email is used for avatar detection. You can change it in your %{openingTag}profile settings%{closingTag}.') % { openingTag: "<a href='#{profile_path}'>".html_safe, closingTag: '</a>'.html_safe}
-          = profile_message.html_safe
-        %li
-          = _('Your commit email is used for web based operations, such as edits and merges.')
-        %li
-          - notification_message = _('Your default notification email is used for account notifications if a %{openingTag}group-specific email address%{closingTag} is not set.') % { openingTag: "<a href='#{profile_notifications_path}'>".html_safe, closingTag: '</a>'.html_safe}
-          = notification_message.html_safe
-        %li
-          = _('Your public email will be displayed on your public profile.')
-        %li
-          = _('All email addresses will be used to identify your commits.')
-    %ul.content-list
-      %li
-        = render partial: 'shared/email_with_badge', locals: { email: @primary_email, verified: current_user.confirmed? }
-        %span.float-right
-          = gl_badge_tag s_('Profiles|Primary email'), variant: :success
-          - if @primary_email === current_user.commit_email_or_default
-            = gl_badge_tag s_('Profiles|Commit email'), variant: :info
-          - if @primary_email === current_user.public_email
-            = gl_badge_tag s_('Profiles|Public email'), variant: :info
-          - if @primary_email === current_user.notification_email_or_default
-            = gl_badge_tag s_('Profiles|Default notification email'), variant: :info
-      - @emails.reject(&:user_primary_email?).each do |email|
-        %li{ data: { qa_selector: 'email_row_content' } }
-          = render partial: 'shared/email_with_badge', locals: { email: email.email, verified: email.confirmed? }
-          %span.float-right
-            - if email.email === current_user.commit_email_or_default
-              = gl_badge_tag s_('Profiles|Commit email'), variant: :info
-            - if email.email === current_user.public_email
-              = gl_badge_tag s_('Profiles|Public email'), variant: :info
-            - if email.email === current_user.notification_email_or_default
-              = gl_badge_tag s_('Profiles|Notification email'), variant: :info
-            - unless email.confirmed?
-              - confirm_title = "#{email.confirmation_sent_at ? _('Resend confirmation email') : _('Send confirmation email')}"
-              = link_to confirm_title, resend_confirmation_instructions_profile_email_path(email), method: :put, class: 'gl-button btn btn-sm btn-warning gl-ml-3'
-
-            = link_to profile_email_path(email), data: { confirm: _('Are you sure?'), qa_selector: 'delete_email_link'}, method: :delete, class: 'gl-button btn btn-sm btn-danger gl-ml-3' do
-              %span.sr-only= _('Remove')
-              = sprite_icon('remove')
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-personal gz5-settings'].compact.join(' ')
+-# Apply Chinese only when rendering this desktop template.
+- content_for :engineering_chinese_ui, "true"
+- Gitlab::I18n.with_locale('zh_CN') do
+  - @hide_search_settings = true
+  - @hide_breadcrumbs = true
+  -# ===== 本轮修改前的原实现（按用户要求就地注释保留） =====
+  -# - page_title _('Emails')
+  -# - @content_class = "limit-container-width" unless fluid_layout
+  -# 
+  -# .row.gl-mt-3
+  -#   .col-lg-4.profile-settings-sidebar
+  -#     %h4.gl-mt-0
+  -#       = page_title
+  -#     %p
+  -#       = _('Control emails linked to your account')
+  -#   .col-lg-8
+  -#     %h4.gl-mt-0
+  -#       = _('Add email address')
+  -#     = form_for 'email', url: profile_emails_path do |f|
+  -#       .form-group
+  -#         = f.label :email, _('Email'), class: 'label-bold'
+  -#         = f.text_field :email, class: 'form-control gl-form-input', data: { qa_selector: 'email_address_field' }
+  -#       .gl-mt-3
+  -#         = f.submit _('Add email address'), class: 'gl-button btn btn-confirm', data: { qa_selector: 'add_email_address_button' }
+  -#     %hr
+  -#     %h4.gl-mt-0
+  -#       = _('Linked emails (%{email_count})') % { email_count: @emails.load.size + 1 }
+  -#     .account-well.gl-mb-3
+  -#       %ul
+  -#         %li
+  -#           - profile_message = _('Your primary email is used for avatar detection. You can change it in your %{openingTag}profile settings%{closingTag}.') % { openingTag: "<a href='#{profile_path}'>".html_safe, closingTag: '</a>'.html_safe}
+  -#           = profile_message.html_safe
+  -#         %li
+  -#           = _('Your commit email is used for web based operations, such as edits and merges.')
+  -#         %li
+  -#           - notification_message = _('Your default notification email is used for account notifications if a %{openingTag}group-specific email address%{closingTag} is not set.') % { openingTag: "<a href='#{profile_notifications_path}'>".html_safe, closingTag: '</a>'.html_safe}
+  -#           = notification_message.html_safe
+  -#         %li
+  -#           = _('Your public email will be displayed on your public profile.')
+  -#         %li
+  -#           = _('All email addresses will be used to identify your commits.')
+  -#     %ul.content-list
+  -#       %li
+  -#         = render partial: 'shared/email_with_badge', locals: { email: @primary_email, verified: current_user.confirmed? }
+  -#         %span.float-right
+  -#           = gl_badge_tag s_('Profiles|Primary email'), variant: :success
+  -#           - if @primary_email === current_user.commit_email_or_default
+  -#             = gl_badge_tag s_('Profiles|Commit email'), variant: :info
+  -#           - if @primary_email === current_user.public_email
+  -#             = gl_badge_tag s_('Profiles|Public email'), variant: :info
+  -#           - if @primary_email === current_user.notification_email_or_default
+  -#             = gl_badge_tag s_('Profiles|Default notification email'), variant: :info
+  -#       - @emails.reject(&:user_primary_email?).each do |email|
+  -#         %li{ data: { qa_selector: 'email_row_content' } }
+  -#           = render partial: 'shared/email_with_badge', locals: { email: email.email, verified: email.confirmed? }
+  -#           %span.float-right
+  -#             - if email.email === current_user.commit_email_or_default
+  -#               = gl_badge_tag s_('Profiles|Commit email'), variant: :info
+  -#             - if email.email === current_user.public_email
+  -#               = gl_badge_tag s_('Profiles|Public email'), variant: :info
+  -#             - if email.email === current_user.notification_email_or_default
+  -#               = gl_badge_tag s_('Profiles|Notification email'), variant: :info
+  -#             - unless email.confirmed?
+  -#               - confirm_title = "#{email.confirmation_sent_at ? _('Resend confirmation email') : _('Send confirmation email')}"
+  -#               = link_to confirm_title, resend_confirmation_instructions_profile_email_path(email), method: :put, class: 'gl-button btn btn-sm btn-warning gl-ml-3'
+  -# 
+  -#             = link_to profile_email_path(email), data: { confirm: _('Are you sure?'), qa_selector: 'delete_email_link'}, method: :delete, class: 'gl-button btn btn-sm btn-danger gl-ml-3' do
+  -#               %span.sr-only= _('Remove')
+  -#               = sprite_icon('remove')
+  -# ===== 新前端实现 =====
+  - page_title _('Emails')
+  - @content_class = 'ui3-container'
+  .ui3-page.gz5-workspace.ui3-page-list
+    .ui3-page-header
+      %div
+        %h1 电子邮件
+        %p 管理账户邮箱、验证状态及邮件用途。
+      .ui3-page-actions
+        %button.btn.gl-button.btn-confirm{ type: 'button', data: { ui3_open: 'ui3-add-email' } }
+          = sprite_icon('plus', size: 16)
+          添加邮箱
+    %section{ data: { ui3_list: true } }
+      .ui3-list-toolbar
+        .ui3-search
+          = sprite_icon('search', size: 16)
+          %input.form-control{ type: 'search', placeholder: '搜索邮箱…', 'aria-label': '搜索邮箱…', data: { ui3_filter: true } }
+        %select.form-control.ui3-select{ 'aria-label': '排序当前列表', data: { ui3_sort: true } }
+          %option{ value: 'newest' } 最近添加
+          %option{ value: 'oldest' } 最早添加
+          %option{ value: 'name' } 名称排序
+      .ui3-table-wrap
+        %table.ui3-table
+          %thead
+            %tr
+              %th 邮箱地址
+              %th 验证状态
+              %th 用途
+              %th.ui3-actions-cell 操作
+          %tbody
+            %tr{ data: { ui3_row: true, ui3_name: @primary_email, ui3_search: @primary_email, ui3_order: 0 } }
+              %td= @primary_email
+              %td
+                = gl_badge_tag(current_user.confirmed? ? '已验证' : '待验证', variant: (current_user.confirmed? ? :success : :warning))
+              %td
+                = gl_badge_tag s_('Profiles|Primary email'), variant: :info
+                - if @primary_email == current_user.commit_email_or_default
+                  = gl_badge_tag s_('Profiles|Commit email'), variant: :muted
+                - if @primary_email == current_user.notification_email_or_default
+                  = gl_badge_tag s_('Profiles|Default notification email'), variant: :muted
+                - if @primary_email == current_user.public_email
+                  = gl_badge_tag s_('Profiles|Public email'), variant: :muted
+              %td.ui3-actions-cell= link_to '编辑', profile_path, class: 'btn gl-button btn-default btn-sm'
+            - @emails.reject(&:user_primary_email?).each do |email|
+              %tr{ data: { ui3_row: true, ui3_name: email.email, ui3_search: email.email, ui3_order: email.created_at.to_i, qa_selector: 'email_row_content' } }
+                %td= email.email
+                %td= gl_badge_tag(email.confirmed? ? '已验证' : '待验证', variant: (email.confirmed? ? :success : :warning))
+                %td
+                  - if email.email == current_user.commit_email_or_default
+                    = gl_badge_tag s_('Profiles|Commit email'), variant: :muted
+                  - if email.email == current_user.public_email
+                    = gl_badge_tag s_('Profiles|Public email'), variant: :muted
+                  - if email.email == current_user.notification_email_or_default
+                    = gl_badge_tag s_('Profiles|Notification email'), variant: :muted
+                %td.ui3-actions-cell
+                  - unless email.confirmed?
+                    = link_to _('Resend confirmation email'), resend_confirmation_instructions_profile_email_path(email), method: :put, class: 'btn gl-button btn-default btn-sm'
+                  = link_to _('Remove'), profile_email_path(email), data: { confirm: _('Are you sure?'), qa_selector: 'delete_email_link' }, method: :delete, class: 'btn gl-button btn-default btn-sm ui3-danger-action'
+      %p.ui3-filter-empty{ hidden: true, data: { ui3_filter_empty: true } } 没有匹配的邮箱。
+    %p.ui3-help 邮箱用途可在个人资料和通知设置中调整；主邮箱不能在此直接删除。
+  %dialog.ui3-dialog#ui3-add-email
+    .ui3-dialog-header
+      %h2 添加邮箱
+      %button.ui3-icon-button{ type: 'button', 'aria-label': '关闭', data: { ui3_close: true } } ×
+    .ui3-dialog-body
+      = form_for 'email', url: profile_emails_path do |f|
+        .form-group
+          = f.label :email, _('Email'), class: 'label-bold'
+          = f.email_field :email, class: 'form-control gl-form-input', required: true, data: { qa_selector: 'email_address_field' }
+        .ui3-form-actions
+          = f.submit _('Add email address'), class: 'btn gl-button btn-confirm', data: { qa_selector: 'add_email_address_button' }

@@ -1,0 +1,221 @@
+-# ===== GZ homepage: previous implementation retained =====
+-# - @hide_search_settings = true
+-# - @hide_breadcrumbs = true
+-# -# ===== 本轮修改前的原实现（按用户要求就地注释保留） =====
+-# -# .engineering-platform-home
+-# -#   %header.engineering-platform-heading
+-# -#     %div
+-# -#       %h1 工程协作平台
+-# -#       %p 从项目与群组出发，继续你的协作与个人工作。
+-# -#   %section.engineering-platform-stage{ 'aria-label': '平台功能入口' }
+-# -#     %svg.engineering-platform-connections{ viewBox: '0 0 1000 520', preserveAspectRatio: 'none', 'aria-hidden': 'true', focusable: 'false' }
+-# -#       %g{ fill: 'none', stroke: 'currentColor', 'stroke-width': '1.5' }
+-# -#         %path{ d: 'M280 135H340L400 210H440 M720 135H660L600 210H560 M280 385H340L400 310H440 M720 385H660L600 310H560' }
+-# -#     .engineering-platform-column
+-# -#       = link_to explore_projects_path, class: 'engineering-platform-card engineering-tone-blue' do
+-# -#         %span.engineering-platform-icon= sprite_icon('project', size: 28)
+-# -#         %div
+-# -#           %h2 项目页
+-# -#           %p 浏览有权访问的代码仓库、工程文件与项目记录。
+-# -#           %span.engineering-platform-enter
+-# -#             进入项目
+-# -#             = sprite_icon('arrow-right', size: 16)
+-# -#       = link_to dashboard_todos_path, class: 'engineering-platform-card engineering-tone-green' do
+-# -#         %span.engineering-platform-icon= sprite_icon('todo-done', size: 28)
+-# -#         %div
+-# -#           %h2 待办事项
+-# -#           %p 查看提及与评审请求，处理待办并跟进协作。
+-# -#           %span.engineering-platform-enter
+-# -#             查看待办
+-# -#             = sprite_icon('arrow-right', size: 16)
+-# -#     .engineering-platform-core
+-# -#       %h2 工程协作中心
+-# -#       = image_tag 'engineering_platform_core.svg', alt: '工程仓库与版本协作的立体示意', class: 'engineering-platform-core-image', width: 420, height: 350, lazy: false
+-# -#       %p 项目 · 群组 · 待办 · 个人工作空间
+-# -#     .engineering-platform-column
+-# -#       = link_to dashboard_groups_path, class: 'engineering-platform-card engineering-tone-purple' do
+-# -#         %span.engineering-platform-icon= sprite_icon('group', size: 28)
+-# -#         %div
+-# -#           %h2 群组页
+-# -#           %p 浏览所属团队与群组，进入团队项目和协作空间。
+-# -#           %span.engineering-platform-enter
+-# -#             进入群组
+-# -#             = sprite_icon('arrow-right', size: 16)
+-# -#       = link_to profile_path, class: 'engineering-platform-card engineering-tone-orange' do
+-# -#         %span.engineering-platform-icon= sprite_icon('settings', size: 28)
+-# -#         %div
+-# -#           %h2 个人设置
+-# -#           %p 管理个人资料、账户安全、通知与使用偏好。
+-# -#           %span.engineering-platform-enter
+-# -#             打开设置
+-# -#             = sprite_icon('arrow-right', size: 16)
+-# -#   %section.engineering-platform-projects
+-# -#     %header
+-# -#       %h2 我的项目
+-# -#       = link_to '查看全部项目', explore_projects_path
+-# -#     - if @projects.present?
+-# -#       %ul
+-# -#         - @projects.first(4).each do |project|
+-# -#           %li
+-# -#             = link_to project_path(project), class: 'engineering-platform-project-link' do
+-# -#               %span.engineering-platform-project-icon= sprite_icon('project', size: 20)
+-# -#               %span
+-# -#                 %strong= project.name_with_namespace
+-# -#                 %small= truncate(project.description.presence || project.full_path, length: 100)
+-# -#               = sprite_icon('chevron-right', size: 16)
+-# -#     - else
+-# -#       .engineering-platform-empty
+-# -#         %p 当前没有可显示的项目。你可以从项目页浏览有权访问的项目。
+-# -#         = link_to '浏览项目', explore_projects_path, class: 'btn gl-button btn-confirm'
+-# -# ===== 新前端实现 =====
+-# .engineering-platform-home.ui3-page
+-#   %header.engineering-platform-heading
+-#     %div
+-#       %h1 工程协作平台
+-#       %p 从项目与群组出发，继续你的协作与个人工作。
+-#   %section.engineering-platform-stage{ 'aria-label': '平台功能入口' }
+-#     %svg.engineering-platform-connections{ viewBox: '0 0 1000 520', preserveAspectRatio: 'none', 'aria-hidden': 'true', focusable: 'false' }
+-#       %g{ fill: 'none', stroke: 'currentColor', 'stroke-width': '1.5' }
+-#         %path{ d: 'M280 135H340L400 210H440 M720 135H660L600 210H560 M280 385H340L400 310H440 M720 385H660L600 310H560' }
+-#     .engineering-platform-column
+-#       = link_to explore_projects_path, class: 'engineering-platform-card engineering-tone-blue' do
+-#         %span.engineering-platform-icon= sprite_icon('project', size: 28)
+-#         %div
+-#           %h2 项目页
+-#           %p 浏览有权访问的代码仓库、工程文件与项目记录。
+-#           %span.engineering-platform-enter
+-#             进入项目
+-#             = sprite_icon('arrow-right', size: 16)
+-#       = link_to dashboard_todos_path, class: 'engineering-platform-card engineering-tone-green' do
+-#         %span.engineering-platform-icon= sprite_icon('todo-done', size: 28)
+-#         %div
+-#           %h2 待办事项
+-#           %p 查看提及与评审请求，处理待办并跟进协作。
+-#           %span.engineering-platform-enter
+-#             查看待办
+-#             = sprite_icon('arrow-right', size: 16)
+-#     .engineering-platform-core
+-#       %h2 工程协作中心
+-#       = image_tag 'engineering_platform_core.svg', alt: '工程仓库与版本协作的立体示意', class: 'engineering-platform-core-image', width: 420, height: 350, lazy: false
+-#       %p 项目 · 群组 · 待办 · 个人工作空间
+-#     .engineering-platform-column
+-#       = link_to dashboard_groups_path, class: 'engineering-platform-card engineering-tone-purple' do
+-#         %span.engineering-platform-icon= sprite_icon('group', size: 28)
+-#         %div
+-#           %h2 群组页
+-#           %p 浏览所属团队与群组，进入团队项目和协作空间。
+-#           %span.engineering-platform-enter
+-#             进入群组
+-#             = sprite_icon('arrow-right', size: 16)
+-#       = link_to profile_path, class: 'engineering-platform-card engineering-tone-orange' do
+-#         %span.engineering-platform-icon= sprite_icon('settings', size: 28)
+-#         %div
+-#           %h2 个人设置
+-#           %p 管理个人资料、账户安全、通知与使用偏好。
+-#           %span.engineering-platform-enter
+-#             打开设置
+-#             = sprite_icon('arrow-right', size: 16)
+-#   %section.engineering-platform-projects
+-#     %header
+-#       %h2 我的项目
+-#       = link_to '查看全部项目', explore_projects_path
+-#     - if @projects.present?
+-#       %ul
+-#         - @projects.first(4).each do |project|
+-#           %li
+-#             = link_to project_path(project), class: 'engineering-platform-project-link' do
+-#               %span.engineering-platform-project-icon= sprite_icon('project', size: 20)
+-#               %span
+-#                 %strong= project.name_with_namespace
+-#                 %small= truncate(project.description.presence || project.full_path, length: 100)
+-#               = sprite_icon('chevron-right', size: 16)
+-#     - else
+-#       .engineering-platform-empty
+-#         %p 当前没有可显示的项目。你可以从项目页浏览有权访问的项目。
+-#         = link_to '浏览项目', explore_projects_path, class: 'btn gl-button btn-confirm'
+- @hide_search_settings = true
+- @hide_breadcrumbs = true
+- home = engineering_home_data
+.engineering-platform-home.ui3-page.gz-home
+  %header.gz-heading
+    %div
+      %h1 工程协作平台
+      %p 从项目、版本与待办出发，继续你的工程协作。
+    -# .gz-heading-actions
+      -# = link_to '浏览项目', explore_projects_path, class: 'btn gl-button btn-confirm'
+      -# = link_to '查看待办', dashboard_todos_path, class: 'btn gl-button btn-default'
+  %section.gz-metrics{ 'aria-label': '我的协作概况' }
+    - [[ '可访问项目', home[:project_count], '按当前账号权限统计', 'project', explore_projects_path ], [ '所属群组', home[:group_count], '我加入的协作空间', 'group', dashboard_groups_path ], [ '待处理事项', home[:todo_count], '提及与评审请求等待办', 'todo-done', dashboard_todos_path ], [ '星标项目', home[:starred_count], '快速访问关注项目', 'star', starred_dashboard_projects_path ]].each do |title, count, description, icon, destination|
+      = link_to destination, class: 'gz-metric' do
+        %span.gz-metric-label= title
+        %span.gz-icon= sprite_icon(icon, size: 24)
+        %strong.gz-metric-value= number_with_delimiter(count)
+        %span.gz-metric-note= description
+  %section.gz-stage{ 'aria-label': '平台功能入口' }
+    %svg.gz-connections{ viewBox: '0 0 1000 360', preserveAspectRatio: 'none', 'aria-hidden': 'true', focusable: 'false' }
+      %g{ fill: 'none', stroke: 'currentColor', 'stroke-width': '1.2' }
+        %path{ d: 'M290 90H345L400 140H440 M710 90H655L600 140H560 M290 270H345L400 220H440 M710 270H655L600 220H560' }
+    .gz-module-column
+      - [[ '项目工作台', '代码仓库、模型与工程文件', ['版本管理', '项目协作'], 'code', '浏览项目', explore_projects_path ], [ '群组协作', '组织团队，进入共享项目空间', ['团队项目', '成员协作'], 'group', '查看群组', dashboard_groups_path ]].each do |title, description, tags, icon, action, destination|
+        = render 'dashboard/gz_home_module', title: title, description: description, tags: tags, icon: icon, action: action, destination: destination
+    .gz-core
+      %h2 工程协作中心
+      .gz-core-art
+        = image_tag 'engineering_platform_core.svg', alt: '工程仓库与版本协作示意', width: 340, height: 280, lazy: false
+      %p 项目 · 群组 · 待办 · 个人工作空间
+    .gz-module-column
+      - [[ '我的待办', '处理提及、评审请求与协作事项', ['待办跟进', '变更评审'], 'todo-done', '处理待办', dashboard_todos_path ], [ '个人设置', '管理资料、账户与使用偏好', ['个人资料', '账户安全'], 'settings', '打开设置', profile_path ]].each do |title, description, tags, icon, action, destination|
+        = render 'dashboard/gz_home_module', title: title, description: description, tags: tags, icon: icon, action: action, destination: destination
+  .gz-bottom
+    %section.gz-panel{ 'aria-labelledby': 'gz-recent-title' }
+      %header.gz-panel-heading
+        %h2#gz-recent-title
+          = sprite_icon('project', size: 22)
+          最近更新项目
+        = link_to '查看全部', explore_projects_path(sort: 'updated_desc'), class: 'gz-more'
+      - if home[:projects].any?
+        %table.gz-project-table
+          %thead
+            %tr
+              %th{ scope: 'col' } 项目
+              %th{ scope: 'col' } 最近更新
+              %th{ scope: 'col' } 操作
+          %tbody
+            - home[:projects].each do |project|
+              %tr
+                %td
+                  = link_to project_path(project), class: 'gz-project-name' do
+                    %span.gz-small-icon= sprite_icon('project', size: 18)
+                    %span
+                      %strong= project.name
+                      %small= project.full_path
+                %td.gz-time= time_ago_with_tooltip(project.updated_at)
+                %td= link_to '进入项目', project_path(project), class: 'btn gl-button btn-default btn-sm'
+      - else
+        .gz-empty
+          = sprite_icon('project', size: 28)
+          %p 暂无可访问的项目
+          = link_to '浏览项目', explore_projects_path
+    %section.gz-panel{ 'aria-labelledby': 'gz-todo-title' }
+      %header.gz-panel-heading
+        %h2#gz-todo-title
+          = sprite_icon('todo-done', size: 22)
+          我的待办
+        = link_to '全部待办', dashboard_todos_path, class: 'gz-more'
+      - if home[:todos].any?
+        %ul.gz-todos
+          - home[:todos].each do |todo|
+            %li
+              %span.gz-small-icon= sprite_icon('todo-done', size: 20)
+              .gz-todo-content
+                = link_to todo.target.try(:title).presence || todo.target_reference, todo_target_path(todo), class: 'gz-todo-title'
+                .gz-todo-meta
+                  = todo_parent_path(todo)
+                  %span ·
+                  = time_ago_with_tooltip(todo.created_at)
+              %span.gz-status 待处理
+      - else
+        .gz-empty
+          = sprite_icon('todo-done', size: 28)
+          %p 暂无可展示的待处理事项
+          = link_to '查看全部待办', dashboard_todos_path

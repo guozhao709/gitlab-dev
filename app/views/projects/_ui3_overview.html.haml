@@ -1,0 +1,159 @@
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-project'].compact.join(' ')
+-# Previous project overview preserved below and in the timestamped backup.
+-# - @hide_search_settings = true
+-# - @hide_breadcrumbs = true
+-# - page_title '项目概览', @project.name
+-# .ui3-page.ui3-project-overview
+-#   .ui3-page-header
+-#     %div
+-#       %h1= @project.name
+-#       %p= @project.description.presence || @project.full_path
+-#     .ui3-page-actions
+-#       = link_to '进入代码仓库', project_path(@project, engineering_view: 'repository'), class: 'btn gl-button btn-confirm'
+-#   %section.ui3-project-hero
+-#     %div
+-#       %span.ui3-eyebrow 项目工作空间
+-#       %h2 代码、变更与工程文档
+-#       %p 围绕项目浏览文件、协作评审和查看验证记录。
+-#       .ui3-capabilities
+-#         %span 版本管理
+-#         %span 变更评审
+-#         %span 流水线验证
+-#     = image_tag 'engineering_platform_core.svg', width: 330, height: 275, lazy: false, alt: '工程协作示意'
+-#   .ui3-entry-grid
+-#     = link_to project_path(@project, engineering_view: 'repository'), class: 'ui3-entry-card' do
+-#       = sprite_icon('code', size: 24)
+-#       %strong 浏览代码
+-#       %span 模型、脚本与工程文件
+-#     - if can?(current_user, :read_wiki, @project)
+-#       = link_to "#{project_path(@project)}/-/wikis/home", class: 'ui3-entry-card' do
+-#         = sprite_icon('book', size: 24)
+-#         %strong 工程文档
+-#         %span 设计说明与使用指南
+-#     - if can?(current_user, :read_release, @project)
+-#       = link_to project_releases_path(@project), class: 'ui3-entry-card' do
+-#         = sprite_icon('tag', size: 24)
+-#         %strong 发布版本
+-#         %span 版本说明与附件
+-#     - if can?(current_user, :read_pipeline, @project)
+-#       = link_to project_pipelines_path(@project), class: 'ui3-entry-card' do
+-#         = sprite_icon('pipeline', size: 24)
+-#         %strong 验证记录
+-#         %span 流水线与作业结果
+-#   %section.ui3-panel
+-#     %h2 工程信息
+-#     %dl.ui3-definition-list
+-#       %dt 项目路径
+-#       %dd= @project.full_path
+-#       %dt 可见性
+-#       %dd= visibility_level_label(@project.visibility_level)
+-#       %dt 默认分支
+-#       %dd= @project.default_branch || '尚未建立'
+-#       %dt 创建时间
+-#       %dd= @project.created_at.to_s(:medium)
+- @hide_search_settings = true
+- @hide_breadcrumbs = true
+- page_title '项目概览', @project.name
+- can_read_code = can?(current_user, :download_code, @project)
+- recent_commits = can_read_code && @project.default_branch.present? ? @project.repository.commits(@project.default_branch, limit: 3) : []
+- recent_commit = recent_commits.first
+- can_read_pipeline = can?(current_user, :read_pipeline, @project)
+- recent_pipeline = can_read_pipeline ? @project.last_pipeline : nil
+- can_read_release = can?(current_user, :read_release, @project)
+- recent_release = can_read_release ? @project.releases.where('released_at <= ?', Time.current).order(released_at: :desc).first : nil
+- can_read_changes = able_to_see_merge_requests?(@project, current_user)
+.ui3-page.gz5-workspace.ui3-project-overview
+  .ui3-page-header
+    %div
+      %h1= @project.name
+      %p= @project.description.presence || @project.full_path
+    .ui3-page-actions
+      = link_to '进入代码仓库', project_path(@project, engineering_view: 'repository'), class: 'btn gl-button btn-confirm'
+  %section.gz5-project-context
+    .gz5-context-title
+      %span.gz5-context-icon= sprite_icon('code', size: 24)
+      %div
+        %h2= @project.name
+        %p= @project.full_path
+      %span.gl-badge= visibility_level_label(@project.visibility_level)
+    .gz5-context-meta
+      %span= "默认分支 #{@project.default_branch || '尚未建立'}"
+      %span= "创建于 #{@project.created_at.to_s(:medium)}"
+      %span= "最近更新 #{@project.last_activity_at.to_s(:medium)}" if @project.last_activity_at
+  .gz5-overview-metrics
+    - if can_read_code
+      %section.gz5-overview-metric
+        %span 默认分支最近提交
+        %span.gz5-section-icon{ 'aria-hidden': 'true' }= sprite_icon('history', size: 19)
+        %strong= recent_commit ? recent_commit.id.first(8) : '暂无提交'
+        - if recent_commit
+          %small= link_to truncate(recent_commit.title, length: 50), project_commit_path(@project, recent_commit.id)
+        - else
+          %small 尚无可展示的提交记录
+    - if can_read_pipeline
+      %section.gz5-overview-metric
+        %span 最近流水线
+        %span.gz5-section-icon{ data: { tone: 'green' }, 'aria-hidden': 'true' }= sprite_icon('pipeline', size: 19)
+        %strong= recent_pipeline ? { 'success' => '通过', 'failed' => '失败', 'running' => '运行中', 'pending' => '等待中', 'canceled' => '已取消', 'skipped' => '已跳过', 'created' => '已创建', 'manual' => '待手动执行', 'scheduled' => '已计划' }.fetch(recent_pipeline.status, recent_pipeline.status) : '暂无记录'
+        - if recent_pipeline
+          %small= link_to "#{recent_pipeline.ref} · ##{recent_pipeline.id}", project_pipeline_path(@project, recent_pipeline)
+        - else
+          %small 暂无流水线运行记录
+    - if can_read_release
+      %section.gz5-overview-metric
+        %span 最新发布
+        %span.gz5-section-icon{ data: { tone: 'purple' }, 'aria-hidden': 'true' }= sprite_icon('tag', size: 19)
+        %strong= recent_release ? recent_release.tag : '暂无发布'
+        %small= link_to '查看发布版本', project_releases_path(@project)
+    - if can_read_changes
+      %section.gz5-overview-metric
+        %span 待处理变更
+        %span.gz5-section-icon{ data: { tone: 'amber' }, 'aria-hidden': 'true' }= sprite_icon('git-merge', size: 19)
+        %strong= @project.merge_requests.opened.count
+        %small= link_to '当前项目开放的合并请求', project_merge_requests_path(@project)
+  .ui3-entry-grid
+    - if can_read_code
+      = link_to project_path(@project, engineering_view: 'repository'), class: 'ui3-entry-card' do
+        = sprite_icon('code', size: 24)
+        %strong 浏览代码
+        %span 代码、模型与配置文件
+    - if can?(current_user, :read_wiki, @project)
+      = link_to "#{project_path(@project)}/-/wikis/home", class: 'ui3-entry-card' do
+        = sprite_icon('book', size: 24)
+        %strong 工程文档
+        %span 设计说明与使用指南
+    - if can_read_release
+      = link_to project_releases_path(@project), class: 'ui3-entry-card' do
+        = sprite_icon('tag', size: 24)
+        %strong 发布版本
+        %span 版本说明与交付附件
+    - if can_read_pipeline
+      = link_to project_pipelines_path(@project), class: 'ui3-entry-card' do
+        = sprite_icon('pipeline', size: 24)
+        %strong 验证记录
+        %span 流水线与作业结果
+  .gz5-overview-columns
+    %section.gz5-overview-panel
+      %h2 最近提交
+      - if recent_commits.any?
+        %ul.gz5-commit-list
+          - recent_commits.each do |commit|
+            %li
+              %strong= link_to commit.title, project_commit_path(@project, commit.id)
+              %small= "#{commit.id.first(8)} · #{commit.author_name} · #{commit.authored_date.to_s(:medium)}"
+      - else
+        %p 当前没有可展示的提交记录。
+    %section.gz5-overview-panel
+      %h2 工程信息
+      %dl
+        %dt 项目路径
+        %dd= @project.full_path
+        %dt 默认分支
+        %dd= @project.default_branch || '尚未建立'
+        %dt 可见性
+        %dd= visibility_level_label(@project.visibility_level)
+        %dt 创建时间
+        %dd= @project.created_at.to_s(:medium)
+        %dt 项目创建者
+        %dd= @project.creator&.name || '已移除用户'

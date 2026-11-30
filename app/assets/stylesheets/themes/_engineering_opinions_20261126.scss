@@ -1,0 +1,205 @@
+/* Presentation-only changes from the opinion document, 2026-11-26. */
+body.engineering-layout {
+  --opinion-blue: #2563eb;
+  --opinion-page: #f4f7fc;
+  --opinion-surface: #fff;
+  --opinion-soft: #eff6ff;
+  --opinion-border: #d8e2f0;
+  --opinion-divider: #e8edf5;
+  --opinion-text: #172438;
+  --opinion-muted: #64748b;
+
+  &.gl-dark {
+    --opinion-blue: #79a8ff;
+    --opinion-page: #111c30;
+    --opinion-surface: #17263b;
+    --opinion-soft: #1d3454;
+    --opinion-border: #334b67;
+    --opinion-divider: #293d56;
+    --opinion-text: #e5edf7;
+    --opinion-muted: #a6b8cf;
+  }
+
+  .content-wrapper { background-color: var(--opinion-page); }
+  // Shared desktop presentation for existing pages; code, diff and log internals stay native.
+  #content-body .page-title { font-size: 24px; line-height: 1.35; font-weight: 600; letter-spacing: 0; }
+  #content-body > .top-area, #content-body > .filtered-search-block, #content-body > .row-content-block { border-color: var(--opinion-border); border-radius: 8px; box-shadow: none; }
+  #content-body > .top-area { gap: 12px; }
+  #content-body > .top-area .nav-links .nav-item-link.active { border-bottom-color: var(--opinion-blue); }
+  .engineering-page-heading .page-title { font-size: 24px; line-height: 1.35; letter-spacing: 0; }
+  .engineering-page-description { color: var(--opinion-muted); font-size: 14px; line-height: 1.7; }
+  .engineering-platform-home { container-type: inline-size; min-width: 0; color: var(--opinion-text); }
+  .engineering-platform-heading { margin-bottom: 24px; }
+  .engineering-platform-heading h1 { font-size: 28px; font-weight: 600; margin: 0 0 8px; line-height: 1.35; }
+  .engineering-platform-heading p { font-size: 14px; color: var(--opinion-muted); margin: 0; line-height: 1.8; }
+  .engineering-platform-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(230px, 1.1fr) minmax(0, 1fr);
+    align-items: stretch;
+    gap: 28px;
+    padding: 24px;
+    min-height: 470px;
+    position: relative;
+    isolation: isolate;
+    border: 1px solid var(--opinion-border);
+    border-radius: 12px;
+    background: radial-gradient(ellipse at center, rgba(37, 99, 235, .09), transparent 65%), linear-gradient(rgba(129, 169, 225, .1) 1px, transparent 1px), linear-gradient(90deg, rgba(129, 169, 225, .1) 1px, transparent 1px), var(--opinion-soft);
+    background-size: auto, 30px 30px, 30px 30px, auto;
+  }
+  .engineering-platform-connections { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; color: #8bb7fa; pointer-events: none; }
+  .engineering-platform-column { display: grid; grid-template-rows: 1fr 1fr; gap: 24px; min-width: 0; }
+  .engineering-platform-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 24px 20px;
+    border: 1px solid var(--opinion-border);
+    border-radius: 10px;
+    background: var(--opinion-surface);
+    color: var(--opinion-text);
+    text-decoration: none;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+    min-width: 0;
+  }
+  .engineering-platform-card:hover { border-color: #89b3fb; box-shadow: 0 3px 12px rgba(28, 72, 132, .07); text-decoration: none; color: var(--opinion-text); }
+  .engineering-platform-card:focus-visible { outline: 2px solid var(--opinion-blue); outline-offset: 3px; }
+  .engineering-platform-card > div { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; height: 100%; }
+  .engineering-platform-icon { display: flex; justify-content: center; align-items: center; width: 48px; height: 48px; flex: 0 0 48px; border-radius: 12px; background: #e8f0ff; color: #2563eb; }
+  .engineering-platform-icon > svg { width: 28px; height: 28px; flex: 0 0 28px; }
+  .engineering-platform-project-icon > svg { width: 20px; height: 20px; }
+  .engineering-tone-purple .engineering-platform-icon { background: #eee9ff; color: #754bd9; }
+  .engineering-tone-green .engineering-platform-icon { background: #e3f5eb; color: #16824f; }
+  .engineering-tone-orange .engineering-platform-icon { background: #fff0df; color: #ce781a; }
+  .engineering-platform-card h2 { font-size: 19px; font-weight: 600; margin: 0 0 10px; line-height: 1.4; }
+  .engineering-platform-card p { color: var(--opinion-muted); font-size: 13px; line-height: 1.8; margin: 0 0 18px; }
+  .engineering-platform-enter { display: inline-flex; gap: 8px; align-items: center; padding: 7px 12px; font-size: 13px; line-height: 1.4; color: #fff; background: #2563eb; border-radius: 6px; margin-top: auto; }
+  .engineering-platform-core { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-width: 0; }
+  .engineering-platform-core h2 { font-size: 20px; color: var(--opinion-blue); margin: 0 0 10px; font-weight: 600; }
+  .engineering-platform-core-image { width: calc(100% + 46px); max-width: 420px; height: auto; margin: 0 -23px; }
+  .engineering-platform-core p { font-size: 12px; line-height: 1.7; color: var(--opinion-muted); margin: 12px 0 0; }
+  .engineering-platform-projects { margin-top: 24px; border: 1px solid var(--opinion-border); border-radius: 10px; background: var(--opinion-surface); padding: 20px; }
+  .engineering-platform-projects > header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+  .engineering-platform-projects h2 { font-size: 18px; font-weight: 600; margin: 0; }
+  .engineering-platform-projects > header a { font-size: 13px; }
+  .engineering-platform-projects ul { padding: 0; list-style: none; margin: 0; }
+  .engineering-platform-projects li + li { border-top: 1px solid var(--opinion-divider); }
+  .engineering-platform-project-link { display: flex; gap: 14px; align-items: center; min-width: 0; padding: 14px 4px; text-decoration: none; color: var(--opinion-text); }
+  .engineering-platform-project-link:hover { background: var(--opinion-soft); text-decoration: none; }
+  .engineering-platform-project-link > span:nth-child(2) { flex: 1; min-width: 0; }
+  .engineering-platform-project-link strong { display: block; font-size: 14px; font-weight: 500; overflow-wrap: anywhere; }
+  .engineering-platform-project-link small { display: block; color: var(--opinion-muted); margin-top: 4px; line-height: 1.6; }
+  .engineering-platform-project-icon { width: 36px; height: 36px; border-radius: 8px; background: var(--opinion-soft); color: var(--opinion-blue); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .engineering-platform-empty { padding: 24px 0; color: var(--opinion-muted); }
+
+  &[data-page='dashboard:todos:index'] {
+    .engineering-todo-summary { display: grid; grid-template-columns: 1.35fr repeat(3, minmax(0, 1fr)); border: 1px solid var(--opinion-border); border-radius: 10px; padding: 22px; gap: 20px; background: var(--opinion-surface); margin: 4px 0 24px; }
+    .engineering-todo-identity { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .engineering-todo-identity > div { min-width: 0; }
+    .engineering-todo-identity strong { display: block; font-size: 16px; overflow-wrap: anywhere; }
+    .engineering-todo-identity span { display: block; font-size: 12px; margin-top: 6px; color: var(--opinion-muted); }
+    .engineering-todo-metric { display: flex; align-items: center; gap: 14px; border-left: 1px solid var(--opinion-divider); padding-left: 20px; color: var(--opinion-blue); }
+    .engineering-todo-metric > svg { width: 24px; height: 24px; flex: 0 0 24px; }
+    .engineering-todo-metric > div { min-width: 0; }
+    .engineering-todo-metric span { display: block; font-size: 12px; color: var(--opinion-muted); }
+    .engineering-todo-metric strong { display: block; font-size: 25px; font-weight: 600; margin-top: 6px; font-variant-numeric: tabular-nums; color: var(--opinion-text); }
+    .todos-filters { margin-bottom: 16px; }
+    .todos-filters .issues-details-filters { border: 0; padding: 0; background: transparent; }
+    .js-todos-list-container { min-width: 0; }
+    .js-todos-options { overflow-x: auto; border: 1px solid var(--opinion-border); border-radius: 8px; background: var(--opinion-surface); }
+    .engineering-todo-table-head, .engineering-todo-row { display: grid; grid-template-columns: minmax(220px, 2.3fr) minmax(130px, 1.3fr) 90px 90px 100px 110px 90px; gap: 14px; align-items: center; min-width: 1000px; }
+    .engineering-todo-table-head { padding: 13px 18px; background: var(--opinion-soft); border-bottom: 1px solid var(--opinion-border); font-size: 12px; color: var(--opinion-muted); }
+    .todos-list { margin: 0; border: 0; border-radius: 0; background: var(--opinion-surface); overflow: visible; }
+    .todos-list > .engineering-todo-row { padding: 16px 18px; border-bottom: 1px solid var(--opinion-divider); font-size: 13px; }
+    .engineering-todo-row:hover { background: var(--opinion-soft); }
+    .engineering-todo-title { min-width: 0; overflow-wrap: anywhere; }
+    .engineering-todo-title .todo-target-title { font-weight: 500; color: var(--opinion-text); }
+    .engineering-todo-title .todo-target-link { color: var(--opinion-muted); margin-right: 6px; }
+    .engineering-todo-title > .action-name { display: block; font-size: 11px; color: var(--opinion-muted); margin-top: 6px; }
+    .engineering-todo-title .todo-body { margin-top: 6px; color: var(--opinion-muted); font-size: 12px; }
+    .engineering-todo-project { display: flex; gap: 6px; align-items: flex-start; min-width: 0; overflow-wrap: anywhere; color: var(--opinion-blue); }
+    .engineering-todo-project > svg { flex-shrink: 0; margin-top: 2px; }
+    .engineering-todo-type { font-size: 12px; overflow-wrap: anywhere; }
+    .engineering-todo-state { display: flex; flex-direction: column; gap: 5px; align-items: flex-start; }
+    .engineering-todo-status { display: inline-block; padding: 3px 8px; border-radius: 12px; background: #e8f0ff; color: #2056c4; font-size: 12px; white-space: nowrap; }
+    .engineering-todo-status.is-done { background: #e2f4eb; color: #16784a; }
+    .done-reversible .engineering-todo-status { opacity: .55; }
+    .engineering-todo-author { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .engineering-todo-author > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+    .todo-timestamp { font-size: 12px; color: var(--opinion-muted); }
+    .engineering-todo-row .todo-actions { margin: 0 !important; }
+    .engineering-todo-row .todo-actions .btn { font-size: 12px; min-width: 64px; justify-content: center; }
+  }
+
+  // Existing user/actions contracts stay intact. Project and group management layouts are excluded.
+  &[data-page^='admin:users:'], &[data-page^='admin:jobs:'], &[data-page^='admin:builds:'], &[data-page^='admin:runners:'] {
+    .engineering-user-table, .table-holder, .table-responsive { border: 1px solid var(--opinion-border); border-radius: 8px; background: var(--opinion-surface); overflow-x: auto; }
+    .engineering-management-table, .gl-table { margin-bottom: 0; color: var(--opinion-text); font-size: 13px; }
+    .engineering-management-table th, .engineering-management-table td { padding: 14px 16px; border-left: 0; border-right: 0; border-bottom: 1px solid var(--opinion-divider); vertical-align: middle; }
+    .engineering-management-table thead th { background: var(--opinion-soft); font-size: 12px; font-weight: 500; color: var(--opinion-muted); white-space: nowrap; }
+    .engineering-management-table tbody tr { background: var(--opinion-surface); }
+    .engineering-management-table tbody tr:hover { background: var(--opinion-soft); }
+    .engineering-management-table .gl-avatar-labeled-label { font-size: 13px; font-weight: 500; }
+    .engineering-management-table .gl-avatar-labeled-sublabel { font-size: 12px; }
+    .engineering-management-table td:last-child { min-width: 120px; }
+    .engineering-management-table .gl-badge { white-space: nowrap; }
+    .engineering-user-email { overflow-wrap: anywhere; }
+    .engineering-management-table td .btn { font-size: 12px; min-height: 28px; }
+  }
+
+  &:has(.engineering-profile-sidebar) {
+    #content-body .edit-user { background: transparent; border: 0; padding: 0; }
+    #content-body { max-width: 1100px; margin-left: auto; margin-right: auto; }
+    #content-body .row:has(> [class*='col-lg-4']):has(> [class*='col-lg-8']) {
+      display: flex;
+      flex-direction: column;
+      margin: 0 0 24px !important;
+      padding: 24px;
+      border: 1px solid var(--opinion-border);
+      border-radius: 10px;
+      background: var(--opinion-surface);
+      min-width: 0;
+    }
+    #content-body .row:has(> [class*='col-lg-8']) > [class*='col-lg-4'],
+    #content-body .row:has(> [class*='col-lg-4']) > [class*='col-lg-8'] { flex: 0 0 auto; max-width: 100%; width: 100%; padding: 0; min-width: 0; }
+    #content-body .row > .profile-settings-sidebar,
+    #content-body .row > .application-theme:first-child { border-bottom: 1px solid var(--opinion-divider); padding-bottom: 16px; margin-bottom: 20px; }
+    #content-body .profile-settings-sidebar h4 { margin: 0 0 8px; font-size: 18px; font-weight: 600; }
+    #content-body .profile-settings-sidebar p { color: var(--opinion-muted); line-height: 1.8; font-size: 13px; margin-bottom: 0; }
+    #content-body .form-group > label { font-size: 13px; }
+    #content-body .form-text { font-size: 12px; line-height: 1.7; }
+    #content-body .form-control:not(textarea) { min-height: 36px; border-radius: 6px; }
+    #content-body input[type='text'], #content-body input[type='email'], #content-body textarea { max-width: 760px; }
+    #content-body .table-responsive { max-width: 100%; overflow-x: auto; }
+  }
+
+  @container (max-width: 1000px) {
+    .engineering-platform-stage { gap: 16px; padding: 18px; grid-template-columns: minmax(0, 1fr) minmax(180px, .9fr) minmax(0, 1fr); }
+    .engineering-platform-card { padding: 20px 15px; gap: 10px; }
+    .engineering-platform-icon { width: 36px; height: 36px; flex-basis: 36px; }
+    .engineering-platform-card h2 { font-size: 17px; }
+    .engineering-platform-card p { font-size: 12px; }
+  }
+  // 用户要求仅支持桌面端；以下移动端适配已停用，保留代码供查阅。
+  // @container (max-width: 760px) {
+  //   .engineering-platform-stage { grid-template-columns: 1fr 1fr; min-height: 0; }
+  //   .engineering-platform-core { grid-column: 1/-1; grid-row: 1; }
+  //   .engineering-platform-core-image { width: 260px; margin: 0; }
+  //   .engineering-platform-core p { margin-top: 0; }
+  //   .engineering-platform-connections { display: none; }
+  //   .engineering-platform-card { min-height: 190px; }
+  // }
+  // 用户要求仅支持桌面端；以下移动端适配已停用，保留代码供查阅。
+  // @container (max-width: 460px) {
+  //   .engineering-platform-stage { grid-template-columns: 1fr; }
+  //   .engineering-platform-core { grid-column: 1; }
+  //   .engineering-platform-card { min-height: 0; }
+  // }
+  // 用户要求仅支持桌面端；以下移动端适配已停用，保留代码供查阅。
+  // @media (max-width: 767.98px) {
+  //   .engineering-todo-summary { grid-template-columns: 1fr 1fr !important; padding: 16px !important; gap: 16px !important; }
+  //   .engineering-todo-metric { border-left: 0 !important; padding-left: 0 !important; }
+  //   &:has(.engineering-profile-sidebar) #content-body .row:has(> [class*='col-lg-4']):has(> [class*='col-lg-8']) { padding: 16px; }
+  //   .engineering-platform-heading h1 { font-size: 24px; }
+  // }
+  @media (prefers-reduced-motion: reduce) { .engineering-platform-card { transition: none; } }
+}

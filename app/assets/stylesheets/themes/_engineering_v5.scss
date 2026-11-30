@@ -1,0 +1,359 @@
+// Interface 5: only templates that explicitly opt in receive this visual system.
+// The home, To-Do, project/group directories, and repository browser do not opt in.
+body.engineering-layout.gz5-enabled:not(.gl-dark) {
+  --gz5-blue: #2563eb;
+  --gz5-blue-hover: #1d4ed8;
+  --gz5-text: #172033;
+  --gz5-muted: #63738b;
+  --gz5-border: #dce5f1;
+  --gz5-line: #eaf0f7;
+  --gz5-page: #f3f6fb;
+  --gz5-soft: #edf4ff;
+  --gz5-purple: #7950d4;
+  --gz5-green: #118568;
+  --gz5-amber: #b66b0c;
+  --engineering-page: var(--gz5-page);
+  --engineering-text: var(--gz5-text);
+  --engineering-secondary: var(--gz5-muted);
+  --engineering-border: var(--gz5-border);
+  --ui3-border: var(--gz5-border);
+  --ui3-surface: #fff;
+  background: var(--gz5-page);
+  color: var(--gz5-text);
+
+  .content-wrapper { background: var(--gz5-page); }
+  #content-body { color: var(--gz5-text); }
+  .ui3-page { padding: 0; background: transparent; }
+  .ui3-page-header { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 0; margin: 0 0 22px; min-height: 0; border: 0; background: transparent; }
+  .ui3-page-header h1 { color: var(--gz5-text); font-size: 28px; font-weight: 700; line-height: 1.4; margin: 0 0 6px; }
+  .ui3-page-header p { color: var(--gz5-muted); font-size: 14px; line-height: 1.6; margin: 0; }
+  .gz5-page-description { max-width: 900px; }
+  .ui3-page-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .ui3-native-body { padding: 20px; border: 1px solid var(--gz5-border); border-radius: 10px; background: #fff; box-shadow: none; }
+  .ui3-native-body > .top-area:first-child { margin-top: -4px; }
+  .top-area { border-color: var(--gz5-line); background: transparent; min-height: 48px; margin: 0 0 16px; padding: 0 0 12px; gap: 14px; }
+  .top-area .nav-controls { display: flex; align-items: center; gap: 10px; margin: 0; flex-wrap: wrap; }
+  .nav-links { border-color: var(--gz5-border); }
+  .nav-links .nav-link { color: var(--gz5-muted); }
+  .nav-links .nav-link.active { color: var(--gz5-blue); border-bottom-color: var(--gz5-blue); font-weight: 600; }
+  .gz5-section-icon { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; flex: 0 0 34px; margin-right: 10px; border-radius: 8px; background: #edf4ff; color: #2563eb; vertical-align: middle; }
+  .gz5-section-icon svg { width: 19px !important; height: 19px !important; }
+  .gz5-section-icon[data-tone='purple'] { color: #7950d4; background: #f1ebff; }
+  .gz5-section-icon[data-tone='green'] { color: #118568; background: #e4f6f0; }
+  .gz5-section-icon[data-tone='amber'] { color: #b66b0c; background: #fff4e2; }
+
+  // Professional widgets keep their native content, events and state colours.
+  .btn-confirm { color: #fff; background-color: #2563eb; border-color: #2563eb; box-shadow: none; }
+  .btn-confirm:hover { color: #fff; background-color: #1d4ed8; border-color: #1d4ed8; }
+  .ui3-page-actions .btn-default, .settings .btn-default, .ui3-setting-section .btn-default, .engineering-admin-content .btn-default { color: #334155; background: #fff; border-color: #d7e1ee; box-shadow: none; border-radius: 6px; }
+  .ui3-page-actions .btn-default:hover, .settings .btn-default:hover { color: #2563eb; background: #f5f9ff; border-color: #a9c5ef; }
+  .btn-danger { color: #fff; background-color: #c73845; border-color: #c73845; }
+  .btn-danger-secondary { color: #b42333; background: #fff; border-color: #efc9ce; }
+  .gz5-workspace input.form-control:not([type='checkbox']):not([type='radio']):not([type='file']), .gz5-workspace .gl-form-input { border: 1px solid #d7e1ee; border-radius: 6px; color: #24364b; background: #fff; box-shadow: none; }
+  .gz5-workspace input.form-control:not([type='checkbox']):not([type='radio']):not([type='file']) { min-height: 40px; }
+  .gz5-workspace textarea.form-control { min-height: 100px; border: 1px solid #d7e1ee; border-radius: 6px; color: #24364b; box-shadow: none; line-height: 1.7; }
+  .gz5-workspace input:disabled, .gz5-workspace select:disabled, .gz5-workspace textarea:disabled { color: #8291a5; background: #f1f4f8; }
+  .gz5-workspace .form-control:focus { border-color: #377dfb; box-shadow: 0 0 0 2px #edf4ff; }
+  .gz5-workspace label { color: #24364b; }
+  .gz5-workspace .form-text, .gz5-workspace .text-muted, .gz5-workspace .gl-field-help { color: var(--gz5-muted) !important; font-size: 12px; line-height: 1.7; }
+  .gz5-workspace .form-group > label, .gz5-workspace .gl-form-group > label { font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+  .gz5-workspace .gl-badge { border-radius: 12px; }
+  .gz5-workspace .gl-table, .gz5-workspace table.table { background: #fff; }
+  .gz5-workspace .gl-table thead th, .gz5-workspace table.table thead th { color: #52647c; background: #f4f7fb; font-size: 12px; font-weight: 500; border-top: 0; border-bottom: 1px solid #e4ebf5; padding-top: 14px; padding-bottom: 14px; }
+  .gz5-workspace .gl-table tbody td, .gz5-workspace table.table tbody td { color: #24364b; font-size: 13px; border-color: #eaf0f7; padding-top: 16px; padding-bottom: 16px; vertical-align: middle; }
+  .gz5-workspace .gl-table tbody tr:hover, .gz5-workspace table.table tbody tr:hover { background: #f8fbff; }
+  .gz5-workspace .content-list > li:not(.note):not(.timeline-entry):not(.discussion):not(.diff-file) { border-color: #eaf0f7; }
+  .gz5-workspace .pagination .page-link { border-color: #dce5f1; color: #52647c; border-radius: 5px; }
+  .gz5-workspace .pagination .active > .page-link { color: #fff; background: #2563eb; border-color: #2563eb; }
+  .gz5-workspace .gl-card, .gz5-workspace .card { border-color: #dce5f1; border-radius: 9px; box-shadow: none; }
+  .gz5-workspace .gl-card-header, .gz5-workspace .card-header { background: #fbfcff; border-color: #eaf0f7; }
+
+  // Settings keep the original Rails forms and Vue dependencies in their original order.
+  .ui3-page-settings > .ui3-native-body { border: 0; padding: 0; background: transparent; }
+  .ui3-page-settings .ui3-setting-section { display: block; padding: 0; margin: 0 0 20px; border: 1px solid #dce5f1; border-radius: 10px; background: #fff; overflow: visible; }
+  .ui3-page-settings .ui3-setting-heading { padding: 20px 24px; border-bottom: 1px solid #eaf0f7; background: #fbfcff; border-radius: 10px 10px 0 0; }
+  .ui3-setting-heading h4 { font-size: 16px; font-weight: 650; color: #172033; margin: 0 0 6px; }
+  .ui3-setting-heading p { color: #63738b; font-size: 12px; line-height: 1.7; margin: 0; }
+  .ui3-page-settings .ui3-setting-fields { padding: 24px; width: 100%; max-width: none; }
+  .ui3-page-settings .ui3-setting-fields .ui3-setting-section { border: 0; padding: 0; margin: 0; }
+  .ui3-setting-fields > .form-group:last-child { margin-bottom: 0; }
+  .ui3-setting-fields .form-control:not(textarea) { max-width: 100%; }
+  .ui3-setting-fields .form-group { margin-bottom: 22px; }
+  .ui3-setting-fields .input-group .form-control { min-width: 0; }
+  &.gz5-settings .settings { margin: 0 0 20px; padding: 0; border: 1px solid #dce5f1; border-radius: 10px; background: #fff; }
+  &.gz5-settings .settings-header { position: relative; display: block; min-height: 82px; padding: 20px 24px; border-bottom: 0; border-radius: 10px; }
+  &.gz5-settings .settings.expanded > .settings-header { border-bottom: 1px solid #eaf0f7; border-radius: 10px 10px 0 0; background: #fbfcff; }
+  &.gz5-settings .settings-header h4 { float: none; width: auto; text-align: left; font-size: 16px; line-height: 1.5; font-weight: 650; color: #172033; padding-right: 90px; margin: 0; }
+  &.gz5-settings .settings-header > p { font-size: 12px; color: #63738b; line-height: 1.7; margin: 8px 90px 0 0; }
+  &.gz5-settings .settings-header > button.js-settings-toggle { position: absolute; top: 22px; right: 24px; }
+  &.gz5-settings .settings-content { padding: 24px; border: 0; }
+  &.gz5-settings .settings .fieldset-form { max-width: none; }
+  &.gz5-settings .settings .form-group { margin-bottom: 22px; }
+  &.gz5-settings .settings .form-group:last-child { margin-bottom: 0; }
+  &.gz5-settings .settings > .settings-content .row { margin-left: -10px; margin-right: -10px; }
+  &.gz5-settings .settings > .settings-content [class*='col-'] { padding-left: 10px; padding-right: 10px; }
+  &.gz5-settings .settings .form-control { max-width: 100%; }
+  &.gz5-personal .ui3-page-settings .ui3-setting-fields { display: flow-root; }
+  &.gz5-personal .avatar-image { margin-bottom: 14px; }
+  &.gz5-personal .form-actions, &.gz5-settings .form-actions { border: 0; background: transparent; padding: 12px 0; }
+
+  // Administration: preserve actual management fields and remove duplicate visual headings.
+  .ui3-page:has(.engineering-admin-heading) > .ui3-page-header { display: none; }
+  &.gz5-admin .ui3-native-body:has(.engineering-admin-heading) { padding: 0; background: transparent; border: 0; }
+  .engineering-admin-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0; margin: 0 0 22px; background: transparent; border: 0; }
+  .engineering-admin-heading h1, .engineering-admin-heading h2 { color: #172033; font-size: 28px; font-weight: 700; margin: 0 0 6px; }
+  .engineering-admin-heading p { color: #63738b; font-size: 14px; margin: 0; }
+  .engineering-admin-content { padding: 18px 20px; background: #fff; border: 1px solid #dce5f1; border-radius: 10px; }
+  .engineering-admin-content .top-area { margin-top: 0; }
+  .engineering-admin-content .search-holder { min-width: 220px; flex: 1; }
+  .engineering-admin-content .search-holder input { min-width: 0; width: 100%; }
+  .engineering-admin-content .table-holder { border: 0; }
+  .gz5-workspace .gl-table tbody td:first-child a, .engineering-admin-content td:first-child a { color: #2563eb; }
+  .gz5-quick-view { border: 0; background: #edf4ff; color: #2563eb; border-radius: 5px; padding: 3px 7px; margin-left: 8px; font-size: 11px; white-space: nowrap; }
+  .gz5-quick-view:hover { background: #dceaff; }
+
+  // Project overview uses real repository and permission-checked project data.
+  .gz5-project-context, .gz5-overview-panel { background: #fff; border: 1px solid #dce5f1; border-radius: 10px; padding: 22px; margin-bottom: 20px; }
+  .gz5-context-title { display: flex; align-items: center; gap: 12px; }
+  .gz5-context-icon { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 9px; color: #2563eb; background: #edf4ff; }
+  .gz5-context-icon svg { width: 24px !important; height: 24px !important; }
+  .gz5-context-title h2 { font-size: 18px; font-weight: 650; margin: 0; }
+  .gz5-context-title p { font-size: 12px; color: #63738b; margin: 4px 0 0; }
+  .gz5-context-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; color: #63738b; font-size: 12px; margin-top: 18px; }
+  .gz5-overview-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+  .gz5-overview-metric { padding: 20px; background: #fff; border: 1px solid #dce5f1; border-radius: 9px; min-width: 0; position: relative; }
+  .gz5-overview-metric > span { color: #63738b; font-size: 12px; }
+  .gz5-overview-metric strong { display: block; color: #172033; font-size: 25px; font-weight: 650; line-height: 1.5; margin: 8px 0; overflow-wrap: anywhere; }
+  .gz5-overview-metric small { display: block; color: #63738b; font-size: 12px; }
+  .gz5-overview-metric .gz5-section-icon { position: absolute; top: 14px; right: 10px; margin-right: 0; width: 30px; height: 30px; }
+  .gz5-overview-metric > span:first-child { display: block; padding-right: 24px; }
+  .gz5-workspace .ui3-entry-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+  .gz5-workspace .ui3-entry-card { display: flex; align-items: flex-start; flex-direction: column; gap: 8px; position: relative; min-height: 100px; padding: 20px; color: #172033; background: #fff; border: 1px solid #dce5f1; border-radius: 9px; }
+  .gz5-workspace .ui3-entry-card:hover { border-color: #aac6ef; text-decoration: none; background: #fbfdff; }
+  .gz5-workspace .ui3-entry-card .gz5-section-icon { position: absolute; right: 14px; top: 16px; margin: 0; }
+  .gz5-workspace .ui3-entry-card strong { padding-right: 36px; font-size: 16px; font-weight: 650; }
+  .gz5-workspace .ui3-entry-card > span:not(.gz5-section-icon) { font-size: 12px; color: #63738b; }
+  .gz5-overview-columns { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; }
+  .gz5-overview-panel { margin-bottom: 0; }
+  .gz5-overview-panel h2 { font-size: 18px; margin: 0 0 18px; font-weight: 650; }
+  .gz5-overview-panel dl { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; font-size: 13px; margin: 0; }
+  .gz5-overview-panel dt { font-weight: 400; color: #63738b; }
+  .gz5-overview-panel dd { color: #24364b; margin: 0; overflow-wrap: anywhere; }
+  .gz5-commit-list { list-style: none; padding: 0; margin: 0; }
+  .gz5-commit-list li { padding: 14px 0; border-bottom: 1px solid #eaf0f7; }
+  .gz5-commit-list li:last-child { border: 0; }
+  .gz5-commit-list strong { display: block; font-size: 13px; }
+  .gz5-commit-list small { display: block; font-size: 12px; color: #63738b; margin-top: 5px; }
+
+  // Native file/diff editors, DAGs and log contents are not replaced or recoloured.
+  .gz5-workspace .file-holder, .gz5-workspace .diff-file { border-color: #dce5f1; border-radius: 8px; }
+  .gz5-workspace .file-title, .gz5-workspace .diff-file .file-title-flex-parent { background: #f8faff; border-color: #e4ebf5; }
+  .gz5-workspace .wiki { color: #24364b; }
+  .gz5-workspace .wiki h1, .gz5-workspace .wiki h2 { color: #172033; }
+  .gz5-workspace .pipeline-header-container, .gz5-workspace .pipeline-info { border-color: #dce5f1; }
+  .gz5-workspace .release-entry { background: #fff; border: 1px solid #dce5f1; border-radius: 10px; padding: 24px; margin-bottom: 20px; }
+  .gz5-workspace .issuable-list > li { padding-top: 16px; padding-bottom: 16px; border-color: #eaf0f7; }
+  .gz5-workspace .commit-row { border-color: #eaf0f7; }
+
+  @media (max-width: 1400px) {
+    .ui3-native-body { padding: 18px; }
+    &.gz5-settings .settings-content, .ui3-page-settings .ui3-setting-fields { padding: 20px; }
+    .gz5-overview-metrics { gap: 12px; }
+    .gz5-overview-metric { padding: 18px 14px; }
+    .gz5-overview-metric strong { font-size: 22px; }
+  }
+}
+
+// Only the new opt-in drawer uses these classes, including its modal backdrop.
+.gz5-details-drawer { position: fixed; inset: 0 0 0 auto; margin: 0; width: 50vw; min-width: 480px; max-width: 100vw; height: 100vh; max-height: 100vh; border: 0; border-left: 1px solid #d9e3ef; border-radius: 12px 0 0 12px; padding: 0; color: #24364b; background: #fff; box-shadow: -12px 0 48px #102a4326; }
+.gz5-details-drawer[open] { display: flex; flex-direction: column; animation: gz5-drawer-in .24s ease-out; }
+.gz5-details-drawer::backdrop { background: #102a4340; }
+.gz5-drawer-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px; border-bottom: 1px solid #e4ebf5; background: #fbfcff; }
+.gz5-drawer-header h2 { margin: 0; font-size: 20px; font-weight: 650; }
+.gz5-drawer-body { overflow: auto; padding: 24px; flex: 1; min-height: 0; }
+.gz5-drawer-body h3 { font-size: 15px; margin: 24px 0 12px; }
+.gz5-drawer-body dl { margin: 0; }
+.gz5-drawer-body .gz5-fact { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 16px; padding: 13px 0; border-bottom: 1px solid #eaf0f7; font-size: 13px; }
+.gz5-drawer-body dt { font-weight: 400; color: #63738b; }
+.gz5-drawer-body dd { margin: 0; overflow-wrap: anywhere; }
+.gz5-drawer-body table { width: 100%; font-size: 12px; border-collapse: collapse; }
+.gz5-drawer-body td, .gz5-drawer-body th { padding: 10px; border-bottom: 1px solid #eaf0f7; text-align: left; overflow-wrap: anywhere; }
+.gz5-drawer-footer { display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding: 18px 24px; border-top: 1px solid #e4ebf5; background: #fbfcff; }
+@keyframes gz5-drawer-in { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@media (prefers-reduced-motion: reduce) { .gz5-details-drawer[open] { animation: none; } }
+
+body.engineering-layout.gz5-enabled.gz5-personal:not(.gl-dark) {
+  .ui3-setting-fields:has(#user_name) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+  .ui3-setting-fields:has(#user_name) > * { grid-column: 1 / -1; }
+  .ui3-setting-fields:has(#user_name) > .form-group { margin-bottom: 0; }
+  .ui3-setting-fields:has(#user_name) > .form-group:has(#user_name, #user_id, #user_pronouns, #user_pronunciation, #user_skype, #user_linkedin, #user_twitter, #user_website_url, #user_location, #user_job_title, #user_organization) { grid-column: auto; }
+}
+
+// Local correction: merge request creation only; preserve the native Markdown editor.
+body.engineering-layout [data-ui3-screen='mr-new'] {
+  .merge-request-form .detail-page-description,
+  .merge-request-form > .row-content-block {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0;
+    box-shadow: none !important;
+  }
+  .merge-request-form .detail-page-description { padding: 0; }
+  .merge-request-form > .row-content-block { padding: 16px 0; margin: 0; }
+}
+
+// Only the actual project creation page: retain original namespace Vue component.
+body.engineering-layout.gz5-enabled [data-ui3-screen='project-new'] {
+  .ui3-page-header { margin-bottom: 24px; }
+  .project-edit-container { margin-top: 0 !important; }
+  .js-new-project-creation > .ui3-setting-section { padding: 24px; }
+  .new_project > .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 36px; margin: 0; }
+  .new_project > .row > .form-group { width: 100%; max-width: none; padding: 0 !important; min-width: 0; }
+  .new_project > .row > .project-name { grid-column: 1 / -1; }
+  .gz-create-url { position: relative; }
+  .gz-create-url::after { content: '/'; position: absolute; right: -23px; top: 38px; font-size: 19px; color: #24364b; }
+  .gz-create-url .input-group { width: 100%; }
+  .gz-create-url .js-vue-new-project-url-select { width: 100%; min-width: 0; }
+  .gz-create-url .btn-group { width: 100%; min-width: 0; }
+  .gz-create-url .js-group-namespace-button { height: 40px; max-width: 52%; background: #f8fafc; color: #24364b; border: 1px solid #d7e1ee; padding: 8px 12px; }
+  .gz-create-url .js-group-namespace-dropdown { min-width: 0; flex: 1; }
+  .gz-create-url .js-group-namespace-dropdown > .dropdown-toggle { width: 100% !important; height: 40px; border: 1px solid #d7e1ee; background: #fff; color: #63738b; }
+  .gz-create-slug input { height: 40px; }
+  @media (max-width: 767px) {
+    .new_project > .row { grid-template-columns: minmax(0, 1fr); }
+    .gz-create-url::after { display: none; }
+    .js-new-project-creation > .ui3-setting-section { padding: 18px; }
+  }
+}
+
+// Creation actions: native DOM order is Cancel then Create, including keyboard navigation.
+body.engineering-layout [data-ui3-screen='mr-new'] .merge-request-form > .gz-mr-create-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 16px 0;
+  margin: 0;
+  > .gl-mb-5 { flex-basis: 100%; }
+  > .btn { margin: 0 !important; }
+}
+
+// Screenshot-aligned creation card; outer navigation is unchanged.
+body.engineering-layout.gz5-enabled [data-ui3-screen='project-new'] {
+  .ui3-page-header h1 { font-size: 32px; margin: 0 0 8px; }
+  .ui3-page-header p { font-size: 14px; color: #63738b; }
+  .project-edit-container { max-width: 1120px; }
+  .js-new-project-creation > .ui3-setting-section { border: 1px solid #dce5f1; background: #fff; border-radius: 10px; padding: 24px; }
+  .gz-create-card-heading { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; }
+  .gz-create-card-heading h2 { font-size: 22px; font-weight: 700; color: #172033; margin: 0; }
+  .gz-create-card-icon { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 9px; background: #edf4ff; color: #2563eb; }
+  #blank-project-pane > form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px 30px; margin: 0 !important; }
+  #blank-project-pane > form > * { grid-column: 1 / -1; margin: 0; }
+  #blank-project-pane > form > .row { display: contents; }
+  #blank-project-pane .project-name { grid-column: 1 / -1; margin-bottom: 0; }
+  #blank-project-pane .gz-create-url, #blank-project-pane .gz-create-slug { grid-column: auto; margin: 0; }
+  #blank-project-pane .gz-create-url::after { right: -20px; }
+  #blank-project-pane .form-group > label, .gz-create-visibility > label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 10px; color: #172033; }
+  #blank-project-pane input.form-control, #blank-project-pane .gz-create-visibility-select { width: 100%; height: 40px; border: 1px solid #d7e1ee; border-radius: 6px; padding: 8px 12px; background: #fff; box-shadow: none; font-size: 14px; }
+  .gz-create-description textarea { min-height: 120px; width: 100%; border: 1px solid #d7e1ee; border-radius: 6px; padding: 12px; }
+  .gz-create-visibility { max-width: 100%; }
+  .gz-create-visibility-select { max-width: calc(50% - 15px); background: #f8fafc !important; }
+  #blank-project-pane .form-check { padding: 14px 18px 14px 40px; border: 1px solid #dce5f1; border-radius: 6px; margin-bottom: 0 !important; }
+  #blank-project-pane .form-check-input { margin-top: 3px; }
+  #blank-project-pane .form-check-label { font-weight: 400; color: #172033; }
+  #blank-project-pane .form-check .form-text { margin-top: 8px; }
+  .gz-create-actions { display: flex; justify-content: flex-end; align-items: center; gap: 10px; padding-top: 22px; border-top: 1px solid #eaf0f7; }
+  .gz-create-actions .btn { margin: 0 !important; padding: 9px 16px; border-radius: 6px; min-height: 38px; }
+  @media(max-width: 767px) {
+    #blank-project-pane > form { grid-template-columns: minmax(0, 1fr); }
+    .gz-create-visibility-select { max-width: 100%; }
+    .ui3-page-header h1 { font-size: 26px; }
+  }
+}
+body.engineering-layout.gz5-enabled [data-ui3-screen='project-new'] {
+  .project-edit-container > .row:has(#blank-project-pane.active) { margin: 0; }
+  .project-edit-container > .row:has(#blank-project-pane.active) > .col-lg-3 { display: none; }
+  .project-edit-container > .row:has(#blank-project-pane.active) > .col-lg-9 { flex: 0 0 100%; max-width: 100%; width: 100%; padding: 24px; border: 1px solid #dce5f1; border-radius: 10px; background: #fff; }
+  .project-edit-container > .row:has(#blank-project-pane.active) > .col-lg-9 > nav { display: none; }
+  #blank-project-pane > form > * { order: 3; }
+  #blank-project-pane .project-name { grid-column: 1; order: 1; }
+  #blank-project-pane .gz-create-visibility { grid-column: 2; order: 1; }
+  #blank-project-pane .gz-create-visibility-select { max-width: 100%; }
+  #blank-project-pane .gz-create-url { grid-column: 1; order: 2; }
+  #blank-project-pane .gz-create-slug { grid-column: 2; order: 2; }
+  #blank-project-pane .project-name input { width: 100% !important; max-width: none !important; }
+  #blank-project-pane .form-check { background: #fff; }
+  @media(max-width: 767px) {
+    #blank-project-pane .project-name, #blank-project-pane .gz-create-visibility, #blank-project-pane .gz-create-url, #blank-project-pane .gz-create-slug { grid-column: 1; }
+    .project-edit-container > .row:has(#blank-project-pane.active) > .col-lg-9 { padding: 18px; }
+  }
+}
+// Keep the three pipeline actions together without changing their handlers.
+body.engineering-layout [data-ui3-screen='pipelines'] {
+  #pipelines-list-vue .top-area { flex-wrap: wrap; }
+  #pipelines-list-vue .nav-controls {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 100%;
+    margin-left: auto;
+  }
+  #pipelines-list-vue .nav-controls > .btn {
+    flex: 0 0 auto;
+    width: auto !important;
+    margin: 0 !important;
+    white-space: nowrap;
+  }
+  @media(max-width: 575px) {
+    #pipelines-list-vue .nav-controls { justify-content: flex-start; overflow-x: auto; padding-bottom: 4px; }
+  }
+}
+
+// New Git tag only: compact left labels and a transparent native action area.
+body.engineering-layout [data-ui3-screen='tag-new'] {
+  .ui3-native-body { padding-left: 0; padding-right: 0; }
+  #new-tag-form > .form-group.row { margin-left: 0; margin-right: 0; }
+  #new-tag-form > .form-group.row > .col-form-label {
+    flex: 0 0 110px;
+    max-width: 110px;
+    padding-left: 0;
+    padding-right: 16px;
+    text-align: left !important;
+  }
+  #new-tag-form > .form-group.row > .col-sm-10 {
+    flex: 1 1 0;
+    max-width: calc(100% - 110px);
+    padding-left: 0;
+    padding-right: 0;
+    min-width: 0;
+  }
+  #new-tag-form > .form-actions {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0;
+    margin: 0;
+    padding: 16px 0;
+  }
+  @media(max-width: 575px) {
+    #new-tag-form > .form-group.row > .col-form-label,
+    #new-tag-form > .form-group.row > .col-sm-10 { flex: 0 0 100%; max-width: 100%; }
+  }
+}
+
+// Commit details are full-width natively; inset the page identity consistently.
+body.engineering-layout.gz5-enabled:not(.gl-dark) [data-ui3-screen='commit-diff'] {
+  padding: 28px 32px 24px;
+  > .ui3-page-header { margin: 0 0 24px; padding: 0; }
+  > .ui3-page-header h1 { font-size: 28px; line-height: 1.4; margin: 0; font-weight: 700; }
+  @media(max-width: 767px) { padding: 20px 16px; > .ui3-page-header h1 { font-size: 24px; } }
+}

@@ -1,0 +1,23 @@
+%header.gz-directory-heading
+  %div
+    %h1 项目工作台
+    %p 查找工程项目，继续代码、模型与文档协作。
+  - if current_user&.can_create_project?
+    = link_to new_project_path, class: 'btn gl-button btn-confirm', data: { qa_selector: 'new_project_button' } do
+      = sprite_icon('plus', size: 16)
+      新建项目
+.gz-directory-tabs
+  - if current_user
+    = render 'dashboard/projects_nav'
+  - else
+    = render 'explore/projects/nav'
+.gz-directory-filters
+  .gz-directory-search
+    = render 'shared/projects/search_form', search_form_placeholder: '搜索项目名称…'
+    %button.btn.gl-button.btn-default.gz-search-submit{ type: 'submit', form: 'project-filter-form', 'aria-label': '搜索项目' }
+      = sprite_icon('search', size: 18)
+  - if current_user
+    .gz-directory-visibility-filter
+      = render 'explore/projects/filter'
+  .gz-directory-sort
+    = render 'dashboard/gz_projects_sort'

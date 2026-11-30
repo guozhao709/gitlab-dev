@@ -1,3 +1,5 @@
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-project'].compact.join(' ')
 - page_title _("Snippets")
 - new_project_snippet_link = new_project_snippet_path(@project) if can?(current_user, :create_snippet, @project)
 

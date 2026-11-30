@@ -1,3 +1,20 @@
-- add_to_breadcrumbs _('CI/CD Settings'), project_settings_ci_cd_path(@project)
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-project'].compact.join(' ')
+-# Apply Chinese only when rendering this desktop template.
+- content_for :engineering_chinese_ui, "true"
+- Gitlab::I18n.with_locale('zh_CN') do
+  - @hide_search_settings = true
+  - @hide_breadcrumbs = true
+  -# ===== 本轮修改前的原实现（按用户要求就地注释保留） =====
+  -# - add_to_breadcrumbs _('CI/CD Settings'), project_settings_ci_cd_path(@project)
+  -# 
+  -# = render 'shared/runners/runner_details', runner: @runner
+  -# ===== 新前端实现 =====
+  .ui3-page.gz5-workspace.ui3-page-detail{ data: { ui3_screen: 'runner-detail' } }
+    .ui3-page-header
+      %div
+        %h1 项目 Runner 详情
+    .ui3-native-body
+      - add_to_breadcrumbs _('CI/CD Settings'), project_settings_ci_cd_path(@project)
 
-= render 'shared/runners/runner_details', runner: @runner
+      = render 'shared/runners/runner_details', runner: @runner

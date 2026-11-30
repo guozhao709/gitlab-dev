@@ -1,13 +1,30 @@
-= render 'devise/shared/tab_single', tab_title: _('Sign in preview')
-.login-box
-  %form.gl-show-field-errors
-    - title = _('This form is disabled in preview')
-    .form-group
-      = label_tag :login
-      = text_field_tag :login, nil, disabled: true, class: "form-control gl-form-input top", title: title
-    .form-group
-      = label_tag :password
-      = password_field_tag :password, nil, disabled: true, class: "form-control gl-form-input bottom", title: title
-    .form-group
-      = button_tag _("Sign in"), disabled: true, class: "btn gl-button btn-confirm", type: "button", title: title
-
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-admin gz5-settings'].compact.join(' ')
+-# ===== 本轮修改前的原实现（按用户要求就地注释保留） =====
+-# = render 'devise/shared/tab_single', tab_title: _('Sign in preview')
+-# .login-box
+-#   %form.gl-show-field-errors
+-#     - title = _('This form is disabled in preview')
+-#     .form-group
+-#       = label_tag :login
+-#       = text_field_tag :login, nil, disabled: true, class: "form-control gl-form-input top", title: title
+-#     .form-group
+-#       = label_tag :password
+-#       = password_field_tag :password, nil, disabled: true, class: "form-control gl-form-input bottom", title: title
+-#     .form-group
+-#       = button_tag _("Sign in"), disabled: true, class: "btn gl-button btn-confirm", type: "button", title: title
+-# 
+-# ===== 新前端实现 =====
+.ui3-auth-content
+  = render 'devise/shared/tab_single', tab_title: _('Sign in preview')
+  .login-box
+    %form.gl-show-field-errors
+      - title = _('This form is disabled in preview')
+      .form-group
+        = label_tag :login
+        = text_field_tag :login, nil, disabled: true, class: "form-control gl-form-input top", title: title
+      .form-group
+        = label_tag :password
+        = password_field_tag :password, nil, disabled: true, class: "form-control gl-form-input bottom", title: title
+      .form-group
+        = button_tag _("Sign in"), disabled: true, class: "btn gl-button btn-confirm", type: "button", title: title

@@ -39,6 +39,11 @@ export default {
     itemStats,
   },
   props: {
+    directoryLayout: {
+      type: Boolean,
+      required: false,
+      default: false,
+    },
     parentGroup: {
       type: Object,
       required: false,
@@ -146,7 +151,11 @@ export default {
         :href="group.relativePath"
         :aria-label="group.name"
       >
+        <span v-if="directoryLayout && !hasAvatar" class="gz-directory-group-icon">
+          <gl-icon :name="isGroup ? 'group' : 'project'" :size="24" />
+        </span>
         <gl-avatar
+          v-else
           :shape="$options.AVATAR_SHAPE_OPTION_RECT"
           :entity-name="group.name"
           :src="group.avatarUrl"
@@ -173,6 +182,7 @@ export default {
               }}
             </a>
             <gl-icon
+              v-if="!directoryLayout"
               v-gl-tooltip.hover.bottom
               class="gl-display-inline-flex gl-align-items-center gl-mr-3 gl-mt-3 gl-text-gray-500"
               :name="visibilityIcon"
@@ -190,6 +200,7 @@ export default {
               :description="complianceFramework.description"
             />
           </div>
+          <div v-if="directoryLayout" class="gz-group-path">{{ group.relativePath }}</div>
           <div v-if="group.description" class="description">
             <span
               v-safe-html:[$options.safeHtmlConfig]="group.description"
@@ -209,6 +220,10 @@ export default {
             :item="group"
             class="group-stats gl-mt-2 gl-display-none gl-md-display-flex gl-align-items-center"
           />
+          <span v-if="directoryLayout" class="gz-group-visibility" :title="visibilityTooltip">
+            <gl-icon :name="visibilityIcon" :size="14" />
+            {{ { public: '公开', internal: '内部', private: '私有' }[group.visibility] || group.visibility }}
+          </span>
           <item-actions
             v-if="showActionsMenu"
             :group="group"
@@ -222,6 +237,7 @@ export default {
       v-if="group.isOpen && hasChildren"
       :parent-group="group"
       :groups="group.children"
+      :directory-layout="directoryLayout"
       :action="action"
     />
   </li>

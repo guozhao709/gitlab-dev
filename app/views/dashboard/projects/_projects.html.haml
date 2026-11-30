@@ -1,1 +1,3 @@
-= render 'shared/projects/list', projects: @projects, pipeline_status: true, user: current_user
+-# = render 'shared/projects/list', projects: @projects, pipeline_status: true, user: current_user
+- participating_projects = action_name == 'index'
+= render 'shared/projects/list', projects: @projects, pipeline_status: true, user: current_user, participating_projects: participating_projects, gz_directory: true

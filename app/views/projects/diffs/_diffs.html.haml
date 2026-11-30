@@ -1,3 +1,4 @@
+- chinese_commit_diff = current_controller?(:commit) && content_for?(:engineering_chinese_ui)
 - environment = local_assigns.fetch(:environment, nil)
 - show_whitespace_toggle = local_assigns.fetch(:show_whitespace_toggle, true)
 - can_create_note = !@diff_notes_disabled && can?(current_user, :create_note, diffs.project)
@@ -15,7 +16,7 @@
         = link_to _('Expand all'), url_for(safe_params.merge(expanded: 1, format: nil)), class: 'gl-button btn btn-default'
       - if show_whitespace_toggle
         - if current_controller?(:commit)
-          = commit_diff_whitespace_link(diffs.project, @commit, class: 'd-none d-sm-inline-block')
+          = chinese_commit_diff ? commit_diff_whitespace_link(diffs.project, @commit, class: 'd-none d-sm-inline-block').sub('>Hide whitespace changes<', '>隐藏空白差异<').sub('>Show whitespace changes<', '>显示空白差异<').html_safe : commit_diff_whitespace_link(diffs.project, @commit, class: 'd-none d-sm-inline-block')
         - elsif current_controller?('projects/merge_requests/diffs')
           = diff_merge_request_whitespace_link(diffs.project, @merge_request, class: 'd-none d-sm-inline-block')
         - elsif current_controller?(:compare)
@@ -23,8 +24,8 @@
         - elsif current_controller?(:wikis)
           = toggle_whitespace_link(url_for(params_with_whitespace), class: 'd-none d-sm-inline-block')
       .btn-group.gl-ml-3
-        = inline_diff_btn
-        = parallel_diff_btn
+        = chinese_commit_diff ? inline_diff_btn.sub('>Inline<', '>行内<').html_safe : inline_diff_btn
+        = chinese_commit_diff ? parallel_diff_btn.sub('>Side-by-side<', '>并排<').html_safe : parallel_diff_btn
     = render Diffs::StatsComponent.new(diff_files: diff_files)
 
 - if render_overflow_warning?(diffs)

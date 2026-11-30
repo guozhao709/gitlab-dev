@@ -10,9 +10,19 @@
     - elsif value == I18n.t('devise.failure.unconfirmed')
       = render 'shared/confirm_your_email_alert'
     - elsif value
-      %div{ class: "flash-#{key} mb-2", data: { testid: "alert-#{type_to_variant[key]}" } }
+      - deletion_marker = '__project_name__'
+      - deletion_notice = _("Project '%{project_name}' is in the process of being deleted.") % { project_name: deletion_marker }
+      - deletion_prefix, deletion_suffix = deletion_notice.split(deletion_marker, 2)
+      - project_deletion = key == 'notice' && value.to_s.start_with?(deletion_prefix) && value.to_s.end_with?(deletion_suffix)
+      - pending_notices = [_('The user is being deleted.'), _('Merged branches are being deleted. This can take some time depending on the number of branches. Please refresh the page to see changes.'), _('Repository check was triggered.'), _('Your request for access has been queued for review.'), s_('Profiles|Account scheduled for removal.'), 'Pages were scheduled for removal']
+      - pending = key == 'notice' && (project_deletion || pending_notices.include?(value))
+      -# %div{ class: "flash-#{key} mb-2", data: { testid: "alert-#{type_to_variant[key]}" } }
+      %div{ class: "flash-#{key} mb-2", role: (key == 'alert' ? 'alert' : 'status'), data: { testid: "alert-#{type_to_variant[key]}", flash_persistent: (true if pending), flash_project_deletion: (true if project_deletion) } }
         = sprite_icon(icons[key], css_class: 'align-middle mr-1') unless icons[key].nil?
         %span= value
-        - if %w(alert notice success).include?(key)
-          %div{ class: "close-icon-wrapper js-close-icon" }
+        -# - if %w(alert notice success).include?(key)
+        -#   %div{ class: "close-icon-wrapper js-close-icon" }
+        -#     = sprite_icon('close', css_class: 'close-icon gl-vertical-align-baseline!')
+        - if %w(alert notice success warning).include?(key)
+          %button.close-icon-wrapper.js-close-icon{ type: 'button', aria: { label: _('Dismiss') } }
             = sprite_icon('close', css_class: 'close-icon gl-vertical-align-baseline!')

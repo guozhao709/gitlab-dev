@@ -53,6 +53,30 @@ module DashboardHelper
     end
   end
 
+  # Homepage-only aggregation; use the same finders and target permission filter as native pages.
+  def engineering_home_data
+    @engineering_home_data ||= begin
+      projects = ProjectsFinder.new(current_user: current_user,
+        params: { without_deleted: true, not_aimed_for_deletion: true }).execute
+      groups = GroupsFinder.new(current_user, all_available: false).execute
+      starred = ProjectsFinder.new(current_user: current_user,
+        params: { starred: true, without_deleted: true, not_aimed_for_deletion: true }).execute
+      candidates = TodosFinder.new(current_user, state: 'pending').execute
+        .limit(5).with_entity_associations
+      allowed_todos = ::Todos::AllowedTargetFilterService.new(candidates, current_user).execute
+
+      {
+        project_count: projects.reorder(nil).count,
+        group_count: groups.reorder(nil).count,
+        starred_count: starred.reorder(nil).count,
+        todo_count: current_user.todos_pending_count,
+        projects: projects.reorder(updated_at: :desc, id: :desc).limit(3).includes(:route, namespace: :route),
+        todos: allowed_todos.select { |todo| todo.target.present? }.first(3)
+      }
+    end
+  end
+
+
   private
 
   def get_dashboard_nav_links

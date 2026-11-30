@@ -1,21 +1,56 @@
-- breadcrumb_title _("Graph")
-- page_title _("Graph"), @ref
-= render 'projects/engineering_page_heading', title: '分支图', description: '沿用原提交关系图，查看分支之间的版本关系。'
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-project'].compact.join(' ')
+-# Apply Chinese only when rendering this desktop template.
+- content_for :engineering_chinese_ui, "true"
+- Gitlab::I18n.with_locale('zh_CN') do
+  - @hide_search_settings = true
+  - @hide_breadcrumbs = true
+  -# ===== 本轮修改前的原实现（按用户要求就地注释保留） =====
+  -# - breadcrumb_title _("Graph")
+  -# - page_title _("Graph"), @ref
+  -# = render 'projects/engineering_page_heading', title: '分支图', description: '沿用原提交关系图，查看分支之间的版本关系。'
+  -# 
+  -# = render "head"
+  -# .gl-mt-5
+  -#   .project-network.gl-border-1.gl-border-solid.gl-border-gray-300
+  -#     .controls.gl-bg-gray-50.gl-p-2.gl-font-base.gl-text-gray-400.gl-border-b-1.gl-border-b-solid.gl-border-b-gray-300
+  -#       = form_tag project_network_path(@project, @id), method: :get, class: 'form-inline network-form' do |f|
+  -#         = text_field_tag :extended_sha1, @options[:extended_sha1], placeholder: _("Git revision"), class: 'search-input form-control gl-form-input input-mx-250 search-sha gl-mr-2'
+  -#         = button_tag class: 'btn gl-button btn-confirm btn-icon' do
+  -#           = sprite_icon('search')
+  -#         .inline.gl-ml-5
+  -#           .form-check.light
+  -#             = check_box_tag :filter_ref, 1, @options[:filter_ref], class: 'form-check-input'
+  -#             = label_tag :filter_ref, class: 'form-check-label' do
+  -#               %span= _("Begin with the selected commit")
+  -# 
+  -#     - if @commit
+  -#       .network-graph.gl-bg-white.gl-overflow-scroll.gl-overflow-x-hidden{ data: { url: @url, commit_url: @commit_url, ref: @ref, commit_id: @commit.id } }
+  -#         = gl_loading_icon(size: 'md', css_class: 'gl-mt-3')
+  -# ===== 新前端实现 =====
+  .ui3-page.gz5-workspace.ui3-page-workspace{ data: { ui3_screen: 'network' } }
+    .ui3-page-header
+      %div
+        %h1 提交关系图
+    .ui3-native-body
+      - breadcrumb_title _("Graph")
+      - page_title _("Graph"), @ref
+      = render 'projects/engineering_page_heading', title: '分支图', description: '沿用原提交关系图，查看分支之间的版本关系。'
 
-= render "head"
-.gl-mt-5
-  .project-network.gl-border-1.gl-border-solid.gl-border-gray-300
-    .controls.gl-bg-gray-50.gl-p-2.gl-font-base.gl-text-gray-400.gl-border-b-1.gl-border-b-solid.gl-border-b-gray-300
-      = form_tag project_network_path(@project, @id), method: :get, class: 'form-inline network-form' do |f|
-        = text_field_tag :extended_sha1, @options[:extended_sha1], placeholder: _("Git revision"), class: 'search-input form-control gl-form-input input-mx-250 search-sha gl-mr-2'
-        = button_tag class: 'btn gl-button btn-confirm btn-icon' do
-          = sprite_icon('search')
-        .inline.gl-ml-5
-          .form-check.light
-            = check_box_tag :filter_ref, 1, @options[:filter_ref], class: 'form-check-input'
-            = label_tag :filter_ref, class: 'form-check-label' do
-              %span= _("Begin with the selected commit")
+      = render "head"
+      .gl-mt-5
+        .project-network.gl-border-1.gl-border-solid.gl-border-gray-300
+          .controls.gl-bg-gray-50.gl-p-2.gl-font-base.gl-text-gray-400.gl-border-b-1.gl-border-b-solid.gl-border-b-gray-300
+            = form_tag project_network_path(@project, @id), method: :get, class: 'form-inline network-form' do |f|
+              = text_field_tag :extended_sha1, @options[:extended_sha1], placeholder: _("Git revision"), class: 'search-input form-control gl-form-input input-mx-250 search-sha gl-mr-2'
+              = button_tag class: 'btn gl-button btn-confirm btn-icon' do
+                = sprite_icon('search')
+              .inline.gl-ml-5
+                .form-check.light
+                  = check_box_tag :filter_ref, 1, @options[:filter_ref], class: 'form-check-input'
+                  = label_tag :filter_ref, class: 'form-check-label' do
+                    %span= _("Begin with the selected commit")
 
-    - if @commit
-      .network-graph.gl-bg-white.gl-overflow-scroll.gl-overflow-x-hidden{ data: { url: @url, commit_url: @commit_url, ref: @ref, commit_id: @commit.id } }
-        = gl_loading_icon(size: 'md', css_class: 'gl-mt-3')
+          - if @commit
+            .network-graph.gl-bg-white.gl-overflow-scroll.gl-overflow-x-hidden{ data: { url: @url, commit_url: @commit_url, ref: @ref, commit_id: @commit.id } }
+              = gl_loading_icon(size: 'md', css_class: 'gl-mt-3')

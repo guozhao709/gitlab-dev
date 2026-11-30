@@ -1,16 +1,38 @@
-- message = local_assigns.fetch(:message, nil)
-- content_for(:title, 'Access Denied')
+- @hide_search_settings = true
+- @hide_breadcrumbs = true
+-# ===== 本轮修改前的原实现（按用户要求就地注释保留） =====
+-# - message = local_assigns.fetch(:message, nil)
+-# - content_for(:title, 'Access Denied')
+-# 
+-# = image_tag('illustrations/error-403.svg', alt: '403', lazy: false)
+-# .container
+-#   %h3
+-#     = s_("403|You don't have the permission to access this page.")
+-#   - if message
+-#     %p
+-#       = message
+-#   %p
+-#     = s_('403|Please contact your GitRepo administrator to get permission.')
+-#   .action-container.js-go-back{ hidden: true }
+-#     %button{ type: 'button', class: 'gl-button btn btn-success' }
+-#       = _('Go Back')
+-# = render "errors/footer"
+-# ===== 新前端实现 =====
+.ui3-page.ui3-page-state
+  .ui3-state-content
+    - message = local_assigns.fetch(:message, nil)
+    - content_for(:title, 'Access Denied')
 
-= image_tag('illustrations/error-403.svg', alt: '403', lazy: false)
-.container
-  %h3
-    = s_("403|You don't have the permission to access this page.")
-  - if message
-    %p
-      = message
-  %p
-    = s_('403|Please contact your GitRepo administrator to get permission.')
-  .action-container.js-go-back{ hidden: true }
-    %button{ type: 'button', class: 'gl-button btn btn-success' }
-      = _('Go Back')
-= render "errors/footer"
+    = image_tag('illustrations/error-403.svg', alt: '403', lazy: false)
+    .container
+      %h3
+        = s_("403|You don't have the permission to access this page.")
+      - if message
+        %p
+          = message
+      %p
+        = s_('403|Please contact your GitRepo administrator to get permission.')
+      .action-container.js-go-back{ hidden: true }
+        %button{ type: 'button', class: 'gl-button btn btn-success' }
+          = _('Go Back')
+    = render "errors/footer"

@@ -1,12 +1,38 @@
-- breadcrumb_title _('Edit')
-- page_title _('Edit'), "##{@runner.id} (#{@runner.short_sha})"
-- add_to_breadcrumbs _('CI/CD Settings'), project_settings_ci_cd_path(@project)
-- add_to_breadcrumbs "#{@runner.short_sha}", project_runner_path(@project, @runner)
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-project'].compact.join(' ')
+-# Apply Chinese only when rendering this desktop template.
+- content_for :engineering_chinese_ui, "true"
+- Gitlab::I18n.with_locale('zh_CN') do
+  - @hide_search_settings = true
+  - @hide_breadcrumbs = true
+  -# ===== 本轮修改前的原实现（按用户要求就地注释保留） =====
+  -# - breadcrumb_title _('Edit')
+  -# - page_title _('Edit'), "##{@runner.id} (#{@runner.short_sha})"
+  -# - add_to_breadcrumbs _('CI/CD Settings'), project_settings_ci_cd_path(@project)
+  -# - add_to_breadcrumbs "#{@runner.short_sha}", project_runner_path(@project, @runner)
+  -# 
+  -# %h2.page-title
+  -#   = s_('Runners|Runner #%{runner_id}' % { runner_id: @runner.id })
+  -#   = render 'shared/runners/runner_type_badge', runner: @runner
+  -# 
+  -# = render 'shared/runners/runner_type_alert', runner: @runner
+  -# 
+  -# = render 'shared/runners/form', runner: @runner, runner_form_url: project_runner_path(@project, @runner)
+  -# ===== 新前端实现 =====
+  .ui3-page.gz5-workspace.ui3-page-settings{ data: { ui3_screen: 'runner-edit' } }
+    .ui3-page-header
+      %div
+        %h1 编辑项目 Runner
+    .ui3-native-body
+      - breadcrumb_title _('Edit')
+      - page_title _('Edit'), "##{@runner.id} (#{@runner.short_sha})"
+      - add_to_breadcrumbs _('CI/CD Settings'), project_settings_ci_cd_path(@project)
+      - add_to_breadcrumbs "#{@runner.short_sha}", project_runner_path(@project, @runner)
 
-%h2.page-title
-  = s_('Runners|Runner #%{runner_id}' % { runner_id: @runner.id })
-  = render 'shared/runners/runner_type_badge', runner: @runner
+      %h2.page-title.gl-sr-only
+        = s_('Runners|Runner #%{runner_id}' % { runner_id: @runner.id })
+        = render 'shared/runners/runner_type_badge', runner: @runner
 
-= render 'shared/runners/runner_type_alert', runner: @runner
+      = render 'shared/runners/runner_type_alert', runner: @runner
 
-= render 'shared/runners/form', runner: @runner, runner_form_url: project_runner_path(@project, @runner)
+      = render 'shared/runners/form', runner: @runner, runner_form_url: project_runner_path(@project, @runner)

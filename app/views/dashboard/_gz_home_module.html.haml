@@ -1,0 +1,11 @@
+%article.gz-module
+  %span.gz-icon= sprite_icon(icon, size: 26)
+  .gz-module-body
+    %h3= title
+    %p= description
+    .gz-tags
+      - tags.each do |tag|
+        %span= tag
+    = link_to destination, class: 'btn gl-button btn-confirm btn-sm gz-module-action' do
+      = action
+      = sprite_icon('arrow-right', size: 16)

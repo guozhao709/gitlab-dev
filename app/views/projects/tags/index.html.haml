@@ -1,42 +1,98 @@
-- page_title s_('TagsPage|Tags')
-= content_for :meta_tags do
-  = auto_discovery_link_tag(:atom, project_tags_url(@project, rss_url_options), title: "#{@project.name} tags")
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-project'].compact.join(' ')
+-# Apply Chinese only when rendering this desktop template.
+- content_for :engineering_chinese_ui, "true"
+- Gitlab::I18n.with_locale('zh_CN') do
+  - @hide_search_settings = true
+  - @hide_breadcrumbs = true
+  -# ===== 本轮修改前的原实现（按用户要求就地注释保留） =====
+  -# - page_title s_('TagsPage|Tags')
+  -# = content_for :meta_tags do
+  -#   = auto_discovery_link_tag(:atom, project_tags_url(@project, rss_url_options), title: "#{@project.name} tags")
+  -# 
+  -# = render 'projects/engineering_page_heading', title: '标签', description: '标记工程历史中的重要版本。'
+  -# 
+  -# .flex-list
+  -#   .top-area.adjust
+  -#     .nav-text.row-main-content
+  -#       = s_('TagsPage|Tags give the ability to mark specific points in history as being important')
+  -# 
+  -#     .nav-controls
+  -#       #js-tags-sort-dropdown{ data: { filter_tags_path: filter_tags_path(search: @search, sort: @sort), sort_options: tags_sort_options_hash.to_json } }
+  -#       = link_to project_tags_path(@project, rss_url_options), title: _("Tags feed"), class: 'btn gl-button btn-default btn-icon has-tooltip gl-ml-auto' do
+  -#         = sprite_icon('rss', css_class: 'gl-icon qa-rss-icon')
+  -#       - if can?(current_user, :admin_tag, @project)
+  -#         = link_to new_project_tag_path(@project), class: 'btn gl-button btn-confirm', data: { qa_selector: "new_tag_button" } do
+  -#           = s_('TagsPage|New tag')
+  -# 
+  -#   = render_if_exists 'projects/commits/mirror_status'
+  -# 
+  -#   - if @tags_loading_error
+  -#     = render 'shared/errors/gitaly_unavailable', reason: s_('TagsPage|Unable to load tags')
+  -# 
+  -#   .tags
+  -#     - if @tags.any?
+  -#       %ul.flex-list.content-list
+  -#         = render partial: 'tag', collection: @tags
+  -# 
+  -#       = paginate @tags, theme: 'gitlab'
+  -# 
+  -#     - else
+  -#       .nothing-here-block
+  -#         - if @search.present?
+  -#           = s_('TagsPage|Sorry, your filter produced no results.')
+  -#         - else
+  -#           = s_('TagsPage|Repository has no tags yet.')
+  -#           %br
+  -#           %small
+  -#             = s_('TagsPage|Use git tag command to add a new one:')
+  -#             %br
+  -#             %span.monospace git tag -a v1.4 -m 'version 1.4'
+  -# ===== 新前端实现 =====
+  .ui3-page.gz5-workspace.ui3-page-list{ data: { ui3_screen: 'tags' } }
+    .ui3-page-header
+      %div
+        %h1 Git 标签
+    .ui3-native-body
+      - page_title s_('TagsPage|Tags')
+      = content_for :meta_tags do
+        = auto_discovery_link_tag(:atom, project_tags_url(@project, rss_url_options), title: "#{@project.name} tags")
 
-= render 'projects/engineering_page_heading', title: '标签', description: '标记工程历史中的重要版本。'
+      = render 'projects/engineering_page_heading', title: '标签', description: '标记工程历史中的重要版本。'
 
-.flex-list
-  .top-area.adjust
-    .nav-text.row-main-content
-      = s_('TagsPage|Tags give the ability to mark specific points in history as being important')
+      .flex-list
+        .top-area.adjust
+          .nav-text.row-main-content
+            = s_('TagsPage|Tags give the ability to mark specific points in history as being important')
 
-    .nav-controls
-      #js-tags-sort-dropdown{ data: { filter_tags_path: filter_tags_path(search: @search, sort: @sort), sort_options: tags_sort_options_hash.to_json } }
-      = link_to project_tags_path(@project, rss_url_options), title: _("Tags feed"), class: 'btn gl-button btn-default btn-icon has-tooltip gl-ml-auto' do
-        = sprite_icon('rss', css_class: 'gl-icon qa-rss-icon')
-      - if can?(current_user, :admin_tag, @project)
-        = link_to new_project_tag_path(@project), class: 'btn gl-button btn-confirm', data: { qa_selector: "new_tag_button" } do
-          = s_('TagsPage|New tag')
+          .nav-controls
+            #js-tags-sort-dropdown{ data: { filter_tags_path: filter_tags_path(search: @search, sort: @sort), sort_options: tags_sort_options_hash.to_json } }
+            = link_to project_tags_path(@project, rss_url_options), title: _("Tags feed"), class: 'btn gl-button btn-default btn-icon has-tooltip gl-ml-auto' do
+              = sprite_icon('rss', css_class: 'gl-icon qa-rss-icon')
+            - if can?(current_user, :admin_tag, @project)
+              = link_to new_project_tag_path(@project), class: 'btn gl-button btn-confirm', data: { qa_selector: "new_tag_button" } do
+                = s_('TagsPage|New tag')
 
-  = render_if_exists 'projects/commits/mirror_status'
+        = render_if_exists 'projects/commits/mirror_status'
 
-  - if @tags_loading_error
-    = render 'shared/errors/gitaly_unavailable', reason: s_('TagsPage|Unable to load tags')
+        - if @tags_loading_error
+          = render 'shared/errors/gitaly_unavailable', reason: s_('TagsPage|Unable to load tags')
 
-  .tags
-    - if @tags.any?
-      %ul.flex-list.content-list
-        = render partial: 'tag', collection: @tags
+        .tags
+          - if @tags.any?
+            %ul.flex-list.content-list
+              = render partial: 'tag', collection: @tags
 
-      = paginate @tags, theme: 'gitlab'
+            = paginate @tags, theme: 'gitlab'
 
-    - else
-      .nothing-here-block
-        - if @search.present?
-          = s_('TagsPage|Sorry, your filter produced no results.')
-        - else
-          = s_('TagsPage|Repository has no tags yet.')
-          %br
-          %small
-            = s_('TagsPage|Use git tag command to add a new one:')
-            %br
-            %span.monospace git tag -a v1.4 -m 'version 1.4'
+          - else
+            .nothing-here-block
+              - if @search.present?
+                = s_('TagsPage|Sorry, your filter produced no results.')
+              - else
+                = s_('TagsPage|Repository has no tags yet.')
+                %br
+                %small
+                  = s_('TagsPage|Use git tag command to add a new one:')
+                  %br
+                  %span.monospace git tag -a v1.4 -m 'version 1.4'

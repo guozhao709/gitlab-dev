@@ -1,33 +1,114 @@
-- @content_class = "limit-container-width" unless fluid_layout
-
-.row.gl-mt-3
-  .col-lg-4.profile-settings-sidebar
-    %h4.gl-mt-0
-      = page_title
-    %p
+- @hide_search_settings = true
+- @hide_breadcrumbs = true
+-# ===== 修改前原实现（就地注释保留） =====
+-# - @content_class = "limit-container-width" unless fluid_layout
+-# 
+-# .row.gl-mt-3
+-#   .col-lg-4.profile-settings-sidebar
+-#     %h4.gl-mt-0
+-#       = page_title
+-#     %p
+-#       - if oauth_applications_enabled
+-#         - if oauth_authorized_applications_enabled
+-#           = _("Manage applications that can use GitRepo as an OAuth provider, and applications that you've authorized to use your account.")
+-#         - else
+-#           = _("Manage applications that use GitRepo as an OAuth provider.")
+-#       - else
+-#         = _("Manage applications that you've authorized to use your account.")
+-#   .col-lg-8
+-#     - if oauth_applications_enabled
+-#       %h5.gl-mt-0
+-#         = _('Add new application')
+-#       = render 'shared/doorkeeper/applications/form', url: form_url
+-#       %hr
+-#     - else
+-#       .bs-callout.bs-callout-disabled
+-#         = _('Adding new applications is disabled in your GitRepo instance. Please contact your GitRepo administrator to get the permission')
+-#     - if oauth_applications_enabled
+-#       .oauth-applications
+-#         %h5
+-#           = _("Your applications (%{size})") % { size: @applications.size }
+-#         - if @applications.any?
+-#           .table-responsive
+-#             %table.table
+-#               %thead
+-#                 %tr
+-#                   %th= _('Name')
+-#                   %th= _('Callback URL')
+-#                   %th= _('Clients')
+-#                   %th.last-heading
+-#               %tbody
+-#                 - @applications.each do |application|
+-#                   %tr{ id: "application_#{application.id}" }
+-#                     %td= link_to application.name, application_url.call(application)
+-#                     %td
+-#                       - application.redirect_uri.split.each do |uri|
+-#                         %div= uri
+-#                     %td= application.access_tokens.count
+-#                     %td.gl-display-flex
+-#                       = link_to edit_application_url.call(application), class: "gl-button btn btn-default btn-icon gl-mr-3" do
+-#                         %span.sr-only
+-#                           = _('Edit')
+-#                         = sprite_icon('pencil')
+-#                       = render 'shared/doorkeeper/applications/delete_form', path: application_url.call(application), small: true
+-#         - else
+-#           .settings-message.text-center
+-#             = _("You don't have any applications")
+-#     - if oauth_authorized_applications_enabled
+-#       .oauth-authorized-applications.prepend-top-20.gl-mb-3
+-#         - if oauth_applications_enabled
+-#           %h5
+-#             = _("Authorized applications (%{size})") % { size: @authorized_apps.size + @authorized_anonymous_tokens.size }
+-# 
+-#         - if @authorized_tokens.any?
+-#           .table-responsive
+-#             %table.table.table-striped
+-#               %thead
+-#                 %tr
+-#                   %th= _('Name')
+-#                   %th= _('Authorized At')
+-#                   %th= _('Scope')
+-#                   %th
+-#               %tbody
+-#                 - @authorized_apps.each do |app|
+-#                   - token = app.authorized_tokens.order('created_at desc').first # rubocop: disable CodeReuse/ActiveRecord
+-#                   %tr{ id: "application_#{app.id}" }
+-#                     %td= app.name
+-#                     %td= token.created_at
+-#                     %td= token.scopes
+-#                     %td= render 'doorkeeper/authorized_applications/delete_form', application: app
+-#                 - @authorized_anonymous_tokens.each do |token|
+-#                   %tr
+-#                     %td
+-#                       = _('Anonymous')
+-#                       .form-text.text-muted
+-#                         %em= _("Authorization was granted by entering your username and password in the application.")
+-#                     %td= token.created_at
+-#                     %td= token.scopes
+-#                     %td= render 'doorkeeper/authorized_applications/delete_form', token: token
+-#         - else
+-#           .settings-message.text-center
+-#             = _("You don't have any authorized applications")
+-# ===== 新实现 =====
+- @content_class = 'ui3-container'
+.ui3-page.ui3-page-list
+  .ui3-page-header
+    %div
+      %h1= page_title
+      %p 管理已注册的应用与账户授权，查看回调地址及作用域。
+    .ui3-page-actions
       - if oauth_applications_enabled
-        - if oauth_authorized_applications_enabled
-          = _("Manage applications that can use GitRepo as an OAuth provider, and applications that you've authorized to use your account.")
-        - else
-          = _("Manage applications that use GitRepo as an OAuth provider.")
-      - else
-        = _("Manage applications that you've authorized to use your account.")
-  .col-lg-8
-    - if oauth_applications_enabled
-      %h5.gl-mt-0
-        = _('Add new application')
-      = render 'shared/doorkeeper/applications/form', url: form_url
-      %hr
-    - else
-      .bs-callout.bs-callout-disabled
-        = _('Adding new applications is disabled in your GitRepo instance. Please contact your GitRepo administrator to get the permission')
+        %button.btn.gl-button.btn-confirm{ type: 'button', data: { ui3_open: 'ui3-create-application' } }
+          = sprite_icon('plus', size: 16)
+          添加应用
+  .ui3-native-body
     - if oauth_applications_enabled
       .oauth-applications
-        %h5
+        %h2
           = _("Your applications (%{size})") % { size: @applications.size }
         - if @applications.any?
-          .table-responsive
-            %table.table
+          .ui3-table-wrap
+            %table.ui3-table
               %thead
                 %tr
                   %th= _('Name')
@@ -43,8 +124,8 @@
                         %div= uri
                     %td= application.access_tokens.count
                     %td.gl-display-flex
-                      = link_to edit_application_url.call(application), class: "gl-button btn btn-default btn-icon gl-mr-3" do
-                        %span.sr-only
+                      = link_to edit_application_url.call(application), class: "gl-button btn btn-default btn-sm gl-mr-3" do
+                        %span
                           = _('Edit')
                         = sprite_icon('pencil')
                       = render 'shared/doorkeeper/applications/delete_form', path: application_url.call(application), small: true
@@ -54,12 +135,12 @@
     - if oauth_authorized_applications_enabled
       .oauth-authorized-applications.prepend-top-20.gl-mb-3
         - if oauth_applications_enabled
-          %h5
+          %h2
             = _("Authorized applications (%{size})") % { size: @authorized_apps.size + @authorized_anonymous_tokens.size }
 
         - if @authorized_tokens.any?
-          .table-responsive
-            %table.table.table-striped
+          .ui3-table-wrap
+            %table.ui3-table
               %thead
                 %tr
                   %th= _('Name')
@@ -86,3 +167,12 @@
         - else
           .settings-message.text-center
             = _("You don't have any authorized applications")
+  - unless oauth_applications_enabled
+    %p.ui3-help 当前实例已停用创建应用；已有授权仍可查看和撤销。
+- if oauth_applications_enabled
+  %dialog.ui3-dialog#ui3-create-application{ data: { ui3_open_on_load: @application&.errors&.any? } }
+    .ui3-dialog-header
+      %h2 添加应用
+      %button.ui3-icon-button{ type: 'button', 'aria-label': '关闭', data: { ui3_close: true } } ×
+    .ui3-dialog-body
+      = render 'shared/doorkeeper/applications/form', url: form_url

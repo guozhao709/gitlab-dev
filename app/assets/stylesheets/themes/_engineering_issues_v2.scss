@@ -107,14 +107,16 @@ body.engineering-layout:not(.gl-dark) {
     }
   }
 
-  @media (max-width: 767.98px) {
-    .navbar-gitlab .container-fluid .navbar-toggler {
-      min-height: 40px;
-      height: 40px;
-      border: 1px solid var(--engineering-border) !important;
-      border-radius: 6px;
-      background-color: var(--engineering-muted-surface);
-      font-size: 15px;
-    }
-  }
+// 用户要求仅桌面端；以下自定义移动端适配注释保留。
+//   @media (max-width: 767.98px) {
+//     .navbar-gitlab .container-fluid .navbar-toggler {
+//       min-height: 40px;
+//       height: 40px;
+//       border: 1px solid var(--engineering-border) !important;
+//       border-radius: 6px;
+//       background-color: var(--engineering-muted-surface);
+//       font-size: 15px;
+//     }
+//   }
+
 }

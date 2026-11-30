@@ -1,3 +1,285 @@
+// ===== 修改前的原前端测试（就地注释） =====
+// import { GlModal, GlFormInput, GlFormTextarea, GlToggle, GlAlert } from '@gitlab/ui';
+// import { shallowMount } from '@vue/test-utils';
+// import axios from 'axios';
+// import MockAdapter from 'axios-mock-adapter';
+// import { nextTick } from 'vue';
+// import waitForPromises from 'helpers/wait_for_promises';
+// import createFlash from '~/flash';
+// import httpStatusCodes from '~/lib/utils/http_status';
+// import { visitUrl } from '~/lib/utils/url_utility';
+// import UploadBlobModal from '~/repository/components/upload_blob_modal.vue';
+// import UploadDropzone from '~/vue_shared/components/upload_dropzone/upload_dropzone.vue';
+// 
+// jest.mock('~/flash');
+// jest.mock('~/lib/utils/url_utility', () => ({
+//   visitUrl: jest.fn(),
+//   joinPaths: () => '/new_upload',
+// }));
+// 
+// const initialProps = {
+//   modalId: 'upload-blob',
+//   commitMessage: 'Upload New File',
+//   targetBranch: 'main',
+//   originalBranch: 'main',
+//   canPushCode: true,
+//   path: 'new_upload',
+// };
+// 
+// describe('UploadBlobModal', () => {
+//   let wrapper;
+//   let mock;
+// 
+//   const mockEvent = { preventDefault: jest.fn() };
+// 
+//   const createComponent = (props) => {
+//     wrapper = shallowMount(UploadBlobModal, {
+//       propsData: {
+//         ...initialProps,
+//         ...props,
+//       },
+//       mocks: {
+//         $route: {
+//           params: {
+//             path: '',
+//           },
+//         },
+//       },
+//     });
+//   };
+// 
+//   const findModal = () => wrapper.find(GlModal);
+//   const findAlert = () => wrapper.find(GlAlert);
+//   const findCommitMessage = () => wrapper.find(GlFormTextarea);
+//   const findBranchName = () => wrapper.find(GlFormInput);
+//   const findMrToggle = () => wrapper.find(GlToggle);
+//   const findUploadDropzone = () => wrapper.find(UploadDropzone);
+//   const actionButtonDisabledState = () => findModal().props('actionPrimary').attributes[0].disabled;
+//   const cancelButtonDisabledState = () => findModal().props('actionCancel').attributes[0].disabled;
+//   const actionButtonLoadingState = () => findModal().props('actionPrimary').attributes[0].loading;
+// 
+//   afterEach(() => {
+//     wrapper.destroy();
+//     wrapper = null;
+//   });
+// 
+//   describe.each`
+//     canPushCode | displayBranchName | displayForkedBranchMessage
+//     ${true}     | ${true}           | ${false}
+//     ${false}    | ${false}          | ${true}
+//   `(
+//     'canPushCode = $canPushCode',
+//     ({ canPushCode, displayBranchName, displayForkedBranchMessage }) => {
+//       beforeEach(() => {
+//         createComponent({ canPushCode });
+//       });
+// 
+//       it('displays the modal', () => {
+//         expect(findModal().exists()).toBe(true);
+//       });
+// 
+//       it('includes the upload dropzone', () => {
+//         expect(findUploadDropzone().exists()).toBe(true);
+//       });
+// 
+//       it('includes the commit message', () => {
+//         expect(findCommitMessage().exists()).toBe(true);
+//       });
+// 
+//       it('displays the disabled upload button', () => {
+//         expect(actionButtonDisabledState()).toBe(true);
+//       });
+// 
+//       it('displays the enabled cancel button', () => {
+//         expect(cancelButtonDisabledState()).toBe(false);
+//       });
+// 
+//       it('does not display the MR toggle', () => {
+//         expect(findMrToggle().exists()).toBe(false);
+//       });
+// 
+//       it(`${
+//         displayForkedBranchMessage ? 'displays' : 'does not display'
+//       } the forked branch message`, () => {
+//         expect(findAlert().exists()).toBe(displayForkedBranchMessage);
+//       });
+// 
+//       it(`${displayBranchName ? 'displays' : 'does not display'} the branch name`, () => {
+//         expect(findBranchName().exists()).toBe(displayBranchName);
+//       });
+// 
+//       if (canPushCode) {
+//         describe('when changing the branch name', () => {
+//           it('displays the MR toggle', async () => {
+//             // setData usage is discouraged. See https://gitlab.com/groups/gitlab-org/-/epics/7330 for details
+//             // eslint-disable-next-line no-restricted-syntax
+//             wrapper.setData({ target: 'Not main' });
+// 
+//             await nextTick();
+// 
+//             expect(findMrToggle().exists()).toBe(true);
+//           });
+//         });
+//       }
+// 
+//       describe('completed form', () => {
+//         beforeEach(() => {
+//           // setData usage is discouraged. See https://gitlab.com/groups/gitlab-org/-/epics/7330 for details
+//           // eslint-disable-next-line no-restricted-syntax
+//           wrapper.setData({
+//             file: { type: 'jpg' },
+//             filePreviewURL: 'http://file.com?format=jpg',
+//           });
+//         });
+// 
+//         it('enables the upload button when the form is completed', () => {
+//           expect(actionButtonDisabledState()).toBe(false);
+//         });
+// 
+//         describe('form submission', () => {
+//           beforeEach(() => {
+//             mock = new MockAdapter(axios);
+// 
+//             findModal().vm.$emit('primary', mockEvent);
+//           });
+// 
+//           afterEach(() => {
+//             mock.restore();
+//           });
+// 
+//           it('disables the upload button', () => {
+//             expect(actionButtonDisabledState()).toBe(true);
+//           });
+// 
+//           it('sets the upload button to loading', () => {
+//             expect(actionButtonLoadingState()).toBe(true);
+//           });
+//         });
+// 
+//         describe('successful response', () => {
+//           beforeEach(async () => {
+//             mock = new MockAdapter(axios);
+//             mock.onPost(initialProps.path).reply(httpStatusCodes.OK, { filePath: 'blah' });
+// 
+//             findModal().vm.$emit('primary', mockEvent);
+// 
+//             await waitForPromises();
+//           });
+// 
+//           it('redirects to the uploaded file', () => {
+//             expect(visitUrl).toHaveBeenCalled();
+//           });
+// 
+//           afterEach(() => {
+//             mock.restore();
+//           });
+//         });
+// 
+//         describe('error response', () => {
+//           beforeEach(async () => {
+//             mock = new MockAdapter(axios);
+//             mock.onPost(initialProps.path).timeout();
+// 
+//             findModal().vm.$emit('primary', mockEvent);
+// 
+//             await waitForPromises();
+//           });
+// 
+//           it('creates a flash error', () => {
+//             expect(createFlash).toHaveBeenCalledWith({
+//               message: 'Error uploading file. Please try again.',
+//             });
+//           });
+// 
+//           afterEach(() => {
+//             mock.restore();
+//           });
+//         });
+//       });
+//     },
+//   );
+// 
+//   describe('blob file submission type', () => {
+//     const submitForm = async () => {
+//       wrapper.vm.uploadFile = jest.fn();
+//       wrapper.vm.replaceFile = jest.fn();
+//       wrapper.vm.submitForm();
+//       await nextTick();
+//     };
+// 
+//     const submitRequest = async () => {
+//       mock = new MockAdapter(axios);
+//       findModal().vm.$emit('primary', mockEvent);
+//       await waitForPromises();
+//     };
+// 
+//     describe('upload blob file', () => {
+//       beforeEach(() => {
+//         createComponent();
+//       });
+// 
+//       it('displays the default "Upload new file" modal title  ', () => {
+//         expect(findModal().props('title')).toBe('Upload new file');
+//       });
+// 
+//       it('display the defaul primary button text', () => {
+//         expect(findModal().props('actionPrimary').text).toBe('Upload file');
+//       });
+// 
+//       it('calls the default uploadFile when the form submit', async () => {
+//         await submitForm();
+// 
+//         expect(wrapper.vm.uploadFile).toHaveBeenCalled();
+//         expect(wrapper.vm.replaceFile).not.toHaveBeenCalled();
+//       });
+// 
+//       it('makes a POST request', async () => {
+//         await submitRequest();
+// 
+//         expect(mock.history.put).toHaveLength(0);
+//         expect(mock.history.post).toHaveLength(1);
+//       });
+//     });
+// 
+//     describe('replace blob file', () => {
+//       const modalTitle = 'Replace foo.js';
+//       const replacePath = 'replace-path';
+//       const primaryBtnText = 'Replace file';
+// 
+//       beforeEach(() => {
+//         createComponent({
+//           modalTitle,
+//           replacePath,
+//           primaryBtnText,
+//         });
+//       });
+// 
+//       it('displays the passed modal title', () => {
+//         expect(findModal().props('title')).toBe(modalTitle);
+//       });
+// 
+//       it('display the passed primary button text', () => {
+//         expect(findModal().props('actionPrimary').text).toBe(primaryBtnText);
+//       });
+// 
+//       it('calls the replaceFile when the form submit', async () => {
+//         await submitForm();
+// 
+//         expect(wrapper.vm.replaceFile).toHaveBeenCalled();
+//         expect(wrapper.vm.uploadFile).not.toHaveBeenCalled();
+//       });
+// 
+//       it('makes a PUT request', async () => {
+//         await submitRequest();
+// 
+//         expect(mock.history.put).toHaveLength(1);
+//         expect(mock.history.post).toHaveLength(0);
+//         expect(mock.history.put[0].url).toBe(replacePath);
+//       });
+//     });
+//   });
+// });
+// ===== 与现有产品文案和多文件上传行为一致的测试 =====
 import { GlModal, GlFormInput, GlFormTextarea, GlToggle, GlAlert } from '@gitlab/ui';
 import { shallowMount } from '@vue/test-utils';
 import axios from 'axios';
@@ -122,13 +404,11 @@ describe('UploadBlobModal', () => {
       }
 
       describe('completed form', () => {
-        beforeEach(() => {
-          // setData usage is discouraged. See https://gitlab.com/groups/gitlab-org/-/epics/7330 for details
-          // eslint-disable-next-line no-restricted-syntax
-          wrapper.setData({
-            file: { type: 'jpg' },
-            filePreviewURL: 'http://file.com?format=jpg',
-          });
+        beforeEach(async () => {
+          // Exercise the actual multi-file dropzone interface instead of removed single-file state.
+          const file = new File(['example'], 'example.jpg', { type: 'image/jpeg' });
+          findUploadDropzone().vm.$emit('change', [file]);
+          await nextTick();
         });
 
         it('enables the upload button when the form is completed', () => {
@@ -138,7 +418,7 @@ describe('UploadBlobModal', () => {
         describe('form submission', () => {
           beforeEach(() => {
             mock = new MockAdapter(axios);
-
+            mock.onPost('/new_upload').reply(() => new Promise(() => {}));
             findModal().vm.$emit('primary', mockEvent);
           });
 
@@ -158,7 +438,7 @@ describe('UploadBlobModal', () => {
         describe('successful response', () => {
           beforeEach(async () => {
             mock = new MockAdapter(axios);
-            mock.onPost(initialProps.path).reply(httpStatusCodes.OK, { filePath: 'blah' });
+            mock.onPost('/new_upload').reply(httpStatusCodes.OK, { filePath: 'blah' });
 
             findModal().vm.$emit('primary', mockEvent);
 
@@ -177,7 +457,7 @@ describe('UploadBlobModal', () => {
         describe('error response', () => {
           beforeEach(async () => {
             mock = new MockAdapter(axios);
-            mock.onPost(initialProps.path).timeout();
+            mock.onPost('/new_upload').timeout();
 
             findModal().vm.$emit('primary', mockEvent);
 

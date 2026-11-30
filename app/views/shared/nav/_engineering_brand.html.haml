@@ -1,13 +1,15 @@
 -# Original presentation retained for issue document v1.
 -# -# 03 brand area: link to the existing workspace.
--# = link_to root_path, class: 'engineering-brand', title: '无人机仿真开发分布式管理平台', aria: { label: '翼研 · 无人机仿真开发分布式管理平台' } do
+-# = link_to dashboard_projects_path(engineering_view: 'home'), class: 'engineering-brand', title: '无人机仿真开发分布式管理平台', aria: { label: '翼研 · 无人机仿真开发分布式管理平台' } do
 -#   %span.engineering-brand-mark{ 'aria-hidden': true } ✧
 -#   %span.engineering-brand-copy
 -#     %strong 翼研
 -#     %small 无人机工程协同平台
 
-= link_to root_path, class: 'engineering-brand', title: '无人机工程协同平台', aria: { label: '无人机工程协同平台' } do
-  %span.engineering-brand-mark{ 'aria-hidden': true } ✧
+= link_to dashboard_projects_path(engineering_view: 'home'), class: 'engineering-brand', title: '无人机工程协同平台', aria: { label: '无人机工程协同平台' } do
+  %span.engineering-brand-mark{ 'aria-hidden': true }
+    %svg{ viewBox: '0 0 24 24', fill: 'none', xmlns: 'http://www.w3.org/2000/svg', 'stroke-width': '1.7', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', focusable: 'false' }
+      %path{ d: 'M12 3 2.5 8 12 13 21.5 8 12 3Z M2.5 12 12 17 21.5 12 M2.5 16 12 21 21.5 16' }
   %span.engineering-brand-copy
     %strong.engineering-platform-name
       %span 无人机工程

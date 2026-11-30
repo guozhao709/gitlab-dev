@@ -39,7 +39,7 @@ export default {
 };
 </script>
 <template>
-  <div class="nav-controls">
+  <div class="nav-controls gz-cicd-actions">
     <gl-button
       v-if="resetCachePath"
       :loading="isResetCacheButtonLoading"

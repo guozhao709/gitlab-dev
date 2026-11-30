@@ -1,12 +1,15 @@
 - form = local_assigns.fetch(:form)
 
-%hr
-.row
-  .col-lg-4.profile-settings-sidebar
+-# %hr
+-# .row
+.ui3-setting-section
+  -# .col-lg-4.profile-settings-sidebar
+  .ui3-setting-heading
     %h4.gl-mt-0
       = _('System header and footer')
 
-  .col-lg-8
+  -# .col-lg-8
+  .ui3-setting-fields
     .form-group
       = form.label :header_message, _('Header message'), class: 'col-form-label label-bold'
       = form.text_area :header_message, placeholder: _('State your message to activate'), class: "form-control gl-form-input js-autosize"
