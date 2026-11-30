@@ -1,48 +1,110 @@
--# Original presentation retained for issue document v1.
--# - page_title _("Groups")
--#
--# .top-area
--#   .gl-mt-3.gl-mb-3
--#     = form_tag admin_groups_path, method: :get, class: 'js-search-form' do |f|
--#       = hidden_field_tag :sort, @sort
--#       .search-holder
--#         .search-field-holder
--#           = search_field_tag :name, params[:name].presence, class: "form-control search-text-input js-search-input", autofocus: true, spellcheck: false, placeholder: 'Search by name', data: { qa_selector: 'group_search_field' }
--#           = sprite_icon('search', css_class: 'search-icon')
--#         = render "shared/groups/dropdown", options_hash: admin_groups_sort_options_hash
--#         = link_to new_admin_group_path, class: "gl-button btn btn-confirm" do
--#           = _('New group')
--# %ul.content-list
--#   = render @groups
--#
--# = paginate @groups, theme: "gitlab"
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-admin'].compact.join(' ')
+-# Apply Chinese only when rendering this desktop template.
+- content_for :engineering_chinese_ui, "true"
+- Gitlab::I18n.with_locale('zh_CN') do
+  - @hide_search_settings = true
+  - @hide_breadcrumbs = true
+  -# ===== 本轮修改前的原实现（按用户要求就地注释保留） =====
+  -# -# Original presentation retained for issue document v1.
+  -# -# - page_title _("Groups")
+  -# -#
+  -# -# .top-area
+  -# -#   .gl-mt-3.gl-mb-3
+  -# -#     = form_tag admin_groups_path, method: :get, class: 'js-search-form' do |f|
+  -# -#       = hidden_field_tag :sort, @sort
+  -# -#       .search-holder
+  -# -#         .search-field-holder
+  -# -#           = search_field_tag :name, params[:name].presence, class: "form-control search-text-input js-search-input", autofocus: true, spellcheck: false, placeholder: 'Search by name', data: { qa_selector: 'group_search_field' }
+  -# -#           = sprite_icon('search', css_class: 'search-icon')
+  -# -#         = render "shared/groups/dropdown", options_hash: admin_groups_sort_options_hash
+  -# -#         = link_to new_admin_group_path, class: "gl-button btn btn-confirm" do
+  -# -#           = _('New group')
+  -# -# %ul.content-list
+  -# -#   = render @groups
+  -# -#
+  -# -# = paginate @groups, theme: "gitlab"
+  -# 
+  -# - page_title _('Groups')
+  -# = render 'admin/engineering_heading', title: '群组管理', description: '查看群组归属、成员、存储和原有管理操作。', action_path: new_admin_group_path, action_label: _('New group')
+  -# 
+  -# .engineering-admin-toolbar
+  -#   = form_tag admin_groups_path, method: :get, class: 'js-search-form' do |f|
+  -#     = hidden_field_tag :sort, @sort
+  -#     .search-holder
+  -#       .search-field-holder
+  -#         = search_field_tag :name, params[:name].presence, class: 'form-control search-text-input js-search-input', autofocus: true, spellcheck: false, placeholder: '按群组名称搜索…', data: { qa_selector: 'group_search_field' }
+  -#         = sprite_icon('search', css_class: 'search-icon')
+  -#       = render 'shared/groups/dropdown', options_hash: admin_groups_sort_options_hash
+  -#       = link_to _('New group'), new_admin_group_path, class: 'btn gl-button btn-confirm engineering-toolbar-action'
+  -# 
+  -# .engineering-admin-table-wrap
+  -#   %table.engineering-admin-table
+  -#     %thead
+  -#       %tr
+  -#         %th{ scope: 'col' } 群组
+  -#         %th{ scope: 'col' } 项目 / 成员
+  -#         %th{ scope: 'col' } 可见性
+  -#         %th{ scope: 'col' } 存储
+  -#         %th{ scope: 'col' } 更新时间
+  -#         %th.engineering-admin-actions{ scope: 'col' } 操作
+  -#     %tbody
+  -#       = render partial: 'engineering_group_row', collection: @groups, as: :group
+  -#       - if @groups.empty?
+  -#         %tr
+  -#           %td.engineering-admin-empty{ colspan: 6 }= _('No groups found')
+  -# = paginate @groups, theme: 'gitlab'
+  -# ===== 新前端实现 =====
+  .ui3-page.gz5-workspace.ui3-page-list{ data: { ui3_screen: 'admin-groups' } }
+    .ui3-page-header
+      %div
+        %h1 群组管理
+    .ui3-native-body
+      -# Original presentation retained for issue document v1.
+      -# - page_title _("Groups")
+      -#
+      -# .top-area
+      -#   .gl-mt-3.gl-mb-3
+      -#     = form_tag admin_groups_path, method: :get, class: 'js-search-form' do |f|
+      -#       = hidden_field_tag :sort, @sort
+      -#       .search-holder
+      -#         .search-field-holder
+      -#           = search_field_tag :name, params[:name].presence, class: "form-control search-text-input js-search-input", autofocus: true, spellcheck: false, placeholder: 'Search by name', data: { qa_selector: 'group_search_field' }
+      -#           = sprite_icon('search', css_class: 'search-icon')
+      -#         = render "shared/groups/dropdown", options_hash: admin_groups_sort_options_hash
+      -#         = link_to new_admin_group_path, class: "gl-button btn btn-confirm" do
+      -#           = _('New group')
+      -# %ul.content-list
+      -#   = render @groups
+      -#
+      -# = paginate @groups, theme: "gitlab"
 
-- page_title _('Groups')
-= render 'admin/engineering_heading', title: '群组管理', description: '查看群组归属、成员、存储和原有管理操作。', action_path: new_admin_group_path, action_label: _('New group')
+      - page_title _('Groups')
+      = render 'admin/engineering_heading', title: '群组管理', description: '查看群组归属、成员、存储和原有管理操作。', action_path: new_admin_group_path, action_label: _('New group')
 
-.engineering-admin-toolbar
-  = form_tag admin_groups_path, method: :get, class: 'js-search-form' do |f|
-    = hidden_field_tag :sort, @sort
-    .search-holder
-      .search-field-holder
-        = search_field_tag :name, params[:name].presence, class: 'form-control search-text-input js-search-input', autofocus: true, spellcheck: false, placeholder: '按群组名称搜索…', data: { qa_selector: 'group_search_field' }
-        = sprite_icon('search', css_class: 'search-icon')
-      = render 'shared/groups/dropdown', options_hash: admin_groups_sort_options_hash
-      = link_to _('New group'), new_admin_group_path, class: 'btn gl-button btn-confirm engineering-toolbar-action'
+      .engineering-admin-toolbar
+        = form_tag admin_groups_path, method: :get, class: 'js-search-form' do |f|
+          = hidden_field_tag :sort, @sort
+          .search-holder
+            .search-field-holder
+              = search_field_tag :name, params[:name].presence, class: 'form-control search-text-input js-search-input', autofocus: true, spellcheck: false, placeholder: '按群组名称搜索…', data: { qa_selector: 'group_search_field' }
+              = sprite_icon('search', css_class: 'search-icon')
+            = render 'shared/groups/dropdown', options_hash: admin_groups_sort_options_hash
+            = link_to _('New group'), new_admin_group_path, class: 'btn gl-button btn-confirm engineering-toolbar-action'
 
-.engineering-admin-table-wrap
-  %table.engineering-admin-table
-    %thead
-      %tr
-        %th{ scope: 'col' } 群组
-        %th{ scope: 'col' } 项目 / 成员
-        %th{ scope: 'col' } 可见性
-        %th{ scope: 'col' } 存储
-        %th{ scope: 'col' } 更新时间
-        %th.engineering-admin-actions{ scope: 'col' } 操作
-    %tbody
-      = render partial: 'engineering_group_row', collection: @groups, as: :group
-      - if @groups.empty?
-        %tr
-          %td.engineering-admin-empty{ colspan: 6 }= _('No groups found')
-= paginate @groups, theme: 'gitlab'
+      .engineering-admin-table-wrap
+        %table.engineering-admin-table
+          %thead
+            %tr
+              %th{ scope: 'col' } 群组
+              %th{ scope: 'col' } 项目 / 成员
+              %th{ scope: 'col' } 可见性
+              %th{ scope: 'col' } 存储
+              %th{ scope: 'col' } 更新时间
+              %th.engineering-admin-actions{ scope: 'col' } 操作
+          %tbody
+            = render partial: 'engineering_group_row', collection: @groups, as: :group
+            - if @groups.empty?
+              %tr
+                %td.engineering-admin-empty{ colspan: 6 }= _('No groups found')
+      = paginate @groups, theme: 'gitlab'

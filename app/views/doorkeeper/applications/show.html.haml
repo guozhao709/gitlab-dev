@@ -1,12 +1,35 @@
-- add_to_breadcrumbs _("Applications"), oauth_applications_path
-- breadcrumb_title @application.name
-- page_title @application.name, _("Applications")
-- @content_class = "limit-container-width" unless fluid_layout
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-personal gz5-settings'].compact.join(' ')
+- @hide_search_settings = true
+- @hide_breadcrumbs = true
+-# ===== 修改前原实现（就地注释保留） =====
+-# - add_to_breadcrumbs _("Applications"), oauth_applications_path
+-# - breadcrumb_title @application.name
+-# - page_title @application.name, _("Applications")
+-# - @content_class = "limit-container-width" unless fluid_layout
+-# 
+-# %h3.page-title
+-#   = _("Application: %{name}") % { name: @application.name }
+-# 
+-# = render 'shared/doorkeeper/applications/show',
+-#   edit_path: edit_oauth_application_path(@application),
+-#   delete_path: oauth_application_path(@application),
+-#   index_path: oauth_applications_path
+-# ===== 新实现 =====
+.ui3-page.gz5-workspace.ui3-page-detail
+  .ui3-page-header
+    %div
+      %h1 应用详情
+  .ui3-native-body
+    - add_to_breadcrumbs _("Applications"), oauth_applications_path
+    - breadcrumb_title @application.name
+    - page_title @application.name, _("Applications")
+    - @content_class = "limit-container-width" unless fluid_layout
 
-%h3.page-title
-  = _("Application: %{name}") % { name: @application.name }
+    %h3.page-title
+      = _("Application: %{name}") % { name: @application.name }
 
-= render 'shared/doorkeeper/applications/show',
-  edit_path: edit_oauth_application_path(@application),
-  delete_path: oauth_application_path(@application),
-  index_path: oauth_applications_path
+    = render 'shared/doorkeeper/applications/show',
+      edit_path: edit_oauth_application_path(@application),
+      delete_path: oauth_application_path(@application),
+      index_path: oauth_applications_path

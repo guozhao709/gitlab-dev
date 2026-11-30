@@ -1,8 +1,30 @@
-- add_page_specific_style 'page_bundles/ci_status'
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-admin'].compact.join(' ')
+-# Apply Chinese only when rendering this desktop template.
+- content_for :engineering_chinese_ui, "true"
+- Gitlab::I18n.with_locale('zh_CN') do
+  - @hide_search_settings = true
+  - @hide_breadcrumbs = true
+  -# ===== 本轮修改前的原实现（按用户要求就地注释保留） =====
+  -# - add_page_specific_style 'page_bundles/ci_status'
+  -# 
+  -# - title = "##{@runner.id} (#{@runner.short_sha})"
+  -# - breadcrumb_title title
+  -# - page_title title
+  -# - add_to_breadcrumbs _('Runners'), admin_runners_path
+  -# 
+  -# #js-admin-runner-show{ data: {runner_id: @runner.id, runners_path: admin_runners_path} }
+  -# ===== 新前端实现 =====
+  .ui3-page.gz5-workspace.ui3-page-detail{ data: { ui3_screen: 'admin-runner-detail' } }
+    .ui3-page-header
+      %div
+        %h1 实例 Runner 详情
+    .ui3-native-body
+      - add_page_specific_style 'page_bundles/ci_status'
 
-- title = "##{@runner.id} (#{@runner.short_sha})"
-- breadcrumb_title title
-- page_title title
-- add_to_breadcrumbs _('Runners'), admin_runners_path
+      - title = "##{@runner.id} (#{@runner.short_sha})"
+      - breadcrumb_title title
+      - page_title title
+      - add_to_breadcrumbs _('Runners'), admin_runners_path
 
-#js-admin-runner-show{ data: {runner_id: @runner.id, runners_path: admin_runners_path} }
+      #js-admin-runner-show{ data: {runner_id: @runner.id, runners_path: admin_runners_path} }

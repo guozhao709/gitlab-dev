@@ -4,23 +4,26 @@
 
 - body_classes << 'engineering-layout'
 
-!!! 5
-%html{ lang: I18n.locale, class: page_classes }
-  = render "layouts/head"
-  %body{ class: body_classes, data: body_data }
-    = render "layouts/init_auto_complete" if @gfm_form
-    = render "layouts/init_client_detection_flags"
-    -# 原诊断条直接输出保留：= render 'peek/bar'
-    - if performance_bar_enabled?
-      %details.engineering-diagnostics
-        %summary 性能诊断
-        = render 'peek/bar'
-    = header_message
-    = render partial: "layouts/header/default", locals: { project: @project, group: @group }
-    = render 'layouts/page', sidebar: sidebar, nav: nav
-    = footer_message
+-# Existing preference remains the default for pages without a Chinese desktop template.
+- chrome_locale = content_for?(:engineering_chinese_ui) ? 'zh_CN' : I18n.locale.to_s
+- Gitlab::I18n.with_locale(chrome_locale) do
+  !!! 5
+  %html{ lang: I18n.locale, class: page_classes }
+    = render "layouts/head"
+    %body{ class: body_classes, data: body_data }
+      = render "layouts/init_auto_complete" if @gfm_form
+      = render "layouts/init_client_detection_flags"
+      -# 原诊断条直接输出保留：= render 'peek/bar'
+      - if performance_bar_enabled?
+        %details.engineering-diagnostics
+          %summary 性能诊断
+          = render 'peek/bar'
+      = header_message
+      = render partial: "layouts/header/default", locals: { project: @project, group: @group }
+      = render 'layouts/page', sidebar: sidebar, nav: nav
+      = footer_message
 
-    = render 'layouts/img_loader'
+      = render 'layouts/img_loader'
 
-    = render 'layouts/published_experiments'
-    = yield :scripts_body
+      = render 'layouts/published_experiments'
+      = yield :scripts_body

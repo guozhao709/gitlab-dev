@@ -1,3 +1,5 @@
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-project'].compact.join(' ')
 - page_title "#{@merge_request.title} (#{@merge_request.to_reference}", _("Merge requests")
 
 - err_fork_project_removed = s_("MergeRequest|Can't show this merge request because the fork project was deleted.")

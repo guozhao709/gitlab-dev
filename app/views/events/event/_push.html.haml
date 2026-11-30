@@ -7,7 +7,10 @@
 .event-title.d-flex.flex-wrap
   = inline_event_icon(event)
   - many_refs = event.ref_count.to_i > 1
-  %span.event-type.d-inline-block.gl-mr-2.pushed= many_refs ? "#{event.action_name} #{event.ref_count} #{event.ref_type.pluralize}" : "#{event.action_name} #{event.ref_type}"
+  -# %span.event-type.d-inline-block.gl-mr-2.pushed= many_refs ? "#{event.action_name} #{event.ref_count} #{event.ref_type.pluralize}" : "#{event.action_name} #{event.ref_type}"
+  - actions = { 'pushed to' => '推送到', 'pushed new' => '推送了新', 'deleted' => '删除了' }
+  - ref_label = { 'branch' => '分支', 'tag' => '标签' }.fetch(event.ref_type.to_s, event.ref_type)
+  %span.event-type.d-inline-block.gl-mr-2.pushed= "#{actions.fetch(event.action_name, event.action_name)}#{many_refs ? " #{event.ref_count} 个 " : ''}#{ref_label}"
   - unless many_refs
     %span.gl-mr-2.text-truncate
       - commits_link = project_commits_path(project, event.ref_name)

@@ -137,15 +137,17 @@ body.engineering-layout:not(.gl-dark) {
     background: var(--engineering-surface) !important;
   }
 
-  @media (max-width: 767.98px) {
-    .engineering-runner-search {
-      min-width: 0;
-      flex-basis: 100%;
-    }
+// 用户要求仅桌面端；以下自定义移动端适配注释保留。
+//   @media (max-width: 767.98px) {
+//     .engineering-runner-search {
+//       min-width: 0;
+//       flex-basis: 100%;
+//     }
+// 
+//     #content-body > .top-area .nav-controls {
+//       margin-left: 0;
+//       width: 100%;
+//     }
+//   }
 
-    #content-body > .top-area .nav-controls {
-      margin-left: 0;
-      width: 100%;
-    }
-  }
 }

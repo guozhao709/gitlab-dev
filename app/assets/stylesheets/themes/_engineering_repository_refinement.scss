@@ -426,43 +426,45 @@ body.engineering-layout:not(.gl-dark) {
     }
   }
 
-  @media (max-width: 767.98px) {
-    .engineering-repository-title-line h1,
-    .engineering-page-intro h1 {
-      font-size: 24px;
-    }
+// 用户要求仅桌面端；以下自定义移动端适配注释保留。
+//   @media (max-width: 767.98px) {
+//     .engineering-repository-title-line h1,
+//     .engineering-page-intro h1 {
+//       font-size: 24px;
+//     }
+// 
+//     .engineering-repository-identity {
+//       gap: 12px;
+//     }
+// 
+//     .engineering-repository-avatar .avatar {
+//       width: 48px;
+//       height: 48px;
+//       font-size: 24px;
+//       line-height: 48px;
+//     }
+// 
+//     .engineering-repository-metadata {
+//       gap: 8px;
+//     }
+// 
+//     .engineering-repository-main .tree-holder > .nav-block {
+//       flex-wrap: wrap;
+//     }
+// 
+//     .engineering-repository-main .tree-controls {
+//       flex-shrink: 1;
+//     }
+// 
+//     .engineering-repository-summary {
+//       grid-template-columns: minmax(0, 1fr);
+//       gap: 0;
+//     }
+// 
+//     .engineering-issuable-surface,
+//     .engineering-list-surface {
+//       padding: 14px;
+//     }
+//   }
 
-    .engineering-repository-identity {
-      gap: 12px;
-    }
-
-    .engineering-repository-avatar .avatar {
-      width: 48px;
-      height: 48px;
-      font-size: 24px;
-      line-height: 48px;
-    }
-
-    .engineering-repository-metadata {
-      gap: 8px;
-    }
-
-    .engineering-repository-main .tree-holder > .nav-block {
-      flex-wrap: wrap;
-    }
-
-    .engineering-repository-main .tree-controls {
-      flex-shrink: 1;
-    }
-
-    .engineering-repository-summary {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0;
-    }
-
-    .engineering-issuable-surface,
-    .engineering-list-surface {
-      padding: 14px;
-    }
-  }
 }

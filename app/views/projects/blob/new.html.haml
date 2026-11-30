@@ -1,20 +1,54 @@
-- breadcrumb_title _("Repository")
-- page_title _("New File"), @path.presence, @ref
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-project'].compact.join(' ')
+-# Apply Chinese only when rendering this desktop template.
+- content_for :engineering_chinese_ui, "true"
+- Gitlab::I18n.with_locale('zh_CN') do
+  - @hide_search_settings = true
+  - @hide_breadcrumbs = true
+  -# ===== 修改前原实现（就地注释保留） =====
+  -# - breadcrumb_title _("Repository")
+  -# - page_title _("New File"), @path.presence, @ref
+  -# 
+  -# -# %h3.page-title.blob-new-page-title
+  -# %h3.page-title.gl-sr-only.blob-new-page-title
+  -#   = _('New file')
+  -# .file-editor
+  -#   = form_tag(project_create_blob_path(@project, @id), method: :post, class: 'js-edit-blob-form js-new-blob-form js-quick-submit js-requires-input', data: blob_editor_paths(@project)) do
+  -#     = render 'projects/blob/editor', ref: @ref
+  -#     = render 'shared/new_commit_form', placeholder: "Add new file"
+  -# 
+  -#     = hidden_field_tag 'content', '', id: 'file-content'
+  -#     = render 'projects/commit_button', ref: @ref,
+  -#       cancel_path: project_tree_path(@project, @id)
+  -#     - if should_suggest_gitlab_ci_yml?
+  -#       .js-suggest-gitlab-ci-yml-commit-changes{ data: { target: '#commit-changes',
+  -#         merge_request_path: params[:mr_path],
+  -#         track_label: 'suggest_commit_first_project_gitlab_ci_yml',
+  -#         dismiss_key: @project.id,
+  -#         human_access: human_access } }
+  -# ===== 新实现 =====
+  .ui3-page.gz5-workspace.ui3-page-workspace
+    .ui3-page-header
+      %div
+        %h1 新建文件
+    .ui3-native-body
+      - breadcrumb_title _("Repository")
+      - page_title _("New File"), @path.presence, @ref
 
--# %h3.page-title.blob-new-page-title
-%h3.page-title.gl-sr-only.blob-new-page-title
-  = _('New file')
-.file-editor
-  = form_tag(project_create_blob_path(@project, @id), method: :post, class: 'js-edit-blob-form js-new-blob-form js-quick-submit js-requires-input', data: blob_editor_paths(@project)) do
-    = render 'projects/blob/editor', ref: @ref
-    = render 'shared/new_commit_form', placeholder: "Add new file"
+      -# %h3.page-title.blob-new-page-title
+      %h3.page-title.gl-sr-only.blob-new-page-title
+        = _('New file')
+      .file-editor
+        = form_tag(project_create_blob_path(@project, @id), method: :post, class: 'js-edit-blob-form js-new-blob-form js-quick-submit js-requires-input', data: blob_editor_paths(@project)) do
+          = render 'projects/blob/editor', ref: @ref
+          = render 'shared/new_commit_form', placeholder: "Add new file"
 
-    = hidden_field_tag 'content', '', id: 'file-content'
-    = render 'projects/commit_button', ref: @ref,
-      cancel_path: project_tree_path(@project, @id)
-    - if should_suggest_gitlab_ci_yml?
-      .js-suggest-gitlab-ci-yml-commit-changes{ data: { target: '#commit-changes',
-        merge_request_path: params[:mr_path],
-        track_label: 'suggest_commit_first_project_gitlab_ci_yml',
-        dismiss_key: @project.id,
-        human_access: human_access } }
+          = hidden_field_tag 'content', '', id: 'file-content'
+          = render 'projects/commit_button', ref: @ref,
+            cancel_path: project_tree_path(@project, @id)
+          - if should_suggest_gitlab_ci_yml?
+            .js-suggest-gitlab-ci-yml-commit-changes{ data: { target: '#commit-changes',
+              merge_request_path: params[:mr_path],
+              track_label: 'suggest_commit_first_project_gitlab_ci_yml',
+              dismiss_key: @project.id,
+              human_access: human_access } }

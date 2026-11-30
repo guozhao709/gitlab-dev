@@ -1,36 +1,83 @@
-- breadcrumb_title s_('AccessTokens|Access Tokens')
-- page_title s_('AccessTokens|Personal Access Tokens')
-- type = _('personal access token')
-- type_plural = _('personal access tokens')
-- @content_class = 'limit-container-width' unless fluid_layout
-
-.row.gl-mt-3.js-search-settings-section
-  .col-lg-4.profile-settings-sidebar
-    %h4.gl-mt-0
-      = page_title
-    %p
-      = s_('AccessTokens|You can generate a personal access token for each application you use that needs access to the GitRepo API.')
-    %p
-      = s_('AccessTokens|You can also use personal access tokens to authenticate against Git over HTTP.')
-      = s_('AccessTokens|They are the only accepted password when you have Two-Factor Authentication (2FA) enabled.')
-
-  .col-lg-8
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-personal gz5-settings'].compact.join(' ')
+-# Apply Chinese only when rendering this desktop template.
+- content_for :engineering_chinese_ui, "true"
+- Gitlab::I18n.with_locale('zh_CN') do
+  - @hide_search_settings = true
+  - @hide_breadcrumbs = true
+  -# ===== 本轮修改前的原实现（按用户要求就地注释保留） =====
+  -# - breadcrumb_title s_('AccessTokens|Access Tokens')
+  -# - page_title s_('AccessTokens|Personal Access Tokens')
+  -# - type = _('personal access token')
+  -# - type_plural = _('personal access tokens')
+  -# - @content_class = 'limit-container-width' unless fluid_layout
+  -# 
+  -# .row.gl-mt-3.js-search-settings-section
+  -#   .col-lg-4.profile-settings-sidebar
+  -#     %h4.gl-mt-0
+  -#       = page_title
+  -#     %p
+  -#       = s_('AccessTokens|You can generate a personal access token for each application you use that needs access to the GitRepo API.')
+  -#     %p
+  -#       = s_('AccessTokens|You can also use personal access tokens to authenticate against Git over HTTP.')
+  -#       = s_('AccessTokens|They are the only accepted password when you have Two-Factor Authentication (2FA) enabled.')
+  -# 
+  -#   .col-lg-8
+  -#     - if @new_personal_access_token
+  -#       = render 'shared/access_tokens/created_container',
+  -#         type: type,
+  -#         new_token_value: @new_personal_access_token
+  -# 
+  -#     = render 'shared/access_tokens/form',
+  -#         type: type,
+  -#         path: profile_personal_access_tokens_path,
+  -#         token: @personal_access_token,
+  -#         scopes: @scopes,
+  -#         help_path: help_page_path('user/profile/personal_access_tokens.md', anchor: 'personal-access-token-scopes')
+  -# 
+  -#     = render 'shared/access_tokens/table',
+  -#         type: type,
+  -#         type_plural: type_plural,
+  -#         active_tokens: @active_personal_access_tokens,
+  -#         revoke_route_helper: ->(token) { revoke_profile_personal_access_token_path(token) }
+  -# 
+  -# #js-tokens-app{ data: { tokens_data: tokens_app_data } }
+  -# ===== 新前端实现 =====
+  - breadcrumb_title s_('AccessTokens|Access Tokens')
+  - page_title s_('AccessTokens|Personal Access Tokens')
+  - type = _('personal access token')
+  - type_plural = _('personal access tokens')
+  - @content_class = 'ui3-container'
+  .ui3-page.gz5-workspace.ui3-page-list
+    .ui3-page-header
+      %div
+        %h1 个人访问令牌
+        %p 查看令牌权限、到期时间与使用记录。
+      .ui3-page-actions
+        %button.btn.gl-button.btn-confirm{ type: 'button', data: { ui3_open: 'ui3-new-token' } }
+          = sprite_icon('plus', size: 16)
+          创建令牌
     - if @new_personal_access_token
-      = render 'shared/access_tokens/created_container',
-        type: type,
-        new_token_value: @new_personal_access_token
-
-    = render 'shared/access_tokens/form',
-        type: type,
-        path: profile_personal_access_tokens_path,
-        token: @personal_access_token,
-        scopes: @scopes,
-        help_path: help_page_path('user/profile/personal_access_tokens.md', anchor: 'personal-access-token-scopes')
-
-    = render 'shared/access_tokens/table',
-        type: type,
-        type_plural: type_plural,
-        active_tokens: @active_personal_access_tokens,
-        revoke_route_helper: ->(token) { revoke_profile_personal_access_token_path(token) }
-
-#js-tokens-app{ data: { tokens_data: tokens_app_data } }
+      = render 'shared/access_tokens/created_container', type: type, new_token_value: @new_personal_access_token
+    %section.ui3-token-list{ data: { ui3_list: true } }
+      .ui3-list-toolbar
+        .ui3-search
+          = sprite_icon('search', size: 16)
+          %input.form-control{ type: 'search', placeholder: '搜索令牌名称或作用域…', 'aria-label': '搜索令牌', data: { ui3_filter: true } }
+      = render 'shared/access_tokens/table',
+          type: type,
+          type_plural: type_plural,
+          active_tokens: @active_personal_access_tokens,
+          revoke_route_helper: ->(token) { revoke_profile_personal_access_token_path(token) }
+  %dialog.ui3-dialog#ui3-new-token
+    .ui3-dialog-header
+      %h2 创建个人访问令牌
+      %button.ui3-icon-button{ type: 'button', 'aria-label': '关闭', data: { ui3_close: true } } ×
+    .ui3-dialog-body
+      = render 'shared/access_tokens/form',
+          type: type,
+          path: profile_personal_access_tokens_path,
+          token: @personal_access_token,
+          scopes: @scopes,
+          help_path: help_page_path('user/profile/personal_access_tokens.md', anchor: 'personal-access-token-scopes')
+  #js-tokens-app{ data: { tokens_data: tokens_app_data } }

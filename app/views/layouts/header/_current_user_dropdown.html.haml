@@ -2,12 +2,14 @@
 
 %ul
   %li.current-user
-    - if current_user_menu?(:profile)
-      = link_to current_user, class: 'gl-line-height-20!', data: { user: current_user.username, testid: 'user-profile-link', qa_selector: 'user_profile_link' } do
-        = render 'layouts/header/current_user_dropdown_item'
-    - else
-      .gl-py-3.gl-px-4
-        = render 'layouts/header/current_user_dropdown_item'
+    -# - if current_user_menu?(:profile)
+    -#   = link_to current_user, class: 'gl-line-height-20!', data: { user: current_user.username, testid: 'user-profile-link', qa_selector: 'user_profile_link' } do
+    -#     = render 'layouts/header/current_user_dropdown_item'
+    -# - else
+    -#   .gl-py-3.gl-px-4
+    -#     = render 'layouts/header/current_user_dropdown_item'
+    .gl-py-3.gl-px-4
+      = render 'layouts/header/current_user_dropdown_item'
   %li.divider
   -# Preserve the original top-nav admin visibility; admin-mode checks remain on the destination.
   - if current_user.admin?
@@ -28,9 +30,9 @@
         = emoji_icon('rocket')
   - if current_user_menu?(:settings)
     %li
-      = link_to s_("CurrentUser|Edit profile"), profile_path, data: { qa_selector: 'edit_profile_link' }
+      = link_to '编辑个人资料', profile_path, data: { qa_selector: 'edit_profile_link' }
     %li
-      = link_to s_("CurrentUser|Preferences"), profile_preferences_path
+      = link_to '偏好设置', profile_preferences_path
   = render_if_exists 'layouts/header/buy_pipeline_minutes', project: @project, namespace: @group
 
   - if current_user_menu?(:help)

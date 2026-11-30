@@ -1,6 +1,7 @@
 <script>
 import { GlSafeHtmlDirective as SafeHtml, GlModal } from '@gitlab/ui';
 import { escape } from 'lodash';
+import { rememberAdminProjectDeletion } from '~/flash';
 import { __, s__, sprintf } from '~/locale';
 
 export default {
@@ -83,6 +84,7 @@ export default {
       if (!this.canSubmit) {
         return;
       }
+      rememberAdminProjectDeletion(this.deleteProjectUrl);
       this.$refs.form.submit();
       this.enteredProjectName = '';
     },

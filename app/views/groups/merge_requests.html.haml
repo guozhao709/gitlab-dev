@@ -1,22 +1,58 @@
-- @can_bulk_update = can?(current_user, :admin_merge_request, @group) && @group.licensed_feature_available?(:group_bulk_edit)
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-group'].compact.join(' ')
+-# Apply Chinese only when rendering this desktop template.
+- content_for :engineering_chinese_ui, "true"
+- Gitlab::I18n.with_locale('zh_CN') do
+  - @hide_search_settings = true
+  - @hide_breadcrumbs = true
+  -# ===== 本轮修改前的原实现（按用户要求就地注释保留） =====
+  -# - @can_bulk_update = can?(current_user, :admin_merge_request, @group) && @group.licensed_feature_available?(:group_bulk_edit)
+  -# 
+  -# - page_title _("Merge requests")
+  -# 
+  -# - if issuables_count_for_state(:merge_requests, :all) == 0
+  -#   = render 'shared/empty_states/merge_requests', project_select_button: true
+  -# - else
+  -#   .top-area
+  -#     = render 'shared/issuable/nav', type: :merge_requests
+  -#     - if current_user
+  -#       .nav-controls
+  -#         - if @can_bulk_update
+  -#           = render_if_exists 'shared/issuable/bulk_update_button', type: :merge_requests
+  -# 
+  -#         = render 'shared/new_project_item_select', path: 'merge_requests/new', label: _("merge request"), type: :merge_requests, with_feature_enabled: 'merge_requests', with_shared: false, include_projects_in_subgroups: true
+  -# 
+  -#   = render 'shared/issuable/search_bar', type: :merge_requests
+  -# 
+  -#   - if @can_bulk_update
+  -#     = render_if_exists 'shared/issuable/group_bulk_update_sidebar', group: @group, type: :merge_requests
+  -# 
+  -#   = render 'shared/merge_requests'
+  -# ===== 新前端实现 =====
+  .ui3-page.gz5-workspace.ui3-page-list{ data: { ui3_screen: 'group-mrs' } }
+    .ui3-page-header
+      %div
+        %h1 群组合并请求
+    .ui3-native-body
+      - @can_bulk_update = can?(current_user, :admin_merge_request, @group) && @group.licensed_feature_available?(:group_bulk_edit)
 
-- page_title _("Merge requests")
+      - page_title _("Merge requests")
 
-- if issuables_count_for_state(:merge_requests, :all) == 0
-  = render 'shared/empty_states/merge_requests', project_select_button: true
-- else
-  .top-area
-    = render 'shared/issuable/nav', type: :merge_requests
-    - if current_user
-      .nav-controls
+      - if issuables_count_for_state(:merge_requests, :all) == 0
+        = render 'shared/empty_states/merge_requests', project_select_button: true
+      - else
+        .top-area
+          = render 'shared/issuable/nav', type: :merge_requests
+          - if current_user
+            .nav-controls
+              - if @can_bulk_update
+                = render_if_exists 'shared/issuable/bulk_update_button', type: :merge_requests
+
+              = render 'shared/new_project_item_select', path: 'merge_requests/new', label: _("merge request"), type: :merge_requests, with_feature_enabled: 'merge_requests', with_shared: false, include_projects_in_subgroups: true
+
+        = render 'shared/issuable/search_bar', type: :merge_requests
+
         - if @can_bulk_update
-          = render_if_exists 'shared/issuable/bulk_update_button', type: :merge_requests
+          = render_if_exists 'shared/issuable/group_bulk_update_sidebar', group: @group, type: :merge_requests
 
-        = render 'shared/new_project_item_select', path: 'merge_requests/new', label: _("merge request"), type: :merge_requests, with_feature_enabled: 'merge_requests', with_shared: false, include_projects_in_subgroups: true
-
-  = render 'shared/issuable/search_bar', type: :merge_requests
-
-  - if @can_bulk_update
-    = render_if_exists 'shared/issuable/group_bulk_update_sidebar', group: @group, type: :merge_requests
-
-  = render 'shared/merge_requests'
+        = render 'shared/merge_requests'

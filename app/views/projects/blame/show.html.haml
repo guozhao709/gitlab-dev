@@ -1,63 +1,140 @@
-- page_title _("Blame"), @blob.path, @ref
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-project'].compact.join(' ')
+-# Apply Chinese only when rendering this desktop template.
+- content_for :engineering_chinese_ui, "true"
+- Gitlab::I18n.with_locale('zh_CN') do
+  - @hide_search_settings = true
+  - @hide_breadcrumbs = true
+  -# ===== 本轮修改前的原实现（按用户要求就地注释保留） =====
+  -# - page_title _("Blame"), @blob.path, @ref
+  -# 
+  -# #blob-content-holder.tree-holder
+  -#   = render "projects/blob/breadcrumb", blob: @blob, blame: true
+  -# 
+  -#   .file-holder
+  -#     = render "projects/blob/header", blob: @blob, blame: true
+  -# 
+  -#     .file-blame-legend
+  -#       %span.left-label Newer
+  -#       %span.legend-box.legend-box-0
+  -#       %span.legend-box.legend-box-1
+  -#       %span.legend-box.legend-box-2
+  -#       %span.legend-box.legend-box-3
+  -#       %span.legend-box.legend-box-4
+  -#       %span.legend-box.legend-box-5
+  -#       %span.legend-box.legend-box-6
+  -#       %span.legend-box.legend-box-7
+  -#       %span.legend-box.legend-box-8
+  -#       %span.legend-box.legend-box-9
+  -#       %span.right-label Older
+  -# 
+  -#     .table-responsive.file-content.blame.code{ class: user_color_scheme }
+  -#       %table
+  -#         - current_line = @blame.first_line
+  -#         - @blame.groups.each do |blame_group|
+  -#           - commit_data = @blame.commit_data(blame_group[:commit])
+  -#           - line_count = blame_group[:lines].count
+  -# 
+  -#           %tr{ style: intrinsic_row_css(line_count) }
+  -#             %td.blame-commit{ class: commit_data.age_map_class }
+  -#               .commit
+  -#                 = commit_data.author_avatar
+  -# 
+  -#                 .commit-row-title
+  -#                   %span.item-title.str-truncated-100
+  -#                     = commit_data.commit_link
+  -#                   %span
+  -#                     = commit_data.project_blame_link
+  -#                   &nbsp;
+  -# 
+  -#                 .light
+  -#                   = commit_data.commit_author_link
+  -#                   = _('committed')
+  -#                   #{commit_data.time_ago_tooltip}
+  -# 
+  -#             %td.line-numbers
+  -#               - (current_line...(current_line + line_count)).each do |i|
+  -#                 %a.diff-line-num.gl-justify-content-end{ href: "#L#{i}", id: "L#{i}", 'data-line-number' => i, class: "gl-display-flex!" }
+  -#                   .file-line-num
+  -#                     = i
+  -#                 \
+  -# 
+  -#             %td.lines.gl-w-full
+  -#               %pre.code.highlight
+  -#                 %code
+  -#                   - blame_group[:lines].each do |line|
+  -#                     #{line}
+  -# 
+  -#           - current_line += line_count
+  -# 
+  -#   - if blame_pagination
+  -#     = paginate(blame_pagination, theme: "gitlab")
+  -# ===== 新前端实现 =====
+  .ui3-page.gz5-workspace.ui3-page-workspace{ data: { ui3_screen: 'file-blame' } }
+    .ui3-page-header
+      %div
+        %h1 文件逐行追溯
+    .ui3-native-body
+      - page_title _("Blame"), @blob.path, @ref
 
-#blob-content-holder.tree-holder
-  = render "projects/blob/breadcrumb", blob: @blob, blame: true
+      #blob-content-holder.tree-holder
+        = render "projects/blob/breadcrumb", blob: @blob, blame: true
 
-  .file-holder
-    = render "projects/blob/header", blob: @blob, blame: true
+        .file-holder
+          = render "projects/blob/header", blob: @blob, blame: true
 
-    .file-blame-legend
-      %span.left-label Newer
-      %span.legend-box.legend-box-0
-      %span.legend-box.legend-box-1
-      %span.legend-box.legend-box-2
-      %span.legend-box.legend-box-3
-      %span.legend-box.legend-box-4
-      %span.legend-box.legend-box-5
-      %span.legend-box.legend-box-6
-      %span.legend-box.legend-box-7
-      %span.legend-box.legend-box-8
-      %span.legend-box.legend-box-9
-      %span.right-label Older
+          .file-blame-legend
+            %span.left-label Newer
+            %span.legend-box.legend-box-0
+            %span.legend-box.legend-box-1
+            %span.legend-box.legend-box-2
+            %span.legend-box.legend-box-3
+            %span.legend-box.legend-box-4
+            %span.legend-box.legend-box-5
+            %span.legend-box.legend-box-6
+            %span.legend-box.legend-box-7
+            %span.legend-box.legend-box-8
+            %span.legend-box.legend-box-9
+            %span.right-label Older
 
-    .table-responsive.file-content.blame.code{ class: user_color_scheme }
-      %table
-        - current_line = @blame.first_line
-        - @blame.groups.each do |blame_group|
-          - commit_data = @blame.commit_data(blame_group[:commit])
-          - line_count = blame_group[:lines].count
+          .table-responsive.file-content.blame.code{ class: user_color_scheme }
+            %table
+              - current_line = @blame.first_line
+              - @blame.groups.each do |blame_group|
+                - commit_data = @blame.commit_data(blame_group[:commit])
+                - line_count = blame_group[:lines].count
 
-          %tr{ style: intrinsic_row_css(line_count) }
-            %td.blame-commit{ class: commit_data.age_map_class }
-              .commit
-                = commit_data.author_avatar
+                %tr{ style: intrinsic_row_css(line_count) }
+                  %td.blame-commit{ class: commit_data.age_map_class }
+                    .commit
+                      = commit_data.author_avatar
 
-                .commit-row-title
-                  %span.item-title.str-truncated-100
-                    = commit_data.commit_link
-                  %span
-                    = commit_data.project_blame_link
-                  &nbsp;
+                      .commit-row-title
+                        %span.item-title.str-truncated-100
+                          = commit_data.commit_link
+                        %span
+                          = commit_data.project_blame_link
+                        &nbsp;
 
-                .light
-                  = commit_data.commit_author_link
-                  = _('committed')
-                  #{commit_data.time_ago_tooltip}
+                      .light
+                        = commit_data.commit_author_link
+                        = _('committed')
+                        #{commit_data.time_ago_tooltip}
 
-            %td.line-numbers
-              - (current_line...(current_line + line_count)).each do |i|
-                %a.diff-line-num.gl-justify-content-end{ href: "#L#{i}", id: "L#{i}", 'data-line-number' => i, class: "gl-display-flex!" }
-                  .file-line-num
-                    = i
-                \
+                  %td.line-numbers
+                    - (current_line...(current_line + line_count)).each do |i|
+                      %a.diff-line-num.gl-justify-content-end{ href: "#L#{i}", id: "L#{i}", 'data-line-number' => i, class: "gl-display-flex!" }
+                        .file-line-num
+                          = i
+                      \
 
-            %td.lines.gl-w-full
-              %pre.code.highlight
-                %code
-                  - blame_group[:lines].each do |line|
-                    #{line}
+                  %td.lines.gl-w-full
+                    %pre.code.highlight
+                      %code
+                        - blame_group[:lines].each do |line|
+                          #{line}
 
-          - current_line += line_count
+                - current_line += line_count
 
-  - if blame_pagination
-    = paginate(blame_pagination, theme: "gitlab")
+        - if blame_pagination
+          = paginate(blame_pagination, theme: "gitlab")

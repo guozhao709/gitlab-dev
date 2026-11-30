@@ -1,50 +1,163 @@
-- breadcrumb_title s_('AccessTokens|Access Tokens')
-- page_title _('Project Access Tokens')
-- type = _('project access token')
-- type_plural = _('project access tokens')
-- @content_class = 'limit-container-width' unless fluid_layout
-
-.row.gl-mt-3
-  .col-lg-4
-    %h4.gl-mt-0
-      = page_title
-    %p
-    - link_start = '<a href="%{url}" target="_blank" rel="noopener noreferrer">'.html_safe % { url: help_page_path('user/project/settings/project_access_tokens') }
-    - if current_user.can?(:create_resource_access_tokens, @project)
-      = _('Generate project access tokens scoped to this project for your applications that need access to the GitRepo API.')
-      %p
-        = _('You can also use project access tokens with Git to authenticate over HTTP(S). %{link_start}Learn more.%{link_end}').html_safe % { link_start: link_start, link_end: '</a>'.html_safe }
-    - else
-      = _('Project access token creation is disabled in this group. You can still use and manage existing tokens. %{link_start}Learn more.%{link_end}').html_safe % { link_start: link_start, link_end: '</a>'.html_safe }
-      %p
-      - root_group = @project.group.root_ancestor
-      - if current_user.can?(:admin_group, root_group)
-        - group_settings_link = edit_group_path(root_group)
-        - link_start = '<a href="%{url}" target="_blank" rel="noopener noreferrer">'.html_safe % { url: group_settings_link }
-        = _('You can enable project access token creation in %{link_start}group settings%{link_end}.').html_safe % { link_start: link_start, link_end: '</a>'.html_safe }
-
-  .col-lg-8
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-project gz5-settings'].compact.join(' ')
+-# ===== 修改前的原实现（就地注释） =====
+-# -# ===== 本轮修改前的原实现（按用户要求就地注释保留） =====
+-# -# - breadcrumb_title s_('AccessTokens|Access Tokens')
+-# -# - page_title _('Project Access Tokens')
+-# -# - type = _('project access token')
+-# -# - type_plural = _('project access tokens')
+-# -# - @content_class = 'limit-container-width' unless fluid_layout
+-# -# 
+-# -# .row.gl-mt-3
+-# -#   .col-lg-4
+-# -#     %h4.gl-mt-0
+-# -#       = page_title
+-# -#     %p
+-# -#     - link_start = '<a href="%{url}" target="_blank" rel="noopener noreferrer">'.html_safe % { url: help_page_path('user/project/settings/project_access_tokens') }
+-# -#     - if current_user.can?(:create_resource_access_tokens, @project)
+-# -#       = _('Generate project access tokens scoped to this project for your applications that need access to the GitRepo API.')
+-# -#       %p
+-# -#         = _('You can also use project access tokens with Git to authenticate over HTTP(S). %{link_start}Learn more.%{link_end}').html_safe % { link_start: link_start, link_end: '</a>'.html_safe }
+-# -#     - else
+-# -#       = _('Project access token creation is disabled in this group. You can still use and manage existing tokens. %{link_start}Learn more.%{link_end}').html_safe % { link_start: link_start, link_end: '</a>'.html_safe }
+-# -#       %p
+-# -#       - root_group = @project.group.root_ancestor
+-# -#       - if current_user.can?(:admin_group, root_group)
+-# -#         - group_settings_link = edit_group_path(root_group)
+-# -#         - link_start = '<a href="%{url}" target="_blank" rel="noopener noreferrer">'.html_safe % { url: group_settings_link }
+-# -#         = _('You can enable project access token creation in %{link_start}group settings%{link_end}.').html_safe % { link_start: link_start, link_end: '</a>'.html_safe }
+-# -# 
+-# -#   .col-lg-8
+-# -#     - if @new_resource_access_token
+-# -#       = render 'shared/access_tokens/created_container',
+-# -#           type: type,
+-# -#           new_token_value: @new_resource_access_token
+-# -# 
+-# -#     - if current_user.can?(:create_resource_access_tokens, @project)
+-# -#       = render 'shared/access_tokens/form',
+-# -#           type: type,
+-# -#           path: project_settings_access_tokens_path(@project),
+-# -#           resource: @project,
+-# -#           token: @resource_access_token,
+-# -#           scopes: @scopes,
+-# -#           access_levels: ProjectMember.access_level_roles,
+-# -#           default_access_level: Gitlab::Access::MAINTAINER,
+-# -#           prefix: :resource_access_token,
+-# -#           help_path: help_page_path('user/project/settings/project_access_tokens', anchor: 'scopes-for-a-project-access-token')
+-# -# 
+-# -#     = render 'shared/access_tokens/table',
+-# -#         active_tokens: @active_resource_access_tokens,
+-# -#         resource: @project,
+-# -#         type: type,
+-# -#         type_plural: type_plural,
+-# -#         revoke_route_helper: ->(token) { revoke_namespace_project_settings_access_token_path(id: token) },
+-# -#         no_active_tokens_message: _('This project has no active access tokens.')
+-# -# ===== 新前端实现 =====
+-# .ui3-page.ui3-page-list{ data: { ui3_screen: 'project-tokens' } }
+-#   .ui3-page-header
+-#     %div
+-#       %h1 项目访问令牌
+-#       %p 按原有权限查看记录，使用搜索、筛选与操作继续工作。
+-#   .ui3-native-body
+-#     - breadcrumb_title s_('AccessTokens|Access Tokens')
+-#     - page_title _('Project Access Tokens')
+-#     - type = _('project access token')
+-#     - type_plural = _('project access tokens')
+-#     - @content_class = 'limit-container-width' unless fluid_layout
+-# 
+-#     .row.gl-mt-3
+-#       .col-lg-4
+-#         %h4.gl-mt-0
+-#           = page_title
+-#         %p
+-#         - link_start = '<a href="%{url}" target="_blank" rel="noopener noreferrer">'.html_safe % { url: help_page_path('user/project/settings/project_access_tokens') }
+-#         - if current_user.can?(:create_resource_access_tokens, @project)
+-#           = _('Generate project access tokens scoped to this project for your applications that need access to the GitRepo API.')
+-#           %p
+-#             = _('You can also use project access tokens with Git to authenticate over HTTP(S). %{link_start}Learn more.%{link_end}').html_safe % { link_start: link_start, link_end: '</a>'.html_safe }
+-#         - else
+-#           = _('Project access token creation is disabled in this group. You can still use and manage existing tokens. %{link_start}Learn more.%{link_end}').html_safe % { link_start: link_start, link_end: '</a>'.html_safe }
+-#           %p
+-#           - root_group = @project.group.root_ancestor
+-#           - if current_user.can?(:admin_group, root_group)
+-#             - group_settings_link = edit_group_path(root_group)
+-#             - link_start = '<a href="%{url}" target="_blank" rel="noopener noreferrer">'.html_safe % { url: group_settings_link }
+-#             = _('You can enable project access token creation in %{link_start}group settings%{link_end}.').html_safe % { link_start: link_start, link_end: '</a>'.html_safe }
+-# 
+-#       .col-lg-8
+-#         - if @new_resource_access_token
+-#           = render 'shared/access_tokens/created_container',
+-#               type: type,
+-#               new_token_value: @new_resource_access_token
+-# 
+-#         - if current_user.can?(:create_resource_access_tokens, @project)
+-#           = render 'shared/access_tokens/form',
+-#               type: type,
+-#               path: project_settings_access_tokens_path(@project),
+-#               resource: @project,
+-#               token: @resource_access_token,
+-#               scopes: @scopes,
+-#               access_levels: ProjectMember.access_level_roles,
+-#               default_access_level: Gitlab::Access::MAINTAINER,
+-#               prefix: :resource_access_token,
+-#               help_path: help_page_path('user/project/settings/project_access_tokens', anchor: 'scopes-for-a-project-access-token')
+-# 
+-#         = render 'shared/access_tokens/table',
+-#             active_tokens: @active_resource_access_tokens,
+-#             resource: @project,
+-#             type: type,
+-#             type_plural: type_plural,
+-#             revoke_route_helper: ->(token) { revoke_namespace_project_settings_access_token_path(id: token) },
+-#             no_active_tokens_message: _('This project has no active access tokens.')
+-# ===== 新前端实现 =====
+-# Apply Chinese only when rendering this desktop template.
+- content_for :engineering_chinese_ui, "true"
+- Gitlab::I18n.with_locale('zh_CN') do
+  - @hide_search_settings = true
+  - @hide_breadcrumbs = true
+  - page_title _('项目访问令牌')
+  - type = _('project access token')
+  - type_plural = _('project access tokens')
+  - @content_class = 'ui3-container'
+  .ui3-page.gz5-workspace.ui3-page-list
+    .ui3-page-header
+      %div
+        %h1 项目访问令牌
+        %p 查看作用域、访问角色和到期时间。
+      .ui3-page-actions
+        - if current_user.can?(:create_resource_access_tokens, @project)
+          %button.btn.gl-button.btn-confirm{ type: 'button', data: { ui3_open: 'ui3-resource-token' } }
+            = sprite_icon('plus', size: 16)
+            创建令牌
     - if @new_resource_access_token
-      = render 'shared/access_tokens/created_container',
-          type: type,
-          new_token_value: @new_resource_access_token
-
-    - if current_user.can?(:create_resource_access_tokens, @project)
-      = render 'shared/access_tokens/form',
-          type: type,
-          path: project_settings_access_tokens_path(@project),
+      = render 'shared/access_tokens/created_container', type: type, new_token_value: @new_resource_access_token
+    %section{ data: { ui3_list: true } }
+      .ui3-list-toolbar
+        .ui3-search
+          = sprite_icon('search', size: 16)
+          %input.form-control{ type: 'search', placeholder: '搜索令牌名称或作用域…', 'aria-label': '搜索令牌', data: { ui3_filter: true } }
+      = render 'shared/access_tokens/table',
+          active_tokens: @active_resource_access_tokens,
           resource: @project,
-          token: @resource_access_token,
-          scopes: @scopes,
-          access_levels: ProjectMember.access_level_roles,
-          default_access_level: Gitlab::Access::MAINTAINER,
-          prefix: :resource_access_token,
-          help_path: help_page_path('user/project/settings/project_access_tokens', anchor: 'scopes-for-a-project-access-token')
-
-    = render 'shared/access_tokens/table',
-        active_tokens: @active_resource_access_tokens,
-        resource: @project,
-        type: type,
-        type_plural: type_plural,
-        revoke_route_helper: ->(token) { revoke_namespace_project_settings_access_token_path(id: token) },
-        no_active_tokens_message: _('This project has no active access tokens.')
+          type: type,
+          type_plural: type_plural,
+          revoke_route_helper: ->(token) { revoke_namespace_project_settings_access_token_path(id: token) },
+          no_active_tokens_message: _('This project has no active access tokens.')
+    - unless current_user.can?(:create_resource_access_tokens, @project)
+      %p.ui3-help 当前不允许创建令牌；已有令牌仍可查看和管理。
+  - if current_user.can?(:create_resource_access_tokens, @project)
+    %dialog.ui3-dialog#ui3-resource-token
+      .ui3-dialog-header
+        %h2 创建项目访问令牌
+        %button.ui3-icon-button{ type: 'button', 'aria-label': '关闭', data: { ui3_close: true } } ×
+      .ui3-dialog-body
+        = render 'shared/access_tokens/form',
+            type: type,
+            path: project_settings_access_tokens_path(@project),
+            resource: @project,
+            token: @resource_access_token,
+            scopes: @scopes,
+            access_levels: ProjectMember.access_level_roles,
+            default_access_level: Gitlab::Access::MAINTAINER,
+            prefix: :resource_access_token,
+            help_path: help_page_path('user/project/settings/project_access_tokens', anchor: 'scopes-for-a-project-access-token')

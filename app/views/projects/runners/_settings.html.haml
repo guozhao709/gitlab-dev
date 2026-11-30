@@ -1,8 +1,26 @@
-= render 'shared/runners/runner_description'
+- @hide_search_settings = true
+- @hide_breadcrumbs = true
+-# ===== 本轮修改前的原实现（按用户要求就地注释保留） =====
+-# = render 'shared/runners/runner_description'
+-# 
+-# .row
+-#   .col-sm-6
+-#     = render 'projects/runners/specific_runners'
+-#   .col-sm-6
+-#     = render 'projects/runners/shared_runners'
+-#     = render 'projects/runners/group_runners'
+-# ===== 新前端实现 =====
+.ui3-page.ui3-page-list
+  .ui3-page-header
+    %div
+      %h1 Runner
+      %p 查看可用执行器及当前项目的配置。
+  .ui3-native-body
+    = render 'shared/runners/runner_description'
 
-.row
-  .col-sm-6
-    = render 'projects/runners/specific_runners'
-  .col-sm-6
-    = render 'projects/runners/shared_runners'
-    = render 'projects/runners/group_runners'
+    .row
+      .col-sm-6
+        = render 'projects/runners/specific_runners'
+      .col-sm-6
+        = render 'projects/runners/shared_runners'
+        = render 'projects/runners/group_runners'

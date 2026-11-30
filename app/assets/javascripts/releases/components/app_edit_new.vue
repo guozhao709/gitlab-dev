@@ -193,13 +193,13 @@ export default {
       </gl-form-group>
       <gl-form-group v-if="!isExistingRelease">
         <gl-form-checkbox v-model="includeTagNotes">
-          {{ s__('Release|Include message from the annotated tag.') }}
+          {{ s__('Release|将附注标签的说明包含到发布说明中。') }}
 
           <template #help>
             <gl-sprintf
               :message="
                 s__(
-                  'Release|You can edit the content later by editing the release. %{linkStart}How do I edit a release?%{linkEnd}',
+                  'Release|你可以稍后通过编辑发布版本来修改这些内容。%{linkStart}如何编辑发布版本？%{linkEnd}',
                 )
               "
             >

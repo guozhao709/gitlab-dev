@@ -1,19 +1,52 @@
-- breadcrumb_title _("Repository Settings")
-- page_title _("Repository")
-- @content_class = "limit-container-width" unless fluid_layout
-- deploy_token_description = s_('DeployTokens|Deploy tokens allow access to packages, your repository, and registry images.')
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-project gz5-settings'].compact.join(' ')
+-# Apply Chinese only when rendering this desktop template.
+- content_for :engineering_chinese_ui, "true"
+- Gitlab::I18n.with_locale('zh_CN') do
+  - @hide_search_settings = true
+  - @hide_breadcrumbs = true
+  -# ===== 本轮修改前的原实现（按用户要求就地注释保留） =====
+  -# - breadcrumb_title _("Repository Settings")
+  -# - page_title _("Repository")
+  -# - @content_class = "limit-container-width" unless fluid_layout
+  -# - deploy_token_description = s_('DeployTokens|Deploy tokens allow access to packages, your repository, and registry images.')
+  -# 
+  -# = render "projects/default_branch/show"
+  -# = render_if_exists "projects/push_rules/index"
+  -# = render "projects/mirrors/mirror_repos"
+  -# 
+  -# -# Protected branches & tags use a lot of nested partials.
+  -# -# The shared parts of the views can be found in the `shared` directory.
+  -# -# Those are used throughout the actual views. These `shared` views are then
+  -# -# reused in EE.
+  -# = render "projects/settings/repository/protected_branches"
+  -# = render "shared/deploy_tokens/index", group_or_project: @project, description: deploy_token_description
+  -# = render @deploy_keys
+  -# = render "projects/cleanup/show"
+  -# 
+  -# -# = render_if_exists 'shared/promotions/promote_repository_features'
+  -# ===== 新前端实现 =====
+  .ui3-page.gz5-workspace.ui3-page-settings{ data: { ui3_screen: 'repository-settings' } }
+    .ui3-page-header
+      %div
+        %h1 仓库设置
+    .ui3-native-body
+      - breadcrumb_title _("Repository Settings")
+      - page_title _("Repository")
+      - @content_class = "limit-container-width" unless fluid_layout
+      - deploy_token_description = s_('DeployTokens|Deploy tokens allow access to packages, your repository, and registry images.')
 
-= render "projects/default_branch/show"
-= render_if_exists "projects/push_rules/index"
-= render "projects/mirrors/mirror_repos"
+      = render "projects/default_branch/show"
+      = render_if_exists "projects/push_rules/index"
+      = render "projects/mirrors/mirror_repos"
 
--# Protected branches & tags use a lot of nested partials.
--# The shared parts of the views can be found in the `shared` directory.
--# Those are used throughout the actual views. These `shared` views are then
--# reused in EE.
-= render "projects/settings/repository/protected_branches"
-= render "shared/deploy_tokens/index", group_or_project: @project, description: deploy_token_description
-= render @deploy_keys
-= render "projects/cleanup/show"
+      -# Protected branches & tags use a lot of nested partials.
+      -# The shared parts of the views can be found in the `shared` directory.
+      -# Those are used throughout the actual views. These `shared` views are then
+      -# reused in EE.
+      = render "projects/settings/repository/protected_branches"
+      = render "shared/deploy_tokens/index", group_or_project: @project, description: deploy_token_description
+      = render @deploy_keys
+      = render "projects/cleanup/show"
 
--# = render_if_exists 'shared/promotions/promote_repository_features'
+      -# = render_if_exists 'shared/promotions/promote_repository_features'

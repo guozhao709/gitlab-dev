@@ -90,6 +90,7 @@ export default {
       return this.list?.assignee?.username || '';
     },
     listTitle() {
+      if (this.listType === ListType.closed) return '已关闭';
       return this.list?.label?.description || this.list?.assignee?.name || this.list.title || '';
     },
     isIterationList() {

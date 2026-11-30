@@ -13,6 +13,11 @@ export default {
     GlIcon,
   },
   props: {
+    showUsername: {
+      type: Boolean,
+      required: false,
+      default: false,
+    },
     user: {
       type: Object,
       required: true,
@@ -48,9 +53,9 @@ export default {
       :size="$options.USER_AVATAR_SIZE"
       :src="user.avatarUrl"
       :label="user.name"
-      :sub-label="user.email"
+      :sub-label="showUsername ? `@${user.username}` : user.email"
       :label-link="adminUserHref"
-      :sub-label-link="adminUserMailto"
+      :sub-label-link="showUsername ? adminUserHref : adminUserMailto"
     >
       <template #meta>
         <div v-if="user.note" class="gl-text-gray-500 gl-p-1">

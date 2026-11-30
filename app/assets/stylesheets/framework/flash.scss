@@ -28,6 +28,12 @@ $notification-box-shadow-color: rgba(0, 0, 0, 0.25);
     margin: 0;
   }
 
+  button.close-icon-wrapper {
+    border: 0;
+    background: transparent;
+    color: inherit;
+  }
+
   .close-icon-wrapper {
     padding: ($gl-padding + $gl-padding-4) $gl-padding $gl-padding;
     position: absolute;

@@ -1,118 +1,250 @@
-- breadcrumb_title _("General")
-- page_title _("General")
-- @content_class = "limit-container-width" unless fluid_layout
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-admin gz5-settings'].compact.join(' ')
+-# Apply Chinese only when rendering this desktop template.
+- content_for :engineering_chinese_ui, "true"
+- Gitlab::I18n.with_locale('zh_CN') do
+  - @hide_search_settings = true
+  - @hide_breadcrumbs = true
+  -# ===== 本轮修改前的原实现（按用户要求就地注释保留） =====
+  -# - breadcrumb_title _("General")
+  -# - page_title _("General")
+  -# - @content_class = "limit-container-width" unless fluid_layout
+  -# 
+  -# %section.settings.as-visibility-access.no-animate#js-visibility-settings{ class: ('expanded' if expanded_by_default?) }
+  -#   .settings-header
+  -#     %h4
+  -#       = _('Visibility and access controls')
+  -#     %button.btn.gl-button.btn-default.js-settings-toggle{ type: 'button' }
+  -#       = expanded_by_default? ? _('Collapse') : _('Expand')
+  -#     %p
+  -#       = _('Set default and restrict visibility levels. Configure import sources and git access protocol.')
+  -#   .settings-content
+  -#     = render 'visibility_and_access'
+  -# 
+  -# %section.settings.as-account-limit.no-animate#js-account-settings{ class: ('expanded' if expanded_by_default?), data: { qa_selector: 'account_and_limit_settings_content' } }
+  -#   .settings-header
+  -#     %h4
+  -#       = _('Account and limit')
+  -#     %button.btn.gl-button.btn-default.js-settings-toggle{ type: 'button' }
+  -#       = expanded_by_default? ? _('Collapse') : _('Expand')
+  -#     %p
+  -#       = _('Set projects and maximum size limits, session duration, user options, and check feature availability for namespace plan.')
+  -#   .settings-content
+  -#     = render 'account_and_limit'
+  -# 
+  -# %section.settings.as-diff-limits.no-animate#js-merge-request-settings{ class: ('expanded' if expanded_by_default?) }
+  -#   .settings-header
+  -#     %h4
+  -#       = _('Diff limits')
+  -#     %button.btn.gl-button.btn-default.js-settings-toggle{ type: 'button' }
+  -#       = expanded_by_default? ? _('Collapse') : _('Expand')
+  -#     %p
+  -#       = _('Set size limits for displaying diffs in the browser.')
+  -#   .settings-content
+  -#     = render 'diff_limits'
+  -# 
+  -# %section.settings.as-signup.no-animate#js-signup-settings{ class: ('expanded' if expanded_by_default?), data: { qa_selector: 'sign_up_restrictions_settings_content' } }
+  -#   .settings-header
+  -#     %h4
+  -#       = _('Sign-up restrictions')
+  -#     %button.btn.gl-button.btn-default.js-settings-toggle{ type: 'button' }
+  -#       = expanded_by_default? ? _('Collapse') : _('Expand')
+  -#     %p
+  -#       = _('Configure the way a user creates a new account.')
+  -#   .settings-content
+  -#     = render 'signup'
+  -# 
+  -# %section.settings.as-signin.no-animate#js-signin-settings{ class: ('expanded' if expanded_by_default?) }
+  -#   .settings-header
+  -#     %h4
+  -#       = _('Sign-in restrictions')
+  -#     %button.btn.gl-button.btn-default.js-settings-toggle{ type: 'button' }
+  -#       = expanded_by_default? ? _('Collapse') : _('Expand')
+  -#     %p
+  -#       = _('Set sign-in restrictions for all users.')
+  -#       = link_to _('Learn more.'), help_page_path('user/admin_area/settings/sign_in_restrictions.md'), target: '_blank', rel: 'noopener noreferrer'
+  -#   .settings-content
+  -#     = render 'signin'
+  -# 
+  -# -# %section.settings.as-terms.no-animate#js-terms-settings{ class: ('expanded' if expanded_by_default?) }
+  -# -#   .settings-header
+  -# -#     %h4
+  -# -#       = _('Terms of Service and Privacy Policy')
+  -# -#     %button.btn.gl-button.btn-default.js-settings-toggle{ type: 'button' }
+  -# -#       = expanded_by_default? ? _('Collapse') : _('Expand')
+  -# -#     %p
+  -# -#       = _('Add a Terms of Service agreement and Privacy Policy for users of this GitRepo instance.')
+  -# -#       = link_to _('Learn more.'), help_page_path('user/admin_area/settings/terms.md'), target: '_blank', rel: 'noopener noreferrer'
+  -# -#   .settings-content
+  -# -#     = render 'terms'
+  -# 
+  -# -# = render 'admin/application_settings/external_authorization_service_form', expanded: expanded_by_default?
+  -# 
+  -# %section.settings.as-terminal.no-animate#js-terminal-settings{ class: ('expanded' if expanded_by_default?) }
+  -#   .settings-header
+  -#     %h4
+  -#       = _('Web terminal')
+  -#     %button.btn.gl-button.btn-default.js-settings-toggle{ type: 'button' }
+  -#       = expanded_by_default? ? _('Collapse') : _('Expand')
+  -#     %p
+  -#       = _('Set the maximum session time for a web terminal.')
+  -#       = link_to _('How do I use a web terminal?'), help_page_path('ci/environments/index.md', anchor: 'web-terminals-deprecated'), target: '_blank', rel: 'noopener noreferrer'
+  -#   .settings-content
+  -#     = render 'terminal'
+  -# 
+  -# %section.settings.no-animate#js-web-ide-settings{ class: ('expanded' if expanded_by_default?) }
+  -#   .settings-header
+  -#     %h4
+  -#       = _('Web IDE')
+  -#     %button.btn.gl-button.btn-default.js-settings-toggle{ type: 'button' }
+  -#       = expanded_by_default? ? _('Collapse') : _('Expand')
+  -#     %p
+  -#       = _('Manage Web IDE features.')
+  -#   .settings-content
+  -#     = gitlab_ui_form_for @application_setting, url: general_admin_application_settings_path(anchor: "js-web-ide-settings"), html: { class: 'fieldset-form', id: 'web-ide-settings' } do |f|
+  -#       = form_errors(@application_setting)
+  -# 
+  -#       %fieldset
+  -#         .form-group
+  -#           - link_start = '<a href="%{url}">'.html_safe % { url: help_page_path('user/project/web_ide/index', anchor: 'enable-live-preview') }
+  -#           = f.gitlab_ui_checkbox_component :web_ide_clientside_preview_enabled,
+  -#               s_('IDE|Live Preview'),
+  -#               help_text: s_('Preview JavaScript projects in the Web IDE with CodeSandbox Live Preview. %{link_start}Learn more.%{link_end} ').html_safe % { link_start: link_start, link_end: '</a>'.html_safe }
+  -#       = f.submit _('Save changes'), class: "gl-button btn btn-confirm"
+  -# 
+  -# = render_if_exists 'admin/application_settings/maintenance_mode_settings_form'
+  -# -# = render 'admin/application_settings/gitpod'
+  -# -# = render 'admin/application_settings/kroki'
+  -# -# = render 'admin/application_settings/mailgun'
+  -# -# = render 'admin/application_settings/plantuml'
+  -# -# = render 'admin/application_settings/sourcegraph'
+  -# -# = render_if_exists 'admin/application_settings/slack'
+  -# -# = render 'admin/application_settings/third_party_offers'
+  -# -# = render 'admin/application_settings/snowplow'
+  -# -# = render 'admin/application_settings/eks'
+  -# -# = render 'admin/application_settings/floc'
+  -# -# = render_if_exists 'admin/application_settings/add_license'
+  -# ===== 新前端实现 =====
+  .ui3-page.gz5-workspace.ui3-page-settings{ data: { ui3_screen: 'admin-settings' } }
+    .ui3-page-header
+      %div
+        %h1 实例设置
+    .ui3-native-body
+      - breadcrumb_title _("General")
+      - page_title _("General")
+      - @content_class = "limit-container-width" unless fluid_layout
 
-%section.settings.as-visibility-access.no-animate#js-visibility-settings{ class: ('expanded' if expanded_by_default?) }
-  .settings-header
-    %h4
-      = _('Visibility and access controls')
-    %button.btn.gl-button.btn-default.js-settings-toggle{ type: 'button' }
-      = expanded_by_default? ? _('Collapse') : _('Expand')
-    %p
-      = _('Set default and restrict visibility levels. Configure import sources and git access protocol.')
-  .settings-content
-    = render 'visibility_and_access'
+      %section.settings.as-visibility-access.no-animate#js-visibility-settings{ class: ('expanded' if expanded_by_default?) }
+        .settings-header
+          %h4
+            = _('Visibility and access controls')
+          %button.btn.gl-button.btn-default.js-settings-toggle{ type: 'button' }
+            = expanded_by_default? ? _('Collapse') : _('Expand')
+          %p
+            = _('Set default and restrict visibility levels. Configure import sources and git access protocol.')
+        .settings-content
+          = render 'visibility_and_access'
 
-%section.settings.as-account-limit.no-animate#js-account-settings{ class: ('expanded' if expanded_by_default?), data: { qa_selector: 'account_and_limit_settings_content' } }
-  .settings-header
-    %h4
-      = _('Account and limit')
-    %button.btn.gl-button.btn-default.js-settings-toggle{ type: 'button' }
-      = expanded_by_default? ? _('Collapse') : _('Expand')
-    %p
-      = _('Set projects and maximum size limits, session duration, user options, and check feature availability for namespace plan.')
-  .settings-content
-    = render 'account_and_limit'
+      %section.settings.as-account-limit.no-animate#js-account-settings{ class: ('expanded' if expanded_by_default?), data: { qa_selector: 'account_and_limit_settings_content' } }
+        .settings-header
+          %h4
+            = _('Account and limit')
+          %button.btn.gl-button.btn-default.js-settings-toggle{ type: 'button' }
+            = expanded_by_default? ? _('Collapse') : _('Expand')
+          %p
+            = _('Set projects and maximum size limits, session duration, user options, and check feature availability for namespace plan.')
+        .settings-content
+          = render 'account_and_limit'
 
-%section.settings.as-diff-limits.no-animate#js-merge-request-settings{ class: ('expanded' if expanded_by_default?) }
-  .settings-header
-    %h4
-      = _('Diff limits')
-    %button.btn.gl-button.btn-default.js-settings-toggle{ type: 'button' }
-      = expanded_by_default? ? _('Collapse') : _('Expand')
-    %p
-      = _('Set size limits for displaying diffs in the browser.')
-  .settings-content
-    = render 'diff_limits'
+      %section.settings.as-diff-limits.no-animate#js-merge-request-settings{ class: ('expanded' if expanded_by_default?) }
+        .settings-header
+          %h4
+            = _('Diff limits')
+          %button.btn.gl-button.btn-default.js-settings-toggle{ type: 'button' }
+            = expanded_by_default? ? _('Collapse') : _('Expand')
+          %p
+            = _('Set size limits for displaying diffs in the browser.')
+        .settings-content
+          = render 'diff_limits'
 
-%section.settings.as-signup.no-animate#js-signup-settings{ class: ('expanded' if expanded_by_default?), data: { qa_selector: 'sign_up_restrictions_settings_content' } }
-  .settings-header
-    %h4
-      = _('Sign-up restrictions')
-    %button.btn.gl-button.btn-default.js-settings-toggle{ type: 'button' }
-      = expanded_by_default? ? _('Collapse') : _('Expand')
-    %p
-      = _('Configure the way a user creates a new account.')
-  .settings-content
-    = render 'signup'
+      %section.settings.as-signup.no-animate#js-signup-settings{ class: ('expanded' if expanded_by_default?), data: { qa_selector: 'sign_up_restrictions_settings_content' } }
+        .settings-header
+          %h4
+            = _('Sign-up restrictions')
+          %button.btn.gl-button.btn-default.js-settings-toggle{ type: 'button' }
+            = expanded_by_default? ? _('Collapse') : _('Expand')
+          %p
+            = _('Configure the way a user creates a new account.')
+        .settings-content
+          = render 'signup'
 
-%section.settings.as-signin.no-animate#js-signin-settings{ class: ('expanded' if expanded_by_default?) }
-  .settings-header
-    %h4
-      = _('Sign-in restrictions')
-    %button.btn.gl-button.btn-default.js-settings-toggle{ type: 'button' }
-      = expanded_by_default? ? _('Collapse') : _('Expand')
-    %p
-      = _('Set sign-in restrictions for all users.')
-      = link_to _('Learn more.'), help_page_path('user/admin_area/settings/sign_in_restrictions.md'), target: '_blank', rel: 'noopener noreferrer'
-  .settings-content
-    = render 'signin'
+      %section.settings.as-signin.no-animate#js-signin-settings{ class: ('expanded' if expanded_by_default?) }
+        .settings-header
+          %h4
+            = _('Sign-in restrictions')
+          %button.btn.gl-button.btn-default.js-settings-toggle{ type: 'button' }
+            = expanded_by_default? ? _('Collapse') : _('Expand')
+          %p
+            = _('Set sign-in restrictions for all users.')
+            = link_to _('Learn more.'), help_page_path('user/admin_area/settings/sign_in_restrictions.md'), target: '_blank', rel: 'noopener noreferrer'
+        .settings-content
+          = render 'signin'
 
--# %section.settings.as-terms.no-animate#js-terms-settings{ class: ('expanded' if expanded_by_default?) }
--#   .settings-header
--#     %h4
--#       = _('Terms of Service and Privacy Policy')
--#     %button.btn.gl-button.btn-default.js-settings-toggle{ type: 'button' }
--#       = expanded_by_default? ? _('Collapse') : _('Expand')
--#     %p
--#       = _('Add a Terms of Service agreement and Privacy Policy for users of this GitRepo instance.')
--#       = link_to _('Learn more.'), help_page_path('user/admin_area/settings/terms.md'), target: '_blank', rel: 'noopener noreferrer'
--#   .settings-content
--#     = render 'terms'
+      -# %section.settings.as-terms.no-animate#js-terms-settings{ class: ('expanded' if expanded_by_default?) }
+      -#   .settings-header
+      -#     %h4
+      -#       = _('Terms of Service and Privacy Policy')
+      -#     %button.btn.gl-button.btn-default.js-settings-toggle{ type: 'button' }
+      -#       = expanded_by_default? ? _('Collapse') : _('Expand')
+      -#     %p
+      -#       = _('Add a Terms of Service agreement and Privacy Policy for users of this GitRepo instance.')
+      -#       = link_to _('Learn more.'), help_page_path('user/admin_area/settings/terms.md'), target: '_blank', rel: 'noopener noreferrer'
+      -#   .settings-content
+      -#     = render 'terms'
 
--# = render 'admin/application_settings/external_authorization_service_form', expanded: expanded_by_default?
+      -# = render 'admin/application_settings/external_authorization_service_form', expanded: expanded_by_default?
 
-%section.settings.as-terminal.no-animate#js-terminal-settings{ class: ('expanded' if expanded_by_default?) }
-  .settings-header
-    %h4
-      = _('Web terminal')
-    %button.btn.gl-button.btn-default.js-settings-toggle{ type: 'button' }
-      = expanded_by_default? ? _('Collapse') : _('Expand')
-    %p
-      = _('Set the maximum session time for a web terminal.')
-      = link_to _('How do I use a web terminal?'), help_page_path('ci/environments/index.md', anchor: 'web-terminals-deprecated'), target: '_blank', rel: 'noopener noreferrer'
-  .settings-content
-    = render 'terminal'
+      %section.settings.as-terminal.no-animate#js-terminal-settings{ class: ('expanded' if expanded_by_default?) }
+        .settings-header
+          %h4
+            = _('Web terminal')
+          %button.btn.gl-button.btn-default.js-settings-toggle{ type: 'button' }
+            = expanded_by_default? ? _('Collapse') : _('Expand')
+          %p
+            = _('Set the maximum session time for a web terminal.')
+            = link_to _('How do I use a web terminal?'), help_page_path('ci/environments/index.md', anchor: 'web-terminals-deprecated'), target: '_blank', rel: 'noopener noreferrer'
+        .settings-content
+          = render 'terminal'
 
-%section.settings.no-animate#js-web-ide-settings{ class: ('expanded' if expanded_by_default?) }
-  .settings-header
-    %h4
-      = _('Web IDE')
-    %button.btn.gl-button.btn-default.js-settings-toggle{ type: 'button' }
-      = expanded_by_default? ? _('Collapse') : _('Expand')
-    %p
-      = _('Manage Web IDE features.')
-  .settings-content
-    = gitlab_ui_form_for @application_setting, url: general_admin_application_settings_path(anchor: "js-web-ide-settings"), html: { class: 'fieldset-form', id: 'web-ide-settings' } do |f|
-      = form_errors(@application_setting)
+      %section.settings.no-animate#js-web-ide-settings{ class: ('expanded' if expanded_by_default?) }
+        .settings-header
+          %h4
+            = _('Web IDE')
+          %button.btn.gl-button.btn-default.js-settings-toggle{ type: 'button' }
+            = expanded_by_default? ? _('Collapse') : _('Expand')
+          %p
+            = _('Manage Web IDE features.')
+        .settings-content
+          = gitlab_ui_form_for @application_setting, url: general_admin_application_settings_path(anchor: "js-web-ide-settings"), html: { class: 'fieldset-form', id: 'web-ide-settings' } do |f|
+            = form_errors(@application_setting)
 
-      %fieldset
-        .form-group
-          - link_start = '<a href="%{url}">'.html_safe % { url: help_page_path('user/project/web_ide/index', anchor: 'enable-live-preview') }
-          = f.gitlab_ui_checkbox_component :web_ide_clientside_preview_enabled,
-              s_('IDE|Live Preview'),
-              help_text: s_('Preview JavaScript projects in the Web IDE with CodeSandbox Live Preview. %{link_start}Learn more.%{link_end} ').html_safe % { link_start: link_start, link_end: '</a>'.html_safe }
-      = f.submit _('Save changes'), class: "gl-button btn btn-confirm"
+            %fieldset
+              .form-group
+                - link_start = '<a href="%{url}">'.html_safe % { url: help_page_path('user/project/web_ide/index', anchor: 'enable-live-preview') }
+                = f.gitlab_ui_checkbox_component :web_ide_clientside_preview_enabled,
+                    s_('IDE|Live Preview'),
+                    help_text: s_('Preview JavaScript projects in the Web IDE with CodeSandbox Live Preview. %{link_start}Learn more.%{link_end} ').html_safe % { link_start: link_start, link_end: '</a>'.html_safe }
+            = f.submit _('Save changes'), class: "gl-button btn btn-confirm"
 
-= render_if_exists 'admin/application_settings/maintenance_mode_settings_form'
--# = render 'admin/application_settings/gitpod'
--# = render 'admin/application_settings/kroki'
--# = render 'admin/application_settings/mailgun'
--# = render 'admin/application_settings/plantuml'
--# = render 'admin/application_settings/sourcegraph'
--# = render_if_exists 'admin/application_settings/slack'
--# = render 'admin/application_settings/third_party_offers'
--# = render 'admin/application_settings/snowplow'
--# = render 'admin/application_settings/eks'
--# = render 'admin/application_settings/floc'
--# = render_if_exists 'admin/application_settings/add_license'
+      = render_if_exists 'admin/application_settings/maintenance_mode_settings_form'
+      -# = render 'admin/application_settings/gitpod'
+      -# = render 'admin/application_settings/kroki'
+      -# = render 'admin/application_settings/mailgun'
+      -# = render 'admin/application_settings/plantuml'
+      -# = render 'admin/application_settings/sourcegraph'
+      -# = render_if_exists 'admin/application_settings/slack'
+      -# = render 'admin/application_settings/third_party_offers'
+      -# = render 'admin/application_settings/snowplow'
+      -# = render 'admin/application_settings/eks'
+      -# = render 'admin/application_settings/floc'
+      -# = render_if_exists 'admin/application_settings/add_license'

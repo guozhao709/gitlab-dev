@@ -1,9 +1,19 @@
+-# ===== 修改前的原实现（就地注释） =====
+-# - title = _('Delete Key')
+-# - aria = { label: title }
+-# 
+-# - if defined?(text)
+-#   = button_to text, '#', class: html_class, data: button_data, title: title, aria: aria
+-# - else
+-#   = button_to '#', class: html_class, data: button_data, title: title, aria: aria do
+-#     %span.sr-only= _('Delete')
+-#     = sprite_icon('remove')
+-# ===== 新前端实现 =====
 - title = _('Delete Key')
 - aria = { label: title }
-
-- if defined?(text)
-  = button_to text, '#', class: html_class, data: button_data, title: title, aria: aria
-- else
-  = button_to '#', class: html_class, data: button_data, title: title, aria: aria do
+= button_to '#', class: html_class, data: button_data, title: title, aria: aria do
+  = sprite_icon('close', size: 16)
+  - if defined?(text)
+    = text
+  - else
     %span.sr-only= _('Delete')
-    = sprite_icon('remove')

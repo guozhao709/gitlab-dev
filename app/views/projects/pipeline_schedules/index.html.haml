@@ -1,24 +1,65 @@
-= render_if_exists 'shared/minute_limit_banner', namespace: @project
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-project'].compact.join(' ')
+-# Apply Chinese only when rendering this desktop template.
+- content_for :engineering_chinese_ui, "true"
+- Gitlab::I18n.with_locale('zh_CN') do
+  - @hide_search_settings = true
+  - @hide_breadcrumbs = true
+  -# ===== 本轮修改前的原实现（按用户要求就地注释保留） =====
+  -# = render_if_exists 'shared/minute_limit_banner', namespace: @project
+  -# 
+  -# - breadcrumb_title _("Schedules")
+  -# - page_title _("Pipeline Schedules")
+  -# - add_page_specific_style 'page_bundles/pipeline_schedules'
+  -# 
+  -# = render 'projects/engineering_page_heading', title: '定时流水线', description: '管理已有定时运行计划及其关联分支。'
+  -# 
+  -# #pipeline-schedules-callout{ data: { docs_url: help_page_path('ci/pipelines/schedules'), illustration_url: image_path('illustrations/pipeline_schedule_callout.svg') } }
+  -# .top-area
+  -#   - schedule_path_proc = ->(scope) { pipeline_schedules_path(@project, scope: scope) }
+  -#   = render "tabs", schedule_path_proc: schedule_path_proc, all_schedules: @all_schedules, scope: @scope
+  -# 
+  -#   - if can?(current_user, :create_pipeline_schedule, @project)
+  -#     .nav-controls
+  -#       = link_to new_project_pipeline_schedule_path(@project), class: 'btn gl-button btn-confirm' do
+  -#         %span= _('New schedule')
+  -# 
+  -# - if @schedules.present?
+  -#   %ul.content-list
+  -#     = render partial: "table"
+  -# - else
+  -#   .card.bg-light.gl-mt-3
+  -#     .nothing-here-block= _("No schedules")
+  -# ===== 新前端实现 =====
+  .ui3-page.gz-cicd-page.gz5-workspace.ui3-page-list{ data: { ui3_screen: 'schedules' } }
+    .ui3-page-header
+      %div
+        %h1 流水线计划
+        %p 管理定时运行的流水线及目标分支。
+    .ui3-native-body
+      .gz-cicd-panel-heading
+        = sprite_icon('clock', size: 20)
+        %h2 定时计划
+      = render_if_exists 'shared/minute_limit_banner', namespace: @project
 
-- breadcrumb_title _("Schedules")
-- page_title _("Pipeline Schedules")
-- add_page_specific_style 'page_bundles/pipeline_schedules'
+      - breadcrumb_title _("Schedules")
+      - page_title _("Pipeline Schedules")
+      - add_page_specific_style 'page_bundles/pipeline_schedules'
 
-= render 'projects/engineering_page_heading', title: '定时流水线', description: '管理已有定时运行计划及其关联分支。'
 
-#pipeline-schedules-callout{ data: { docs_url: help_page_path('ci/pipelines/schedules'), illustration_url: image_path('illustrations/pipeline_schedule_callout.svg') } }
-.top-area
-  - schedule_path_proc = ->(scope) { pipeline_schedules_path(@project, scope: scope) }
-  = render "tabs", schedule_path_proc: schedule_path_proc, all_schedules: @all_schedules, scope: @scope
+      #pipeline-schedules-callout{ data: { docs_url: help_page_path('ci/pipelines/schedules'), illustration_url: image_path('illustrations/pipeline_schedule_callout.svg') } }
+      .top-area
+        - schedule_path_proc = ->(scope) { pipeline_schedules_path(@project, scope: scope) }
+        = render "tabs", schedule_path_proc: schedule_path_proc, all_schedules: @all_schedules, scope: @scope
 
-  - if can?(current_user, :create_pipeline_schedule, @project)
-    .nav-controls
-      = link_to new_project_pipeline_schedule_path(@project), class: 'btn gl-button btn-confirm' do
-        %span= _('New schedule')
+        - if can?(current_user, :create_pipeline_schedule, @project)
+          .nav-controls
+            = link_to new_project_pipeline_schedule_path(@project), class: 'btn gl-button btn-confirm' do
+              %span= _('New schedule')
 
-- if @schedules.present?
-  %ul.content-list
-    = render partial: "table"
-- else
-  .card.bg-light.gl-mt-3
-    .nothing-here-block= _("No schedules")
+      - if @schedules.present?
+        %ul.content-list
+          = render partial: "table"
+      - else
+        .card.bg-light.gl-mt-3
+          .nothing-here-block= _("No schedules")

@@ -1,66 +1,154 @@
-- @content_class = "limit-container-width" unless fluid_layout
-- page_itemtype    'https://schema.org/Organization'
-- @skip_current_level_breadcrumb = true
-- add_page_specific_style 'page_bundles/group'
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-group'].compact.join(' ')
+-# Apply Chinese only when rendering this desktop template.
+- content_for :engineering_chinese_ui, "true"
+- Gitlab::I18n.with_locale('zh_CN') do
+  - @hide_search_settings = true
+  - @hide_breadcrumbs = true
+  -# ===== 本轮修改前的原实现（按用户要求就地注释保留） =====
+  -# - @content_class = "limit-container-width" unless fluid_layout
+  -# - page_itemtype    'https://schema.org/Organization'
+  -# - @skip_current_level_breadcrumb = true
+  -# - add_page_specific_style 'page_bundles/group'
+  -# 
+  -# - if show_thanks_for_purchase_banner?
+  -#   = render_if_exists 'shared/thanks_for_purchase_banner', plan_title: plan_title, quantity: params[:purchased_quantity].to_i
+  -# 
+  -# = render_if_exists 'shared/qrtly_reconciliation_alert', group: @group
+  -# = render_if_exists 'shared/user_over_limit_free_plan_alert', source: @group
+  -# = render_if_exists 'shared/minute_limit_banner', namespace: @group
+  -# 
+  -# - if show_invite_banner?(@group)
+  -#   = content_for :group_invite_members_banner do
+  -#     .container-fluid.container-limited{ class: "gl-pb-2! gl-pt-6! #{@content_class}" }
+  -#       .js-group-invite-members-banner{ data: { svg_path: image_path('illustrations/merge_requests.svg'),
+  -#         track_label: 'invite_members_banner',
+  -#         invite_members_path: group_group_members_path(@group),
+  -#         callouts_path: group_callouts_path,
+  -#         callouts_feature_id: Users::GroupCalloutsHelper::INVITE_MEMBERS_BANNER,
+  -#         group_id: @group.id } }
+  -#   = render 'groups/invite_members_modal', group: @group
+  -# 
+  -# = content_for :meta_tags do
+  -#   = auto_discovery_link_tag(:atom, group_url(@group, rss_url_options), title: "#{@group.name} activity")
+  -# 
+  -# = render partial: 'flash_messages'
+  -# 
+  -# = render_if_exists 'trials/banner', namespace: @group
+  -# 
+  -# = render 'groups/home_panel'
+  -# 
+  -# = render_if_exists 'groups/self_or_ancestor_marked_for_deletion_notice', group: @group
+  -# 
+  -# = render_if_exists 'groups/group_activity_analytics', group: @group
+  -# 
+  -# .groups-listing{ data: { endpoints: { default: group_children_path(@group, format: :json), shared: group_shared_projects_path(@group, format: :json) } } }
+  -#   .top-area.group-nav-container.justify-content-between
+  -#     .scrolling-tabs-container.inner-page-scroll-tabs
+  -#       .fade-left= sprite_icon('chevron-lg-left', size: 12)
+  -#       .fade-right= sprite_icon('chevron-lg-right', size: 12)
+  -#       -# `item_active` is set to `false` as the active state is set by `app/assets/javascripts/pages/groups/shared/group_details.js`
+  -#       -# TODO: Replace this approach in https://gitlab.com/gitlab-org/gitlab/-/issues/23466
+  -#       = gl_tabs_nav({ class: 'nav-links scrolling-tabs gl-display-flex gl-flex-grow-1 gl-flex-nowrap gl-border-0' }) do
+  -#         = gl_tab_link_to group_path, item_active: false, tab_class: 'js-subgroups_and_projects-tab', data: { target: 'div#subgroups_and_projects', action: 'subgroups_and_projects', toggle: 'tab' } do
+  -#           = _("Subgroups and projects")
+  -#         = gl_tab_link_to group_shared_path, item_active: false, tab_class: 'js-shared-tab', data: { target: 'div#shared', action: 'shared', toggle: 'tab' } do
+  -#           = _("Shared projects")
+  -#         = gl_tab_link_to group_archived_path, item_active: false, tab_class: 'js-archived-tab', data: { target: 'div#archived', action: 'archived', toggle: 'tab' } do
+  -#           = _("Archived projects")
+  -# 
+  -#     .nav-controls.d-block.d-md-flex
+  -#       .group-search
+  -#         = render "shared/groups/search_form"
+  -# 
+  -#       = render "shared/groups/dropdown", options_hash: subgroups_sort_options_hash
+  -# 
+  -#   .tab-content
+  -#     #subgroups_and_projects.tab-pane
+  -#       = render "subgroups_and_projects", group: @group
+  -# 
+  -#     #shared.tab-pane
+  -#       = render "shared_projects", group: @group
+  -# 
+  -#     #archived.tab-pane
+  -#       = render "archived_projects", group: @group
+  -# ===== 新前端实现 =====
+  .ui3-page.gz5-workspace.ui3-page-list{ data: { ui3_screen: 'group-home' } }
+    .ui3-native-body
+      - @content_class = "limit-container-width" unless fluid_layout
+      - page_itemtype    'https://schema.org/Organization'
+      - @skip_current_level_breadcrumb = true
+      - add_page_specific_style 'page_bundles/group'
 
-- if show_thanks_for_purchase_banner?
-  = render_if_exists 'shared/thanks_for_purchase_banner', plan_title: plan_title, quantity: params[:purchased_quantity].to_i
+      - if show_thanks_for_purchase_banner?
+        = render_if_exists 'shared/thanks_for_purchase_banner', plan_title: plan_title, quantity: params[:purchased_quantity].to_i
 
-= render_if_exists 'shared/qrtly_reconciliation_alert', group: @group
-= render_if_exists 'shared/user_over_limit_free_plan_alert', source: @group
-= render_if_exists 'shared/minute_limit_banner', namespace: @group
+      = render_if_exists 'shared/qrtly_reconciliation_alert', group: @group
+      = render_if_exists 'shared/user_over_limit_free_plan_alert', source: @group
+      = render_if_exists 'shared/minute_limit_banner', namespace: @group
 
-- if show_invite_banner?(@group)
-  = content_for :group_invite_members_banner do
-    .container-fluid.container-limited{ class: "gl-pb-2! gl-pt-6! #{@content_class}" }
-      .js-group-invite-members-banner{ data: { svg_path: image_path('illustrations/merge_requests.svg'),
-        track_label: 'invite_members_banner',
-        invite_members_path: group_group_members_path(@group),
-        callouts_path: group_callouts_path,
-        callouts_feature_id: Users::GroupCalloutsHelper::INVITE_MEMBERS_BANNER,
-        group_id: @group.id } }
-  = render 'groups/invite_members_modal', group: @group
+      - if show_invite_banner?(@group)
+        = content_for :group_invite_members_banner do
+          .container-fluid.container-limited{ class: "gl-pb-2! gl-pt-6! #{@content_class}" }
+            .js-group-invite-members-banner{ data: { svg_path: image_path('illustrations/merge_requests.svg'),
+              track_label: 'invite_members_banner',
+              invite_members_path: group_group_members_path(@group),
+              callouts_path: group_callouts_path,
+              callouts_feature_id: Users::GroupCalloutsHelper::INVITE_MEMBERS_BANNER,
+              group_id: @group.id } }
+        = render 'groups/invite_members_modal', group: @group
 
-= content_for :meta_tags do
-  = auto_discovery_link_tag(:atom, group_url(@group, rss_url_options), title: "#{@group.name} activity")
+      = content_for :meta_tags do
+        = auto_discovery_link_tag(:atom, group_url(@group, rss_url_options), title: "#{@group.name} activity")
 
-= render partial: 'flash_messages'
+      = render partial: 'flash_messages'
 
-= render_if_exists 'trials/banner', namespace: @group
+      = render_if_exists 'trials/banner', namespace: @group
 
-= render 'groups/home_panel'
+      = render 'groups/home_panel'
+      %section.ui3-group-hero
+        %div
+          %span.ui3-eyebrow 团队工作空间
+          %h2 项目与团队协作
+          %p= @group.description.presence || '浏览团队项目、管理成员，查看合并请求与最近活动。'
+          .ui3-group-links
+            = link_to '团队成员', group_group_members_path(@group)
+            = link_to '合并请求', merge_requests_group_path(@group)
+            = link_to '最近动态', activity_group_path(@group)
+        = image_tag 'engineering_platform_core.svg', width: 230, height: 190, lazy: false, alt: '团队工程协作示意'
 
-= render_if_exists 'groups/self_or_ancestor_marked_for_deletion_notice', group: @group
 
-= render_if_exists 'groups/group_activity_analytics', group: @group
+      = render_if_exists 'groups/self_or_ancestor_marked_for_deletion_notice', group: @group
 
-.groups-listing{ data: { endpoints: { default: group_children_path(@group, format: :json), shared: group_shared_projects_path(@group, format: :json) } } }
-  .top-area.group-nav-container.justify-content-between
-    .scrolling-tabs-container.inner-page-scroll-tabs
-      .fade-left= sprite_icon('chevron-lg-left', size: 12)
-      .fade-right= sprite_icon('chevron-lg-right', size: 12)
-      -# `item_active` is set to `false` as the active state is set by `app/assets/javascripts/pages/groups/shared/group_details.js`
-      -# TODO: Replace this approach in https://gitlab.com/gitlab-org/gitlab/-/issues/23466
-      = gl_tabs_nav({ class: 'nav-links scrolling-tabs gl-display-flex gl-flex-grow-1 gl-flex-nowrap gl-border-0' }) do
-        = gl_tab_link_to group_path, item_active: false, tab_class: 'js-subgroups_and_projects-tab', data: { target: 'div#subgroups_and_projects', action: 'subgroups_and_projects', toggle: 'tab' } do
-          = _("Subgroups and projects")
-        = gl_tab_link_to group_shared_path, item_active: false, tab_class: 'js-shared-tab', data: { target: 'div#shared', action: 'shared', toggle: 'tab' } do
-          = _("Shared projects")
-        = gl_tab_link_to group_archived_path, item_active: false, tab_class: 'js-archived-tab', data: { target: 'div#archived', action: 'archived', toggle: 'tab' } do
-          = _("Archived projects")
+      = render_if_exists 'groups/group_activity_analytics', group: @group
 
-    .nav-controls.d-block.d-md-flex
-      .group-search
-        = render "shared/groups/search_form"
+      .groups-listing{ data: { endpoints: { default: group_children_path(@group, format: :json), shared: group_shared_projects_path(@group, format: :json) } } }
+        .top-area.group-nav-container.justify-content-between
+          .scrolling-tabs-container.inner-page-scroll-tabs
+            .fade-left= sprite_icon('chevron-lg-left', size: 12)
+            .fade-right= sprite_icon('chevron-lg-right', size: 12)
+            -# `item_active` is set to `false` as the active state is set by `app/assets/javascripts/pages/groups/shared/group_details.js`
+            -# TODO: Replace this approach in https://gitlab.com/gitlab-org/gitlab/-/issues/23466
+            = gl_tabs_nav({ class: 'nav-links scrolling-tabs gl-display-flex gl-flex-grow-1 gl-flex-nowrap gl-border-0' }) do
+              = gl_tab_link_to group_path, item_active: false, tab_class: 'js-subgroups_and_projects-tab', data: { target: 'div#subgroups_and_projects', action: 'subgroups_and_projects', toggle: 'tab' } do
+                = _("Subgroups and projects")
+              = gl_tab_link_to group_shared_path, item_active: false, tab_class: 'js-shared-tab', data: { target: 'div#shared', action: 'shared', toggle: 'tab' } do
+                = _("Shared projects")
+              = gl_tab_link_to group_archived_path, item_active: false, tab_class: 'js-archived-tab', data: { target: 'div#archived', action: 'archived', toggle: 'tab' } do
+                = _("Archived projects")
 
-      = render "shared/groups/dropdown", options_hash: subgroups_sort_options_hash
+          .nav-controls.d-block.d-md-flex
+            .group-search
+              = render "shared/groups/search_form"
 
-  .tab-content
-    #subgroups_and_projects.tab-pane
-      = render "subgroups_and_projects", group: @group
+            = render "shared/groups/dropdown", options_hash: subgroups_sort_options_hash
 
-    #shared.tab-pane
-      = render "shared_projects", group: @group
+        .tab-content
+          #subgroups_and_projects.tab-pane
+            = render "subgroups_and_projects", group: @group
 
-    #archived.tab-pane
-      = render "archived_projects", group: @group
+          #shared.tab-pane
+            = render "shared_projects", group: @group
+
+          #archived.tab-pane
+            = render "archived_projects", group: @group

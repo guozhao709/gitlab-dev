@@ -1,9 +1,33 @@
-- @force_fluid_layout = true
-- add_page_specific_style 'page_bundles/pipelines'
-- add_page_specific_style 'page_bundles/pipeline_editor'
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-project'].compact.join(' ')
+-# Apply Chinese only when rendering this desktop template.
+- content_for :engineering_chinese_ui, "true"
+- Gitlab::I18n.with_locale('zh_CN') do
+  - @hide_search_settings = true
+  - @hide_breadcrumbs = true
+  -# ===== 修改前原实现（就地注释保留） =====
+  -# - @force_fluid_layout = true
+  -# - add_page_specific_style 'page_bundles/pipelines'
+  -# - add_page_specific_style 'page_bundles/pipeline_editor'
+  -# 
+  -# - page_title s_('Pipelines|Pipeline Editor')
+  -# - content_for :prefetch_asset_tags do
+  -#   - webpack_preload_asset_tag('monaco')
+  -# 
+  -# #js-pipeline-editor{ data: js_pipeline_editor_data(@project) }
+  -# ===== 新实现 =====
+  .ui3-page.gz-cicd-page.gz5-workspace.ui3-page-workspace{ data: { ui3_screen: 'pipeline-editor' } }
+    .ui3-page-header
+      %div
+        %h1 流水线编辑器
+        %p 编辑 CI/CD 配置、验证语法并按原有流程提交。
+    .ui3-native-body
+      - @force_fluid_layout = true
+      - add_page_specific_style 'page_bundles/pipelines'
+      - add_page_specific_style 'page_bundles/pipeline_editor'
 
-- page_title s_('Pipelines|Pipeline Editor')
-- content_for :prefetch_asset_tags do
-  - webpack_preload_asset_tag('monaco')
+      - page_title s_('Pipelines|Pipeline Editor')
+      - content_for :prefetch_asset_tags do
+        - webpack_preload_asset_tag('monaco')
 
-#js-pipeline-editor{ data: js_pipeline_editor_data(@project) }
+      #js-pipeline-editor{ data: js_pipeline_editor_data(@project) }

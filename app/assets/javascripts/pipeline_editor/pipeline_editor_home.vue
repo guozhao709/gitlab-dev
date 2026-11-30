@@ -114,6 +114,7 @@ export default {
 };
 </script>
 
+<!-- 本轮修改前的原模板（按用户要求就地注释）
 <template>
   <div class="gl-transition-medium gl-w-full">
     <gl-modal
@@ -168,6 +169,78 @@ export default {
     <commit-section
       v-if="showCommitForm"
       :ref="$options.commitSectionRef"
+      :ci-file-content="ciFileContent"
+      :commit-sha="commitSha"
+      :has-unsaved-changes="hasUnsavedChanges"
+      :is-new-ci-config-file="isNewCiConfigFile"
+      :scroll-to-commit-form="scrollToCommitForm"
+      @scrolled-to-commit-form="setScrollToCommitForm(false)"
+      v-on="$listeners"
+    />
+    <pipeline-editor-drawer
+      :is-visible="showDrawer"
+      v-on="$listeners"
+      @close-drawer="closeDrawer"
+    />
+  </div>
+</template>
+-->
+<template>
+  <div class="gz-pe-home gl-transition-medium gl-w-full">
+    <gl-modal
+      v-if="showSwitchBranchModal"
+      visible
+      modal-id="switchBranchModal"
+      :title="$options.modal.switchBranch.title"
+      :action-primary="$options.modal.switchBranch.actionPrimary"
+      :action-secondary="$options.modal.switchBranch.actionSecondary"
+      @primary="switchBranch"
+      @secondary="closeBranchModal"
+      @cancel="closeBranchModal"
+      @hide="closeBranchModal"
+    >
+      {{ $options.modal.switchBranch.body }}
+    </gl-modal>
+    <pipeline-editor-file-nav
+      class="gz-pe-file-nav"
+      :has-unsaved-changes="hasUnsavedChanges"
+      :is-new-ci-config-file="isNewCiConfigFile"
+      :should-load-new-branch="shouldLoadNewBranch"
+      @select-branch="handleConfirmSwitchBranch"
+      @toggle-file-tree="toggleFileTree"
+      v-on="$listeners"
+    />
+    <div class="ui3-editor-layout gz-pe-workspace">
+      <pipeline-editor-file-tree
+        v-if="isFileTreeVisible"
+        class="ui3-editor-tree gl-flex-shrink-0"
+        :includes="includesFiles"
+      />
+      <div class="ui3-editor-main gl-min-w-0">
+        <pipeline-editor-header
+          :ci-config-data="ciConfigData"
+          :commit-sha="commitSha"
+          :is-new-ci-config-file="isNewCiConfigFile"
+          v-on="$listeners"
+        />
+        <pipeline-editor-tabs
+          :ci-config-data="ciConfigData"
+          :ci-file-content="ciFileContent"
+          :commit-sha="commitSha"
+          :is-new-ci-config-file="isNewCiConfigFile"
+          :show-drawer="showDrawer"
+          v-on="$listeners"
+          @open-drawer="openDrawer"
+          @close-drawer="closeDrawer"
+          @set-current-tab="setCurrentTab"
+          @walkthrough-popover-cta-clicked="setScrollToCommitForm"
+        />
+      </div>
+    </div>
+    <commit-section
+      v-if="showCommitForm"
+      :ref="$options.commitSectionRef"
+      class="gz-pe-commit"
       :ci-file-content="ciFileContent"
       :commit-sha="commitSha"
       :has-unsaved-changes="hasUnsavedChanges"

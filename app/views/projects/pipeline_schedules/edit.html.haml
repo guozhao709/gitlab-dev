@@ -1,11 +1,40 @@
-- add_to_breadcrumbs _("Schedules"), pipeline_schedules_path(@project)
-- breadcrumb_title "##{@schedule.id}"
-- page_title _("Edit"), @schedule.description, _("Pipeline Schedule")
-- add_page_specific_style 'page_bundles/pipeline_schedules'
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-project'].compact.join(' ')
+-# Apply Chinese only when rendering this desktop template.
+- content_for :engineering_chinese_ui, "true"
+- Gitlab::I18n.with_locale('zh_CN') do
+  - @hide_search_settings = true
+  - @hide_breadcrumbs = true
+  -# ===== 本轮修改前的原实现（按用户要求就地注释保留） =====
+  -# - add_to_breadcrumbs _("Schedules"), pipeline_schedules_path(@project)
+  -# - breadcrumb_title "##{@schedule.id}"
+  -# - page_title _("Edit"), @schedule.description, _("Pipeline Schedule")
+  -# - add_page_specific_style 'page_bundles/pipeline_schedules'
+  -# 
+  -# -# %h3.page-title
+  -# %h3.page-title.gl-sr-only
+  -#   = _("Edit Pipeline Schedule")
+  -# %hr
+  -# 
+  -# = render "form"
+  -# ===== 新前端实现 =====
+  .ui3-page.gz-cicd-page.gz5-workspace.ui3-page-settings{ data: { ui3_screen: 'schedule-edit' } }
+    .ui3-page-header
+      %div
+        %h1 编辑定时流水线
+        %p 编辑执行周期、时区、目标分支和原有变量。
+    .ui3-native-body
+      .gz-cicd-panel-heading
+        = sprite_icon('clock', size: 20)
+        %h2 计划配置
+      - add_to_breadcrumbs _("Schedules"), pipeline_schedules_path(@project)
+      - breadcrumb_title "##{@schedule.id}"
+      - page_title _("Edit"), @schedule.description, _("Pipeline Schedule")
+      - add_page_specific_style 'page_bundles/pipeline_schedules'
 
--# %h3.page-title
-%h3.page-title.gl-sr-only
-  = _("Edit Pipeline Schedule")
-%hr
+      -# %h3.page-title.gl-sr-only
+      %h3.page-title.gl-sr-only
+        = _("Edit Pipeline Schedule")
+      %hr
 
-= render "form"
+      = render "form"

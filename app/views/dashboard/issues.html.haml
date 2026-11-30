@@ -1,30 +1,74 @@
-- @hide_top_links = true
-- page_title _("Issues")
-- @breadcrumb_link = issues_dashboard_path(assignee_username: current_user.username)
-= content_for :meta_tags do
-  = auto_discovery_link_tag(:atom, safe_params.merge(rss_url_options).to_h, title: "#{current_user.name} issues")
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-project'].compact.join(' ')
+-# Apply Chinese only when rendering this desktop template.
+- content_for :engineering_chinese_ui, "true"
+- Gitlab::I18n.with_locale('zh_CN') do
+  - @hide_search_settings = true
+  - @hide_breadcrumbs = true
+  -# ===== 本轮修改前的原实现（按用户要求就地注释保留） =====
+  -# - @hide_top_links = true
+  -# - page_title _("Issues")
+  -# - @breadcrumb_link = issues_dashboard_path(assignee_username: current_user.username)
+  -# = content_for :meta_tags do
+  -#   = auto_discovery_link_tag(:atom, safe_params.merge(rss_url_options).to_h, title: "#{current_user.name} issues")
+  -# 
+  -# = render_dashboard_ultimate_trial(current_user)
+  -# 
+  -# -# .page-title-holder.d-flex.align-items-center
+  -# -#   %h1.page-title= _('Issues')
+  -# -#
+  -# -#   - if current_user
+  -# -#     .page-title-controls
+  -# -#       = render 'shared/new_project_item_select', path: 'issues/new', label: _("issue"), with_feature_enabled: 'issues', type: :issues
+  -# -#
+  -# %h1.gl-sr-only= _('Issues')
+  -# 
+  -# .top-area
+  -#   = render 'shared/issuable/nav', type: :issues, display_count: !@no_filters_set
+  -#   .nav-controls
+  -#     = render 'shared/issuable/feed_buttons'
+  -#     - if current_user
+  -#       = render 'shared/new_project_item_select', path: 'issues/new', label: _("issue"), with_feature_enabled: 'issues', type: :issues
+  -# 
+  -# = render 'shared/issuable/search_bar', type: :issues
+  -# 
+  -# - if current_user && @no_filters_set
+  -#   = render 'shared/dashboard/no_filter_selected'
+  -# - else
+  -#   = render 'shared/issues'
+  -# ===== 新前端实现 =====
+  .ui3-page.gz5-workspace.ui3-page-list{ data: { ui3_screen: 'global-issues' } }
+    .ui3-page-header
+      %div
+        %h1 分配给我的议题
+    .ui3-native-body
+      - @hide_top_links = true
+      - page_title _("Issues")
+      - @breadcrumb_link = issues_dashboard_path(assignee_username: current_user.username)
+      = content_for :meta_tags do
+        = auto_discovery_link_tag(:atom, safe_params.merge(rss_url_options).to_h, title: "#{current_user.name} issues")
 
-= render_dashboard_ultimate_trial(current_user)
+      = render_dashboard_ultimate_trial(current_user)
 
--# .page-title-holder.d-flex.align-items-center
--#   %h1.page-title= _('Issues')
--#
--#   - if current_user
--#     .page-title-controls
--#       = render 'shared/new_project_item_select', path: 'issues/new', label: _("issue"), with_feature_enabled: 'issues', type: :issues
--#
-%h1.gl-sr-only= _('Issues')
+      -# .page-title-holder.d-flex.align-items-center
+      -#   %h1.page-title.gl-sr-only= _('Issues')
+      -#
+      -#   - if current_user
+      -#     .page-title-controls
+      -#       = render 'shared/new_project_item_select', path: 'issues/new', label: _("issue"), with_feature_enabled: 'issues', type: :issues
+      -#
+      %h1.gl-sr-only= _('Issues')
 
-.top-area
-  = render 'shared/issuable/nav', type: :issues, display_count: !@no_filters_set
-  .nav-controls
-    = render 'shared/issuable/feed_buttons'
-    - if current_user
-      = render 'shared/new_project_item_select', path: 'issues/new', label: _("issue"), with_feature_enabled: 'issues', type: :issues
+      .top-area
+        = render 'shared/issuable/nav', type: :issues, display_count: !@no_filters_set
+        .nav-controls
+          = render 'shared/issuable/feed_buttons'
+          - if current_user
+            = render 'shared/new_project_item_select', path: 'issues/new', label: _("issue"), with_feature_enabled: 'issues', type: :issues
 
-= render 'shared/issuable/search_bar', type: :issues
+      = render 'shared/issuable/search_bar', type: :issues
 
-- if current_user && @no_filters_set
-  = render 'shared/dashboard/no_filter_selected'
-- else
-  = render 'shared/issues'
+      - if current_user && @no_filters_set
+        = render 'shared/dashboard/no_filter_selected'
+      - else
+        = render 'shared/issues'

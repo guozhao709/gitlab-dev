@@ -1,37 +1,85 @@
-- @content_class = "limit-container-width" unless fluid_layout
-- page_title s_("WikiClone|Git Access"), _("Wiki")
-- add_page_specific_style 'page_bundles/wiki'
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-project'].compact.join(' ')
+- @hide_search_settings = true
+- @hide_breadcrumbs = true
+-# ===== 本轮修改前的原实现（按用户要求就地注释保留） =====
+-# - @content_class = "limit-container-width" unless fluid_layout
+-# - page_title s_("WikiClone|Git Access"), _("Wiki")
+-# - add_page_specific_style 'page_bundles/wiki'
+-# 
+-# .wiki-page-header.top-area.has-sidebar-toggle.py-3.flex-column.flex-lg-row
+-#   = wiki_sidebar_toggle_button
+-# 
+-#   .git-access-header.w-100.d-flex.flex-column.justify-content-center
+-#     %span
+-#       = _("Clone repository")
+-#       %strong= @wiki.full_path
+-# 
+-#   .pt-3.pt-lg-0.w-100
+-#     = render "shared/clone_panel", container: @wiki
+-# 
+-# .wiki-git-access
+-#   %h3= s_("WikiClone|Install Gollum")
+-#   %pre.dark
+-#     :preserve
+-#       gem install gollum
+-# 
+-#   %h3= s_("WikiClone|Clone your wiki")
+-#   %pre.dark
+-#     :preserve
+-#       git clone #{ content_tag(:span, h(default_url_to_repo(@wiki)), class: 'clone')}
+-#       cd #{h @wiki.path}
+-# 
+-#   %h3= s_("WikiClone|Start Gollum and edit locally")
+-#   %pre.dark
+-#     :preserve
+-#       gollum
+-#       == Sinatra/1.3.5 has taken the stage on 4567 for development with backup from Thin
+-#       >> Thin web server (v1.5.0 codename Knife)
+-#       >> Maximum connections set to 1024
+-#       >> Listening on 0.0.0.0:4567, CTRL+C to stop
+-# 
+-# = render 'shared/wikis/sidebar'
+-# ===== 新前端实现 =====
+.ui3-page.gz5-workspace.ui3-page-settings{ data: { ui3_screen: 'wiki-git' } }
+  .ui3-page-header
+    %div
+      %h1 获取 Wiki 仓库
+  .ui3-native-body
+    - @content_class = "limit-container-width" unless fluid_layout
+    - page_title s_("WikiClone|Git Access"), _("Wiki")
+    - add_page_specific_style 'page_bundles/wiki'
 
-.wiki-page-header.top-area.has-sidebar-toggle.py-3.flex-column.flex-lg-row
-  = wiki_sidebar_toggle_button
+    .wiki-page-header.top-area.has-sidebar-toggle.py-3.flex-column.flex-lg-row
+      = wiki_sidebar_toggle_button
 
-  .git-access-header.w-100.d-flex.flex-column.justify-content-center
-    %span
-      = _("Clone repository")
-      %strong= @wiki.full_path
+      .git-access-header.w-100.d-flex.flex-column.justify-content-center
+        %span
+          = _("Clone repository")
+          %strong= @wiki.full_path
 
-  .pt-3.pt-lg-0.w-100
-    = render "shared/clone_panel", container: @wiki
+      .pt-3.pt-lg-0.w-100
+        = render "shared/clone_panel", container: @wiki
 
-.wiki-git-access
-  %h3= s_("WikiClone|Install Gollum")
-  %pre.dark
-    :preserve
-      gem install gollum
+    .wiki-git-access
+      %h3= s_("WikiClone|Install Gollum")
+      %pre.dark
+        :preserve
+          gem install gollum
 
-  %h3= s_("WikiClone|Clone your wiki")
-  %pre.dark
-    :preserve
-      git clone #{ content_tag(:span, h(default_url_to_repo(@wiki)), class: 'clone')}
-      cd #{h @wiki.path}
+      %h3= s_("WikiClone|Clone your wiki")
+      %pre.dark
+        :preserve
+          git clone #{ content_tag(:span, h(default_url_to_repo(@wiki)), class: 'clone')}
+          cd #{h @wiki.path}
 
-  %h3= s_("WikiClone|Start Gollum and edit locally")
-  %pre.dark
-    :preserve
-      gollum
-      == Sinatra/1.3.5 has taken the stage on 4567 for development with backup from Thin
-      >> Thin web server (v1.5.0 codename Knife)
-      >> Maximum connections set to 1024
-      >> Listening on 0.0.0.0:4567, CTRL+C to stop
+      %h3= s_("WikiClone|Start Gollum and edit locally")
+      %pre.dark
+        :preserve
+          gollum
+          == Sinatra/1.3.5 has taken the stage on 4567 for development with backup from Thin
+          >> Thin web server (v1.5.0 codename Knife)
+          >> Maximum connections set to 1024
+          >> Listening on 0.0.0.0:4567, CTRL+C to stop
 
-= render 'shared/wikis/sidebar'
+    = render 'shared/wikis/sidebar'

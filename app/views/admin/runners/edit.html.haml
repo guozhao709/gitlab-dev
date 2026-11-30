@@ -1,53 +1,120 @@
-- runner_name = "##{@runner.id} (#{@runner.short_sha})"
-- breadcrumb_title _('Edit')
-- page_title _('Edit'), runner_name
-- add_to_breadcrumbs _('Runners'), admin_runners_path
-- add_to_breadcrumbs runner_name, admin_runner_path(@runner)
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-admin'].compact.join(' ')
+-# Apply Chinese only when rendering this desktop template.
+- content_for :engineering_chinese_ui, "true"
+- Gitlab::I18n.with_locale('zh_CN') do
+  - @hide_search_settings = true
+  - @hide_breadcrumbs = true
+  -# ===== 本轮修改前的原实现（按用户要求就地注释保留） =====
+  -# - runner_name = "##{@runner.id} (#{@runner.short_sha})"
+  -# - breadcrumb_title _('Edit')
+  -# - page_title _('Edit'), runner_name
+  -# - add_to_breadcrumbs _('Runners'), admin_runners_path
+  -# - add_to_breadcrumbs runner_name, admin_runner_path(@runner)
+  -# 
+  -# #js-admin-runner-edit{ data: {runner_id: @runner.id, runner_path: admin_runner_path(@runner) } }
+  -# 
+  -# - if @runner.project_type?
+  -#   .gl-overflow-auto
+  -#     %h4.gl-font-lg.gl-my-5= _('Restrict projects for this runner')
+  -# 
+  -#   - if @runner.runner_projects.any?
+  -#     %table.table{ data: { testid: 'assigned-projects' } }
+  -#       %thead
+  -#         %tr
+  -#           %th= _('Assigned projects')
+  -#       - @runner.runner_projects.each do |runner_project|
+  -#         - project = runner_project.project
+  -#         - if project
+  -#           %tr
+  -#             %td
+  -#               = render Pajamas::AlertComponent.new(variant: :danger,
+  -#                 dismissible: false,
+  -#                 title: project.full_name) do |c|
+  -#                 = c.actions do
+  -#                   = link_to _('Disable'), admin_namespace_project_runner_project_path(project.namespace, project, runner_project), method: :delete, class: 'btn gl-alert-action btn-confirm btn-md gl-button'
+  -# 
+  -#   %table.table{ data: { testid: 'unassigned-projects' } }
+  -#     %thead
+  -#       %tr
+  -#         %th= s_('Runners|Select projects to assign to this runner')
+  -#         %th
+  -# 
+  -#     %tr
+  -#       %td
+  -#         = form_tag edit_admin_runner_path(@runner), id: 'runner-projects-search', class: 'form-inline', method: :get do
+  -#           .input-group
+  -#             = search_field_tag :search, params[:search], class: 'form-control gl-form-input', spellcheck: false
+  -#             .input-group-append
+  -#               = submit_tag _('Search'), class: 'gl-button btn btn-default'
+  -# 
+  -#       %td
+  -#     - @projects.each do |project|
+  -#       %tr
+  -#         %td
+  -#           = project.full_name
+  -#         %td
+  -#           .float-right
+  -#             = form_for project.runner_projects.new, url: admin_namespace_project_runner_projects_path(project.namespace, project), method: :post do |f|
+  -#               = f.hidden_field :runner_id, value: @runner.id
+  -#               = f.submit _('Enable'), class: 'gl-button btn btn-sm'
+  -#   = paginate_without_count @projects
+  -# ===== 新前端实现 =====
+  .ui3-page.gz5-workspace.ui3-page-settings{ data: { ui3_screen: 'admin-runner-edit' } }
+    .ui3-page-header
+      %div
+        %h1 编辑实例 Runner
+    .ui3-native-body
+      - runner_name = "##{@runner.id} (#{@runner.short_sha})"
+      - breadcrumb_title _('Edit')
+      - page_title _('Edit'), runner_name
+      - add_to_breadcrumbs _('Runners'), admin_runners_path
+      - add_to_breadcrumbs runner_name, admin_runner_path(@runner)
 
-#js-admin-runner-edit{ data: {runner_id: @runner.id, runner_path: admin_runner_path(@runner) } }
+      #js-admin-runner-edit{ data: {runner_id: @runner.id, runner_path: admin_runner_path(@runner) } }
 
-- if @runner.project_type?
-  .gl-overflow-auto
-    %h4.gl-font-lg.gl-my-5= _('Restrict projects for this runner')
+      - if @runner.project_type?
+        .gl-overflow-auto
+          %h4.gl-font-lg.gl-my-5= _('Restrict projects for this runner')
 
-  - if @runner.runner_projects.any?
-    %table.table{ data: { testid: 'assigned-projects' } }
-      %thead
-        %tr
-          %th= _('Assigned projects')
-      - @runner.runner_projects.each do |runner_project|
-        - project = runner_project.project
-        - if project
+        - if @runner.runner_projects.any?
+          %table.table{ data: { testid: 'assigned-projects' } }
+            %thead
+              %tr
+                %th= _('Assigned projects')
+            - @runner.runner_projects.each do |runner_project|
+              - project = runner_project.project
+              - if project
+                %tr
+                  %td
+                    = render Pajamas::AlertComponent.new(variant: :danger,
+                      dismissible: false,
+                      title: project.full_name) do |c|
+                      = c.actions do
+                        = link_to _('Disable'), admin_namespace_project_runner_project_path(project.namespace, project, runner_project), method: :delete, class: 'btn gl-alert-action btn-confirm btn-md gl-button'
+
+        %table.table{ data: { testid: 'unassigned-projects' } }
+          %thead
+            %tr
+              %th= s_('Runners|Select projects to assign to this runner')
+              %th
+
           %tr
             %td
-              = render Pajamas::AlertComponent.new(variant: :danger,
-                dismissible: false,
-                title: project.full_name) do |c|
-                = c.actions do
-                  = link_to _('Disable'), admin_namespace_project_runner_project_path(project.namespace, project, runner_project), method: :delete, class: 'btn gl-alert-action btn-confirm btn-md gl-button'
+              = form_tag edit_admin_runner_path(@runner), id: 'runner-projects-search', class: 'form-inline', method: :get do
+                .input-group
+                  = search_field_tag :search, params[:search], class: 'form-control gl-form-input', spellcheck: false
+                  .input-group-append
+                    = submit_tag _('Search'), class: 'gl-button btn btn-default'
 
-  %table.table{ data: { testid: 'unassigned-projects' } }
-    %thead
-      %tr
-        %th= s_('Runners|Select projects to assign to this runner')
-        %th
-
-    %tr
-      %td
-        = form_tag edit_admin_runner_path(@runner), id: 'runner-projects-search', class: 'form-inline', method: :get do
-          .input-group
-            = search_field_tag :search, params[:search], class: 'form-control gl-form-input', spellcheck: false
-            .input-group-append
-              = submit_tag _('Search'), class: 'gl-button btn btn-default'
-
-      %td
-    - @projects.each do |project|
-      %tr
-        %td
-          = project.full_name
-        %td
-          .float-right
-            = form_for project.runner_projects.new, url: admin_namespace_project_runner_projects_path(project.namespace, project), method: :post do |f|
-              = f.hidden_field :runner_id, value: @runner.id
-              = f.submit _('Enable'), class: 'gl-button btn btn-sm'
-  = paginate_without_count @projects
+            %td
+          - @projects.each do |project|
+            %tr
+              %td
+                = project.full_name
+              %td
+                .float-right
+                  = form_for project.runner_projects.new, url: admin_namespace_project_runner_projects_path(project.namespace, project), method: :post do |f|
+                    = f.hidden_field :runner_id, value: @runner.id
+                    = f.submit _('Enable'), class: 'gl-button btn btn-sm'
+        = paginate_without_count @projects

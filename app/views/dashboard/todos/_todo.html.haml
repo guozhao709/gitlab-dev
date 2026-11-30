@@ -1,61 +1,73 @@
-%li.todo{ class: "todo-#{todo.done? ? 'done' : 'pending'}", id: dom_id(todo), data: { url: todo_target_path(todo) } }
-  .gl-display-flex.gl-flex-direction-row
-    .todo-avatar.gl-display-none.gl-sm-display-inline-block
-      = author_avatar(todo, size: 40)
-
-    .todo-item.flex-fill.gl-overflow-hidden.gl-overflow-x-auto.gl-align-self-center{ data: { qa_selector: "todo_item_container" } }
-      .todo-title.gl-mb-3.gl-md-mb-0
-        - if todo_author_display?(todo)
-          = todo_target_state_pill(todo)
-
-          %span.title-item.author-name.bold
-            - if todo.author
-              = link_to_author(todo, self_added: todo.self_added?)
-            - else
-              (removed)
-
-        %span.title-item.action-name{ data: { qa_selector: "todo_action_name_content" } }
-          = todo_action_name(todo)
-
-        %span.title-item.todo-label.todo-target-link
-          - if todo.target
-            = todo_target_link(todo)
-          - else
-            = _("(removed)")
-
-        %span.title-item.todo-target-title{ data: { qa_selector: "todo_target_title_content" } }
-          = todo_target_title(todo)
-
-        %span.title-item.todo-project.todo-label
-          at
-          = todo_parent_path(todo)
-
-        - if todo.self_assigned?
-          %span.title-item.action-name
-            = todo_self_addressing(todo)
-
-        %span.title-item
-          &middot;
-
-        %span.title-item.todo-timestamp
-          #{time_ago_with_tooltip(todo.created_at)}
-          = todo_due_date(todo)
-
-      - if todo.note.present?
-        .todo-body
-          .todo-note.break-word
-            .md
-              = first_line_in_markdown(todo, :body, 150, project: todo.project)
-
-    .todo-actions.gl-ml-3
-      - if todo.pending?
-        = link_to dashboard_todo_path(todo), method: :delete, class: 'gl-button btn btn-default btn-loading d-flex align-items-center js-done-todo', data: { href: dashboard_todo_path(todo) } do
-          = gl_loading_icon(inline: true)
-          Done
-        = link_to restore_dashboard_todo_path(todo), method: :patch, class: 'gl-button btn btn-default btn-loading d-flex align-items-center js-undo-todo hidden', data: { href: restore_dashboard_todo_path(todo) } do
-          = gl_loading_icon(inline: true)
-          Undo
-      - else
-        = link_to restore_dashboard_todo_path(todo), method: :patch, class: 'gl-button btn btn-default btn-loading d-flex align-items-center js-add-todo', data: { href: restore_dashboard_todo_path(todo) } do
-          = gl_loading_icon(inline: true)
-          Add a to do
+-# Previous row retained in the timestamped backup; existing action selectors are preserved.
+-# %li.todo.engineering-todo-row{ class: "todo-#{todo.done? ? 'done' : 'pending'}", id: dom_id(todo), data: { url: todo_target_path(todo) } }
+-#   .todo-item.engineering-todo-title{ data: { qa_selector: 'todo_item_container' } }
+-#     .todo-title
+-#       %span.todo-target-link= todo_target_link(todo) if todo.target
+-#       %strong.todo-target-title{ data: { qa_selector: 'todo_target_title_content' } }= todo_target_title(todo)
+-#     %span.action-name{ data: { qa_selector: 'todo_action_name_content' } }= todo_action_name(todo)
+-#     - if todo.note.present?
+-#       .todo-body.todo-note.break-word
+-#         .md= first_line_in_markdown(todo, :body, 150, project: todo.project)
+-#   .engineering-todo-project
+-#     = sprite_icon('project', size: 16)
+-#     = todo_parent_path(todo)
+-#   .engineering-todo-type= todo_target_type_name(todo)
+-#   .engineering-todo-state
+-#     = todo_target_state_pill(todo) if todo_author_display?(todo)
+-#     %span.engineering-todo-status{ class: (todo.done? ? 'is-done' : 'is-pending') }= todo.done? ? '已完成' : '待处理'
+-#   .engineering-todo-author
+-#     = author_avatar(todo, size: 28)
+-#     %span= todo.author&.name || '已移除用户'
+-#   .todo-timestamp
+-#     = time_ago_with_tooltip(todo.created_at)
+-#     = todo_due_date(todo)
+-#   .todo-actions.gl-ml-3
+-#     - if todo.pending?
+-#       = link_to dashboard_todo_path(todo), method: :delete, class: 'gl-button btn btn-default btn-loading d-flex align-items-center js-done-todo', data: { href: dashboard_todo_path(todo) } do
+-#         = gl_loading_icon(inline: true)
+-#         完成
+-#       = link_to restore_dashboard_todo_path(todo), method: :patch, class: 'gl-button btn btn-default btn-loading d-flex align-items-center js-undo-todo hidden', data: { href: restore_dashboard_todo_path(todo) } do
+-#         = gl_loading_icon(inline: true)
+-#         撤销
+-#     - else
+-#       = link_to restore_dashboard_todo_path(todo), method: :patch, class: 'gl-button btn btn-default btn-loading d-flex align-items-center js-add-todo', data: { href: restore_dashboard_todo_path(todo) } do
+-#         = gl_loading_icon(inline: true)
+-#         恢复待办
+%li.todo.engineering-todo-row{ class: "todo-#{todo.done? ? 'done' : 'pending'}", id: dom_id(todo), data: { url: todo_target_path(todo), todo_kind: todo.target_type } }
+  .todo-item.engineering-todo-title{ data: { qa_selector: 'todo_item_container' } }
+    .todo-title
+      %span.todo-target-link= link_to(todo.target_reference, todo_target_path(todo)) if todo.target
+      %strong.todo-target-title{ data: { qa_selector: 'todo_target_title_content' } }= todo_target_title(todo)
+    %span.action-name{ data: { qa_selector: 'todo_action_name_content' } }= { Todo::ASSIGNED => '分配给我', Todo::REVIEW_REQUESTED => '请求我评审', Todo::MENTIONED => '提及我', Todo::DIRECTLY_ADDRESSED => '直接提及我', Todo::BUILD_FAILED => '相关流水线失败', Todo::MARKED => '已加入待办', Todo::APPROVAL_REQUIRED => '请求审批', Todo::UNMERGEABLE => '无法合并', Todo::MERGE_TRAIN_REMOVED => '已从合并队列移除', Todo::ATTENTION_REQUESTED => '请求关注' }.fetch(todo.action, todo_action_name(todo))
+    - if todo.note.present?
+      .todo-body.todo-note.break-word
+        .md= first_line_in_markdown(todo, :body, 150, project: todo.project)
+  .engineering-todo-project
+    = sprite_icon('project', size: 16)
+    = todo_parent_path(todo)
+  .engineering-todo-type
+    %span.gz-todo-kind= { 'MergeRequest' => '合并请求', 'Issue' => '议题', 'DesignManagement::Design' => '设计', 'AlertManagement::Alert' => '告警' }.fetch(todo.target_type, todo_target_type_name(todo))
+  .engineering-todo-state
+    = todo_target_state_pill(todo) if todo_author_display?(todo)
+    %span.engineering-todo-status{ class: (todo.done? ? 'is-done' : 'is-pending') }= todo.done? ? '已完成' : '待处理'
+  .engineering-todo-author
+    - if todo.author
+      = link_to todo.author.name.to_s.first.to_s.upcase, user_path(todo.author), class: 'gz-author-avatar', title: todo.author.name
+    - else
+      %span.gz-author-avatar{ 'aria-hidden': 'true' } ?
+    %span= todo.author&.name || '已移除用户'
+  .todo-timestamp
+    = time_ago_with_tooltip(todo.created_at)
+    = todo_due_date(todo)
+  .todo-actions.gl-ml-3
+    - if todo.pending?
+      = link_to dashboard_todo_path(todo), method: :delete, class: 'gl-button btn btn-default btn-loading d-flex align-items-center js-done-todo', data: { href: dashboard_todo_path(todo) } do
+        = gl_loading_icon(inline: true)
+        完成
+      = link_to restore_dashboard_todo_path(todo), method: :patch, class: 'gl-button btn btn-default btn-loading d-flex align-items-center js-undo-todo hidden', data: { href: restore_dashboard_todo_path(todo) } do
+        = gl_loading_icon(inline: true)
+        撤销
+    - else
+      = link_to restore_dashboard_todo_path(todo), method: :patch, class: 'gl-button btn btn-default btn-loading d-flex align-items-center js-add-todo', data: { href: restore_dashboard_todo_path(todo) } do
+        = gl_loading_icon(inline: true)
+        恢复待办

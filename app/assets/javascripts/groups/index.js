@@ -93,6 +93,7 @@ export default (containerId = 'js-groups-tree', endpoint, action = '') => {
           service: this.service,
           hideProjects: this.hideProjects,
           containerId: this.containerId,
+          directoryLayout: Boolean(containerEl.closest('.gz-group-directory')),
         },
       });
     },

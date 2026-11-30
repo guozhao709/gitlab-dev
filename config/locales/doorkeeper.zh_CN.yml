@@ -1,0 +1,22 @@
+zh-CN: &doorkeeper_zh_cn
+  doorkeeper:
+    scope_desc:
+      api: "授予 API 的读写权限，包括所有群组和项目、容器镜像仓库以及软件包仓库。"
+      read_api: "授予 API 的读取权限，包括所有群组和项目、容器镜像仓库以及软件包仓库。"
+      read_user: "允许通过 /user API 只读访问当前认证用户的用户名、公开邮箱和全名，也允许访问 /users 下的只读 API。"
+      read_repository: "允许通过 Git over HTTP 或仓库文件 API 只读访问私有项目的仓库。"
+      write_repository: "允许通过 Git over HTTP 读写私有项目的仓库，不包括 API。"
+      sudo: "仅在以管理员身份认证时，允许以系统中其他用户的身份执行 API 操作。"
+      openid: "允许使用 OpenID Connect 登录，并只读访问用户资料和群组成员关系。"
+      profile: "允许通过 OpenID Connect 只读访问用户资料。"
+      email: "允许通过 OpenID Connect 只读访问用户的主要邮箱地址。"
+      read_registry: "允许读取私有项目容器镜像仓库中的镜像。"
+      write_registry: "允许写入私有项目容器镜像仓库。"
+    project_access_token_scope_desc:
+      api: "授予令牌所属项目 API 的读写权限。"
+      read_api: "授予令牌所属项目 API 的读取权限。"
+      read_repository: "允许从项目仓库拉取内容。"
+      write_repository: "允许拉取和推送项目仓库内容。"
+      read_registry: "允许拉取容器镜像。私有项目仍须通过授权。"
+      write_registry: "允许推送容器镜像。"
+zh_CN: *doorkeeper_zh_cn

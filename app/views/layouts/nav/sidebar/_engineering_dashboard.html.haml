@@ -2,9 +2,12 @@
 %aside.nav-sidebar.engineering-global-sidebar{ class: ('sidebar-collapsed-desktop' if collapsed_sidebar?), 'aria-label': '全局工作区导航' }
   .nav-sidebar-inner-scroll
     = render 'shared/nav/engineering_brand'
-    .engineering-navigation-caption 全局工作区
     %ul.sidebar-top-level-items
-      = nav_link(path: ['root#index', 'dashboard/projects#index', 'dashboard/projects#starred', 'explore/projects#index']) do
+      = nav_link(path: ['root#index', 'dashboard/projects#index']) do
+        = link_to dashboard_projects_path(engineering_view: 'home') do
+          .nav-icon-container= sprite_icon('home')
+          %span.nav-item-name 平台首页
+      = nav_link(path: ['dashboard/projects#starred', 'explore/projects#index']) do
         = link_to explore_projects_path do
           .nav-icon-container= sprite_icon('project')
           %span.nav-item-name 项目工作台

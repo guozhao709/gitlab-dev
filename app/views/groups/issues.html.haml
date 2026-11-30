@@ -1,28 +1,70 @@
-- @can_bulk_update = can?(current_user, :admin_issue, @group) && @group.licensed_feature_available?(:group_bulk_edit)
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-group'].compact.join(' ')
+-# Apply Chinese only when rendering this desktop template.
+- content_for :engineering_chinese_ui, "true"
+- Gitlab::I18n.with_locale('zh_CN') do
+  - @hide_search_settings = true
+  - @hide_breadcrumbs = true
+  -# ===== 本轮修改前的原实现（按用户要求就地注释保留） =====
+  -# - @can_bulk_update = can?(current_user, :admin_issue, @group) && @group.licensed_feature_available?(:group_bulk_edit)
+  -# 
+  -# - page_title _("Issues")
+  -# - add_page_specific_style 'page_bundles/issues_list'
+  -# = content_for :meta_tags do
+  -#   = auto_discovery_link_tag(:atom, safe_params.merge(rss_url_options).to_h, title: "#{@group.name} issues")
+  -# 
+  -# - if Feature.enabled?(:vue_issues_list, @group)
+  -#   .js-issues-list{ data: group_issues_list_data(@group, current_user) }
+  -#   - if @can_bulk_update
+  -#     = render_if_exists 'shared/issuable/group_bulk_update_sidebar', group: @group, type: :issues
+  -# - else
+  -#   .top-area
+  -#     = render 'shared/issuable/nav', type: :issues
+  -#     .nav-controls
+  -#       = render 'shared/issuable/feed_buttons'
+  -# 
+  -#       - if @can_bulk_update
+  -#         = render_if_exists 'shared/issuable/bulk_update_button', type: :issues
+  -# 
+  -#       = render 'shared/new_project_item_select', path: 'issues/new', label: _("issue"), type: :issues, with_feature_enabled: 'issues', with_shared: false, include_projects_in_subgroups: true
+  -# 
+  -#   = render 'shared/issuable/search_bar', type: :issues
+  -# 
+  -#   - if @can_bulk_update
+  -#     = render_if_exists 'shared/issuable/group_bulk_update_sidebar', group: @group, type: :issues
+  -# 
+  -#   = render 'shared/issues', project_select_button: true
+  -# ===== 新前端实现 =====
+  .ui3-page.gz5-workspace.ui3-page-list{ data: { ui3_screen: 'group-issues' } }
+    .ui3-page-header
+      %div
+        %h1 群组议题列表
+    .ui3-native-body
+      - @can_bulk_update = can?(current_user, :admin_issue, @group) && @group.licensed_feature_available?(:group_bulk_edit)
 
-- page_title _("Issues")
-- add_page_specific_style 'page_bundles/issues_list'
-= content_for :meta_tags do
-  = auto_discovery_link_tag(:atom, safe_params.merge(rss_url_options).to_h, title: "#{@group.name} issues")
+      - page_title _("Issues")
+      - add_page_specific_style 'page_bundles/issues_list'
+      = content_for :meta_tags do
+        = auto_discovery_link_tag(:atom, safe_params.merge(rss_url_options).to_h, title: "#{@group.name} issues")
 
-- if Feature.enabled?(:vue_issues_list, @group)
-  .js-issues-list{ data: group_issues_list_data(@group, current_user) }
-  - if @can_bulk_update
-    = render_if_exists 'shared/issuable/group_bulk_update_sidebar', group: @group, type: :issues
-- else
-  .top-area
-    = render 'shared/issuable/nav', type: :issues
-    .nav-controls
-      = render 'shared/issuable/feed_buttons'
+      - if Feature.enabled?(:vue_issues_list, @group)
+        .js-issues-list{ data: group_issues_list_data(@group, current_user) }
+        - if @can_bulk_update
+          = render_if_exists 'shared/issuable/group_bulk_update_sidebar', group: @group, type: :issues
+      - else
+        .top-area
+          = render 'shared/issuable/nav', type: :issues
+          .nav-controls
+            = render 'shared/issuable/feed_buttons'
 
-      - if @can_bulk_update
-        = render_if_exists 'shared/issuable/bulk_update_button', type: :issues
+            - if @can_bulk_update
+              = render_if_exists 'shared/issuable/bulk_update_button', type: :issues
 
-      = render 'shared/new_project_item_select', path: 'issues/new', label: _("issue"), type: :issues, with_feature_enabled: 'issues', with_shared: false, include_projects_in_subgroups: true
+            = render 'shared/new_project_item_select', path: 'issues/new', label: _("issue"), type: :issues, with_feature_enabled: 'issues', with_shared: false, include_projects_in_subgroups: true
 
-  = render 'shared/issuable/search_bar', type: :issues
+        = render 'shared/issuable/search_bar', type: :issues
 
-  - if @can_bulk_update
-    = render_if_exists 'shared/issuable/group_bulk_update_sidebar', group: @group, type: :issues
+        - if @can_bulk_update
+          = render_if_exists 'shared/issuable/group_bulk_update_sidebar', group: @group, type: :issues
 
-  = render 'shared/issues', project_select_button: true
+        = render 'shared/issues', project_select_button: true

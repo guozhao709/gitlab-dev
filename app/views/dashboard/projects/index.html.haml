@@ -1,19 +1,160 @@
-- @hide_top_links = true
+-# ===== Before GZ directory revision: preserved implementation =====
+-# -# Apply Chinese only when rendering this desktop template.
+-# - content_for :engineering_chinese_ui, "true"
+-# - Gitlab::I18n.with_locale('zh_CN') do
+-#   - @hide_search_settings = true
+-#   - @hide_breadcrumbs = true
+-#   -# ===== 修改前原实现（就地注释保留） =====
+-#   -# -# ===== 本轮修改前的原实现（按用户要求就地注释保留） =====
+-#   -# -# - engineering_home = params[:engineering_view] == 'home' || (request.path == root_path && request.query_parameters.empty?)
+-#   -# -# - @hide_top_links = true
+-#   -# -# 
+-#   -# -# = content_for :meta_tags do
+-#   -# -#   = auto_discovery_link_tag(:atom, dashboard_projects_url(rss_url_options), title: "All activity")
+-#   -# -# 
+-#   -# -# = render_dashboard_ultimate_trial(current_user)
+-#   -# -# 
+-#   -# -# - page_title(engineering_home ? '平台首页' : _("Projects"))
+-#   -# -# - header_title(engineering_home ? '平台首页' : _("Projects"), dashboard_projects_path)
+-#   -# -# - add_page_specific_style 'page_bundles/dashboard_projects'
+-#   -# -# 
+-#   -# -# - if engineering_home
+-#   -# -#   = render 'dashboard/platform_home'
+-#   -# -# - else
+-#   -# -#   = render "projects/last_push"
+-#   -# -#   - if show_projects?(@projects, params)
+-#   -# -#     = render 'dashboard/projects_head'
+-#   -# -#     -# 原个人/所有二级页签保留，03 已由上方范围导航承接。
+-#   -# -#     -# = render 'nav' unless Feature.enabled?(:project_list_filter_bar)
+-#   -# -#     = render 'projects'
+-#   -# -#   - else
+-#   -# -#     = render "zero_authorized_projects"
+-#   -# -# ===== 新前端实现 =====
+-#   -# - engineering_home = params[:engineering_view] == 'home' || (request.path == root_path && request.query_parameters.empty?)
+-#   -# - @hide_top_links = true
+-#   -# 
+-#   -# = content_for :meta_tags do
+-#   -#   = auto_discovery_link_tag(:atom, dashboard_projects_url(rss_url_options), title: "All activity")
+-#   -# 
+-#   -# = render_dashboard_ultimate_trial(current_user)
+-#   -# 
+-#   -# - page_title(engineering_home ? '平台首页' : _("Projects"))
+-#   -# - header_title(engineering_home ? '平台首页' : _("Projects"), dashboard_projects_path)
+-#   -# - add_page_specific_style 'page_bundles/dashboard_projects'
+-#   -# 
+-#   -# - if engineering_home
+-#   -#   = render 'dashboard/platform_home'
+-#   -# - else
+-#   -#   = render "projects/last_push"
+-#   -#   - if show_projects?(@projects, params)
+-#   -#     = render 'dashboard/projects_head'
+-#   -#     -# 原个人/所有二级页签保留，03 已由上方范围导航承接。
+-#   -#     -# = render 'nav' unless Feature.enabled?(:project_list_filter_bar)
+-#   -#     = render 'projects'
+-#   -#   - else
+-#   -#     = render "zero_authorized_projects"
+-#   -# ===== 新实现 =====
+-#   - engineering_home = params[:engineering_view] == 'home' || (request.path == root_path && request.query_parameters.empty?)
+-#   - @hide_top_links = true
+-# 
+-#   = content_for :meta_tags do
+-#     = auto_discovery_link_tag(:atom, dashboard_projects_url(rss_url_options), title: "All activity")
+-# 
+-#   = render_dashboard_ultimate_trial(current_user)
+-# 
+-#   - page_title(engineering_home ? '平台首页' : _("Projects"))
+-#   - header_title(engineering_home ? '平台首页' : _("Projects"), dashboard_projects_path)
+-#   - add_page_specific_style 'page_bundles/dashboard_projects'
+-# 
+-#   - if engineering_home
+-#     = render 'dashboard/platform_home'
+-#   - else
+-#     .ui3-page.ui3-page-list
+-#       .ui3-page-header
+-#         %div
+-#           %h1 我的项目
+-#           %p 按权限浏览与你有关的项目、代码和协作记录。
+-#       .ui3-native-body
+-#         = render "projects/last_push"
+-#         -# - if show_projects?(@projects, params)
+-#         -#   = render 'dashboard/projects_head'
+-#         -#   = render 'projects'
+-#         -# - else
+-#         -#   = render "zero_authorized_projects"
+-#         = render 'dashboard/projects_head'
+-#         = render 'projects'
+-# Apply Chinese only when rendering this desktop template.
+- content_for :engineering_chinese_ui, "true"
+- Gitlab::I18n.with_locale('zh_CN') do
+  - @hide_search_settings = true
+  - @hide_breadcrumbs = true
+  -# ===== 修改前原实现（就地注释保留） =====
+  -# -# ===== 本轮修改前的原实现（按用户要求就地注释保留） =====
+  -# -# - engineering_home = params[:engineering_view] == 'home' || (request.path == root_path && request.query_parameters.empty?)
+  -# -# - @hide_top_links = true
+  -# -# 
+  -# -# = content_for :meta_tags do
+  -# -#   = auto_discovery_link_tag(:atom, dashboard_projects_url(rss_url_options), title: "All activity")
+  -# -# 
+  -# -# = render_dashboard_ultimate_trial(current_user)
+  -# -# 
+  -# -# - page_title(engineering_home ? '平台首页' : _("Projects"))
+  -# -# - header_title(engineering_home ? '平台首页' : _("Projects"), dashboard_projects_path)
+  -# -# - add_page_specific_style 'page_bundles/dashboard_projects'
+  -# -# 
+  -# -# - if engineering_home
+  -# -#   = render 'dashboard/platform_home'
+  -# -# - else
+  -# -#   = render "projects/last_push"
+  -# -#   - if show_projects?(@projects, params)
+  -# -#     = render 'dashboard/projects_head'
+  -# -#     -# 原个人/所有二级页签保留，03 已由上方范围导航承接。
+  -# -#     -# = render 'nav' unless Feature.enabled?(:project_list_filter_bar)
+  -# -#     = render 'projects'
+  -# -#   - else
+  -# -#     = render "zero_authorized_projects"
+  -# -# ===== 新前端实现 =====
+  -# - engineering_home = params[:engineering_view] == 'home' || (request.path == root_path && request.query_parameters.empty?)
+  -# - @hide_top_links = true
+  -# 
+  -# = content_for :meta_tags do
+  -#   = auto_discovery_link_tag(:atom, dashboard_projects_url(rss_url_options), title: "All activity")
+  -# 
+  -# = render_dashboard_ultimate_trial(current_user)
+  -# 
+  -# - page_title(engineering_home ? '平台首页' : _("Projects"))
+  -# - header_title(engineering_home ? '平台首页' : _("Projects"), dashboard_projects_path)
+  -# - add_page_specific_style 'page_bundles/dashboard_projects'
+  -# 
+  -# - if engineering_home
+  -#   = render 'dashboard/platform_home'
+  -# - else
+  -#   = render "projects/last_push"
+  -#   - if show_projects?(@projects, params)
+  -#     = render 'dashboard/projects_head'
+  -#     -# 原个人/所有二级页签保留，03 已由上方范围导航承接。
+  -#     -# = render 'nav' unless Feature.enabled?(:project_list_filter_bar)
+  -#     = render 'projects'
+  -#   - else
+  -#     = render "zero_authorized_projects"
+  -# ===== 新实现 =====
+  - engineering_home = params[:engineering_view] == 'home' || (request.path == root_path && request.query_parameters.empty?)
+  - @hide_top_links = true
 
-= content_for :meta_tags do
-  = auto_discovery_link_tag(:atom, dashboard_projects_url(rss_url_options), title: "All activity")
+  = content_for :meta_tags do
+    = auto_discovery_link_tag(:atom, dashboard_projects_url(rss_url_options), title: "All activity")
 
-= render_dashboard_ultimate_trial(current_user)
+  = render_dashboard_ultimate_trial(current_user)
 
-- page_title    _("Projects")
-- header_title  _("Projects"), dashboard_projects_path
-- add_page_specific_style 'page_bundles/dashboard_projects'
+  - page_title(engineering_home ? '平台首页' : _("Projects"))
+  - header_title(engineering_home ? '平台首页' : _("Projects"), dashboard_projects_path)
+  - add_page_specific_style 'page_bundles/dashboard_projects'
 
-= render "projects/last_push"
-- if show_projects?(@projects, params)
-  = render 'dashboard/projects_head'
-  -# 原个人/所有二级页签保留，03 已由上方范围导航承接。
-  -# = render 'nav' unless Feature.enabled?(:project_list_filter_bar)
-  = render 'projects'
-- else
-  = render "zero_authorized_projects"
+  - if engineering_home
+    = render 'dashboard/platform_home'
+  - else
+    .gz-directory.gz-project-directory
+      = render "projects/last_push"
+      = render 'dashboard/gz_projects_head'
+      .gz-directory-panel
+        = render 'projects'

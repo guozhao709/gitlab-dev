@@ -1,33 +1,96 @@
-- add_page_specific_style 'page_bundles/members'
-- page_title _('Group members')
-
-= render_if_exists 'shared/user_over_limit_free_plan_alert', source: @group
-
-.row.gl-mt-3
-  .col-lg-12
-    .gl-display-flex.gl-flex-wrap
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-group'].compact.join(' ')
+-# Apply Chinese only when rendering this desktop template.
+- content_for :engineering_chinese_ui, "true"
+- Gitlab::I18n.with_locale('zh_CN') do
+  - @hide_search_settings = true
+  - @hide_breadcrumbs = true
+  -# ===== 本轮修改前的原实现（按用户要求就地注释保留） =====
+  -# - add_page_specific_style 'page_bundles/members'
+  -# - page_title _('Group members')
+  -# 
+  -# = render_if_exists 'shared/user_over_limit_free_plan_alert', source: @group
+  -# 
+  -# .row.gl-mt-3
+  -#   .col-lg-12
+  -#     .gl-display-flex.gl-flex-wrap
+  -#       - if can_admin_group_member?(@group)
+  -#         .gl-w-half.gl-xs-w-full
+  -#           %h4
+  -#             = _('Group members')
+  -#           %p
+  -#             = html_escape(_('You can invite a new member to %{strong_start}%{group_name}%{strong_end}.')) % { group_name: @group.name, strong_start: '<strong>'.html_safe, strong_end: '</strong>'.html_safe }
+  -#         .gl-w-half.gl-xs-w-full
+  -#           .gl-display-flex.gl-flex-wrap.gl-justify-content-end.gl-mb-3
+  -#             .js-invite-group-trigger{ data: { classes: 'gl-mt-3 gl-sm-w-auto gl-w-full', display_text: _('Invite a group') } }
+  -#             .js-invite-members-trigger{ data: { variant: 'confirm',
+  -#               classes: 'gl-mt-3 gl-sm-w-auto gl-w-full gl-sm-ml-3',
+  -#               trigger_source: 'group-members-page',
+  -#               display_text: _('Invite members') } }
+  -#         = render 'groups/invite_groups_modal', group: @group
+  -#         = render 'groups/invite_members_modal', group: @group
+  -# 
+  -#     = render_if_exists 'groups/group_members/ldap_sync'
+  -# 
+  -#     .js-group-members-list-app{ data: { members_data: group_members_app_data(@group,
+  -#                                                                              members: @members,
+  -#                                                                              invited: @invited_members,
+  -#                                                                              access_requests: @requesters,
+  -#                                                                              include_relations: @include_relations,
+  -#                                                                              search: params[:search_groups]).to_json } }
+  -#       = gl_loading_icon(css_class: 'gl-my-5', size: 'md')
+  -# ===== 新前端实现 =====
+  .ui3-page.gz5-workspace.ui3-page-list{ data: { ui3_screen: 'group-members' } }
+    -#   .ui3-page-header
+    -#     %div
+    -#       %h1 群组成员
+    -#   .ui3-native-body
+    -#     - add_page_specific_style 'page_bundles/members'
+    -#     - page_title _('Group members')
+    -# 
+    -#     = render_if_exists 'shared/user_over_limit_free_plan_alert', source: @group
+    -# 
+    -#     .row.gl-mt-3
+    -#       .col-lg-12
+    -#         .gl-display-flex.gl-flex-wrap
+    -#           - if can_admin_group_member?(@group)
+    -#             .gl-w-half.gl-xs-w-full
+    -#               %h4
+    -#                 = _('Group members')
+    -#               %p
+    -#                 = html_escape(_('You can invite a new member to %{strong_start}%{group_name}%{strong_end}.')) % { group_name: @group.name, strong_start: '<strong>'.html_safe, strong_end: '</strong>'.html_safe }
+    -#             .gl-w-half.gl-xs-w-full
+    -#               .gl-display-flex.gl-flex-wrap.gl-justify-content-end.gl-mb-3
+    -#                 .js-invite-group-trigger{ data: { classes: 'gl-mt-3 gl-sm-w-auto gl-w-full', display_text: _('Invite a group') } }
+    -#                 .js-invite-members-trigger{ data: { variant: 'confirm',
+    -#                   classes: 'gl-mt-3 gl-sm-w-auto gl-w-full gl-sm-ml-3',
+    -#                   trigger_source: 'group-members-page',
+    -#                   display_text: _('Invite members') } }
+    -#             = render 'groups/invite_groups_modal', group: @group
+    -#             = render 'groups/invite_members_modal', group: @group
+    -# 
+    .ui3-page-header
+      %div
+        %h1 群组成员
+        %p= @group.name
       - if can_admin_group_member?(@group)
-        .gl-w-half.gl-xs-w-full
-          %h4
-            = _('Group members')
-          %p
-            = html_escape(_('You can invite a new member to %{strong_start}%{group_name}%{strong_end}.')) % { group_name: @group.name, strong_start: '<strong>'.html_safe, strong_end: '</strong>'.html_safe }
-        .gl-w-half.gl-xs-w-full
-          .gl-display-flex.gl-flex-wrap.gl-justify-content-end.gl-mb-3
-            .js-invite-group-trigger{ data: { classes: 'gl-mt-3 gl-sm-w-auto gl-w-full', display_text: _('Invite a group') } }
-            .js-invite-members-trigger{ data: { variant: 'confirm',
-              classes: 'gl-mt-3 gl-sm-w-auto gl-w-full gl-sm-ml-3',
-              trigger_source: 'group-members-page',
-              display_text: _('Invite members') } }
+        .ui3-page-actions
+          .js-invite-group-trigger{ data: { classes: '', display_text: _('Invite a group') } }
+          .js-invite-members-trigger{ data: { variant: 'confirm', classes: '', trigger_source: 'group-members-page', display_text: _('Invite members') } }
+    .ui3-native-body
+      - add_page_specific_style 'page_bundles/members'
+      - page_title _('Group members')
+      = render_if_exists 'shared/user_over_limit_free_plan_alert', source: @group
+      - if can_admin_group_member?(@group)
         = render 'groups/invite_groups_modal', group: @group
         = render 'groups/invite_members_modal', group: @group
+      .ui3-group-member-table
+        = render_if_exists 'groups/group_members/ldap_sync'
 
-    = render_if_exists 'groups/group_members/ldap_sync'
-
-    .js-group-members-list-app{ data: { members_data: group_members_app_data(@group,
-                                                                             members: @members,
-                                                                             invited: @invited_members,
-                                                                             access_requests: @requesters,
-                                                                             include_relations: @include_relations,
-                                                                             search: params[:search_groups]).to_json } }
-      = gl_loading_icon(css_class: 'gl-my-5', size: 'md')
+        .js-group-members-list-app{ data: { members_data: group_members_app_data(@group,
+                                                                                 members: @members,
+                                                                                 invited: @invited_members,
+                                                                                 access_requests: @requesters,
+                                                                                 include_relations: @include_relations,
+                                                                                 search: params[:search_groups]).to_json } }
+          = gl_loading_icon(css_class: 'gl-my-5', size: 'md')

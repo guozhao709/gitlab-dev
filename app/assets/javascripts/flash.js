@@ -27,34 +27,213 @@ const TYPE_TO_VARIANT = {
 
 const FLASH_CLOSED_EVENT = 'flashClosed';
 
-const getCloseEl = (flashEl) => {
-  return flashEl.querySelector('.js-close-icon');
-};
+// const getCloseEl = (flashEl) => {
+//   return flashEl.querySelector('.js-close-icon');
+// };
+//
+// const hideFlash = (flashEl, fadeTransition = true) => {
+//   if (fadeTransition) {
+//     Object.assign(flashEl.style, {
+//       transition: 'opacity 0.15s',
+//       opacity: '0',
+//     });
+//   }
+//
+//   flashEl.addEventListener(
+//     'transitionend',
+//     () => {
+//       flashEl.remove();
+//       window.dispatchEvent(new Event('resize'));
+//       flashEl.dispatchEvent(new Event(FLASH_CLOSED_EVENT));
+//       if (document.body.classList.contains('flash-shown'))
+//         document.body.classList.remove('flash-shown');
+//     },
+//     {
+//       once: true,
+//       passive: true,
+//     },
+//   );
+//
+//   if (!fadeTransition) flashEl.dispatchEvent(new Event('transitionend'));
+// };
+
+const FLASH_LIFETIME = 8000;
+const PROJECT_DELETION_KEY = 'gitlab.admin.project-deletion';
+const closingFlashes = new WeakSet();
+const flashTimers = new WeakMap();
+
+const getCloseEl = (flashEl) => flashEl.querySelector('.js-close-icon');
 
 const hideFlash = (flashEl, fadeTransition = true) => {
-  if (fadeTransition) {
-    Object.assign(flashEl.style, {
-      transition: 'opacity 0.15s',
-      opacity: '0',
-    });
+  if (closingFlashes.has(flashEl)) return;
+  closingFlashes.add(flashEl);
+
+  let fallback;
+  let finish;
+  const onTransitionEnd = (event) => {
+    if (event.target === flashEl && (!event.propertyName || event.propertyName === 'opacity')) {
+      finish();
+    }
+  };
+  finish = () => {
+    window.clearTimeout(fallback);
+    flashEl.removeEventListener('transitionend', onTransitionEnd);
+    flashEl.remove();
+    document.body.classList.remove('flash-shown');
+    window.dispatchEvent(new Event('resize'));
+    flashEl.dispatchEvent(new Event(FLASH_CLOSED_EVENT));
+  };
+
+  const reduceMotion = window.matchMedia?.(__('(prefers-reduced-motion: reduce)')).matches;
+  if (!fadeTransition || reduceMotion) {
+    finish();
+    return;
   }
 
+  Object.assign(flashEl.style, { transition: 'opacity 0.15s', opacity: '0' });
+  flashEl.addEventListener('transitionend', onTransitionEnd);
+  // A transition event can be skipped when the tab or element is hidden.
+  fallback = window.setTimeout(finish, 250);
+};
+
+const scheduleDismiss = (element, dismiss) => {
+  let timer;
+  let hovered = element.matches(':hover');
+  let focused = element.contains(document.activeElement);
+  const resume = () => {
+    window.clearTimeout(timer);
+    if (document.hidden || hovered || focused) return;
+    timer = window.setTimeout(() => {
+      if (element.isConnected) dismiss();
+      else flashTimers.get(element)?.();
+    }, FLASH_LIFETIME);
+  };
+  const onMouseEnter = () => {
+    hovered = true;
+    resume();
+  };
+  const onMouseLeave = () => {
+    hovered = false;
+    resume();
+  };
+  const onFocusIn = () => {
+    focused = true;
+    resume();
+  };
+  const onFocusOut = (event) => {
+    focused = element.contains(event.relatedTarget);
+    resume();
+  };
+  const stop = () => {
+    flashTimers.delete(element);
+    window.clearTimeout(timer);
+    element.removeEventListener('mouseenter', onMouseEnter);
+    element.removeEventListener('mouseleave', onMouseLeave);
+    element.removeEventListener('focusin', onFocusIn);
+    element.removeEventListener('focusout', onFocusOut);
+    document.removeEventListener('visibilitychange', resume);
+  };
+  flashTimers.set(element, stop);
+  element.addEventListener('mouseenter', onMouseEnter);
+  element.addEventListener('mouseleave', onMouseLeave);
+  element.addEventListener('focusin', onFocusIn);
+  element.addEventListener('focusout', onFocusOut);
+  document.addEventListener('visibilitychange', resume);
+  resume();
+  return stop;
+};
+
+const rememberAdminProjectDeletion = (url) => {
+  try {
+    window.sessionStorage.setItem(PROJECT_DELETION_KEY, url);
+  } catch {
+    // Browser policies can disable session storage.
+  }
+};
+
+const watchAdminProjectDeletion = (flashEl, target) => {
+  const url = new URL(target, window.location.href);
+  if (url.origin !== window.location.origin || !url.pathname.includes('/admin/projects/')) return;
+
+  let remaining = 20;
+  let timer;
+  let stopped = false;
   flashEl.addEventListener(
-    'transitionend',
+    FLASH_CLOSED_EVENT,
     () => {
-      flashEl.remove();
-      window.dispatchEvent(new Event('resize'));
-      flashEl.dispatchEvent(new Event(FLASH_CLOSED_EVENT));
-      if (document.body.classList.contains('flash-shown'))
-        document.body.classList.remove('flash-shown');
+      stopped = true;
+      window.clearTimeout(timer);
     },
-    {
-      once: true,
-      passive: true,
-    },
+    { once: true },
   );
 
-  if (!fadeTransition) flashEl.dispatchEvent(new Event('transitionend'));
+  const check = async () => {
+    if (stopped || !flashEl.isConnected) return;
+    try {
+      const response = await fetch(url.href, {
+        method: 'HEAD',
+        cache: 'no-store',
+        redirect: 'manual',
+      });
+      if (stopped || !flashEl.isConnected) return;
+      if (response.status === 404) {
+        hideFlash(flashEl);
+        return;
+      }
+      if (
+        response.status === 401 ||
+        response.status === 403 ||
+        response.type === 'opaqueredirect'
+      ) {
+        return;
+      }
+    } catch {
+      // A transient request failure does not confirm deletion.
+    }
+
+    remaining -= 1;
+    if (remaining > 0) timer = window.setTimeout(check, 3000);
+  };
+
+  timer = window.setTimeout(check, 3000);
+};
+
+const addDismissFlashClickListener = (flashEl, fadeTransition) => {
+  // There are some flash elements which do not have a closeEl.
+  // https://gitlab.com/gitlab-org/gitlab/blob/763426ef344488972eb63ea5be8744e0f8459e6b/ee/app/views/layouts/header/_read_only_banner.html.haml
+  getCloseEl(flashEl)?.addEventListener('click', () => hideFlash(flashEl, fadeTransition));
+};
+
+const initPageFlashes = () => {
+  const flashes = document.querySelectorAll(
+    '.flash-container .flash-alert, .flash-container .flash-notice, .flash-container .flash-success, .flash-container .flash-warning',
+  );
+
+  let deletionTarget;
+  try {
+    deletionTarget = window.sessionStorage.getItem(PROJECT_DELETION_KEY);
+    window.sessionStorage.removeItem(PROJECT_DELETION_KEY);
+  } catch {
+    // The notice remains manually dismissible when storage is unavailable.
+  }
+
+  flashes.forEach((flashEl) => {
+    addDismissFlashClickListener(flashEl);
+    if (deletionTarget && flashEl.hasAttribute('data-flash-project-deletion')) {
+      watchAdminProjectDeletion(flashEl, deletionTarget);
+      return;
+    }
+
+    if (
+      getCloseEl(flashEl) &&
+      flashEl.matches('.flash-success, .flash-notice') &&
+      !flashEl.matches('[data-flash-persistent]') &&
+      !flashEl.querySelector('a, form, [role="button"]')
+    ) {
+      const stop = scheduleDismiss(flashEl, () => hideFlash(flashEl));
+      flashEl.addEventListener(FLASH_CLOSED_EVENT, stop, { once: true });
+    }
+  });
 };
 
 const createAction = (config) => `
@@ -68,21 +247,19 @@ const createAction = (config) => `
 `;
 
 const createFlashEl = (message, type) => `
-  <div class="flash-${type}" data-testid="alert-${TYPE_TO_VARIANT[type]}">
+  <div class="flash-${type}" data-testid="alert-${TYPE_TO_VARIANT[type]}" role="${
+  type === FLASH_TYPES.ALERT ? 'alert' : 'status'
+}">
     <div class="flash-text">
       ${escape(message)}
-      <div class="close-icon-wrapper js-close-icon">
+      <button class="close-icon-wrapper js-close-icon" type="button" aria-label="${escape(
+        __('Dismiss'),
+      )}">
         ${spriteIcon('close', 'close-icon')}
-      </div>
+      </button>
     </div>
   </div>
 `;
-
-const addDismissFlashClickListener = (flashEl, fadeTransition) => {
-  // There are some flash elements which do not have a closeEl.
-  // https://gitlab.com/gitlab-org/gitlab/blob/763426ef344488972eb63ea5be8744e0f8459e6b/ee/app/views/layouts/header/_read_only_banner.html.haml
-  getCloseEl(flashEl)?.addEventListener('click', () => hideFlash(flashEl, fadeTransition));
-};
 
 /**
  * Render an alert at the top of the page, or, optionally an
@@ -109,6 +286,7 @@ const addDismissFlashClickListener = (flashEl, fadeTransition) => {
  *
  * @param {object} options - Options to control the flash message
  * @param {string} options.message - Alert message text
+ * @param {boolean} [options.autoDismiss] - Dismiss passive success messages automatically by default.
  * @param {VARIANT_SUCCESS|VARIANT_WARNING|VARIANT_DANGER|VARIANT_INFO|VARIANT_TIP} [options.variant] - Which GlAlert variant to use; it defaults to VARIANT_DANGER.
  * @param {object} [options.parent] - Reference to parent element under which alert needs to appear. Defaults to `document`.
  * @param {Function} [options.onDismiss] - Handler to call when this alert is dismissed.
@@ -127,6 +305,7 @@ const addDismissFlashClickListener = (flashEl, fadeTransition) => {
 const createAlert = function createAlert({
   message,
   variant = VARIANT_DANGER,
+  autoDismiss = variant === VARIANT_SUCCESS,
   parent = document,
   containerSelector = '.flash-container',
   primaryButton = null,
@@ -148,12 +327,21 @@ const createAlert = function createAlert({
     components: {
       GlAlert,
     },
+    mounted() {
+      if (autoDismiss && !primaryButton && !secondaryButton) {
+        this.stopAutoDismiss = scheduleDismiss(this.$el, () => this.dismiss());
+      }
+    },
+    beforeDestroy() {
+      this.stopAutoDismiss?.();
+    },
     methods: {
       /**
        * Public method to dismiss this alert and removes
        * this Vue instance.
        */
       dismiss() {
+        if (!this.$el.parentNode) return;
         if (onDismiss) {
           onDismiss();
         }
@@ -211,6 +399,7 @@ const createAlert = function createAlert({
  *
  * @param {object} options - Options to control the flash message
  * @param {string} options.message - Flash message text
+ * @param {boolean} [options.autoDismiss] - Dismiss passive success messages automatically by default.
  * @param {'alert'|'notice'|'success'|'warning'} [options.type] - Type of Flash; it defaults to 'alert'
  * @param {Element|Document} [options.parent] - Reference to parent element under which Flash needs to appear
  * @param {object} [options.actionConfig] - Map of config to show action on banner
@@ -225,6 +414,7 @@ const createAlert = function createAlert({
 const createFlash = function createFlash({
   message,
   type = FLASH_TYPES.ALERT,
+  autoDismiss = type === FLASH_TYPES.SUCCESS,
   parent = document,
   actionConfig = null,
   fadeTransition = true,
@@ -236,6 +426,7 @@ const createFlash = function createFlash({
 
   if (!flashContainer) return null;
 
+  Array.from(flashContainer.children).forEach((element) => flashTimers.get(element)?.());
   flashContainer.innerHTML = createFlashEl(message, type);
 
   const flashEl = flashContainer.querySelector(`.flash-${type}`);
@@ -251,6 +442,10 @@ const createFlash = function createFlash({
   }
 
   addDismissFlashClickListener(flashEl, fadeTransition);
+  if (autoDismiss && !actionConfig) {
+    const stop = scheduleDismiss(flashEl, () => hideFlash(flashEl, fadeTransition));
+    flashEl.addEventListener(FLASH_CLOSED_EVENT, stop, { once: true });
+  }
 
   flashContainer.classList.add('gl-display-block');
 
@@ -268,6 +463,8 @@ const createFlash = function createFlash({
 export {
   createFlash as default,
   hideFlash,
+  initPageFlashes,
+  rememberAdminProjectDeletion,
   addDismissFlashClickListener,
   FLASH_TYPES,
   FLASH_CLOSED_EVENT,

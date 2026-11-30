@@ -1,26 +1,64 @@
-- @hide_top_links = true
-- page_title @search_term
-- @hide_breadcrumbs = true
-- if params[:group_id].present?
-  = hidden_field_tag :group_id, params[:group_id]
-- if params[:project_id].present?
-  = hidden_field_tag :project_id, params[:project_id]
-- group_attributes = @group&.attributes&.slice('id', 'name')&.merge(full_name: @group&.full_name)
-- project_attributes = @project&.attributes&.slice('id', 'namespace_id', 'name')&.merge(name_with_namespace: @project&.name_with_namespace)
+-# Apply Chinese only when rendering this desktop template.
+- content_for :engineering_chinese_ui, "true"
+- Gitlab::I18n.with_locale('zh_CN') do
+  - @hide_search_settings = true
+  - @hide_breadcrumbs = true
+  -# ===== 本轮修改前的原实现（按用户要求就地注释保留） =====
+  -# - @hide_top_links = true
+  -# - page_title @search_term
+  -# - @hide_breadcrumbs = true
+  -# - if params[:group_id].present?
+  -#   = hidden_field_tag :group_id, params[:group_id]
+  -# - if params[:project_id].present?
+  -#   = hidden_field_tag :project_id, params[:project_id]
+  -# - group_attributes = @group&.attributes&.slice('id', 'name')&.merge(full_name: @group&.full_name)
+  -# - project_attributes = @project&.attributes&.slice('id', 'namespace_id', 'name')&.merge(name_with_namespace: @project&.name_with_namespace)
+  -# 
+  -# - if @search_results
+  -#   - if @without_count
+  -#     - page_description(_("%{scope} results for term '%{term}'") % { scope: @scope, term: @search_term })
+  -#   - else
+  -#     - page_description(_("%{count} %{scope} for term '%{term}'") % { count: @search_results.formatted_count(@scope), scope: @scope, term: @search_term })
+  -#   - page_card_attributes("Namespace" => @group&.full_path, "Project" => @project&.full_path)
+  -# 
+  -# .page-title-holder.d-flex.flex-wrap.justify-content-between
+  -#   %h1.page-title.mr-3= _('Search')
+  -#   = render_if_exists 'search/form_elasticsearch', attrs: { class: 'mb-2 mb-sm-0 align-self-center' }
+  -# 
+  -# .gl-mt-3
+  -#   #js-search-topbar{ data: { "group-initial-data": group_attributes.to_json, "project-initial-data": project_attributes.to_json } }
+  -# - if @search_term
+  -#   = render 'search/category'
+  -#   = render 'search/results'
+  -# ===== 新前端实现 =====
+  .ui3-page.ui3-page-list{ data: { ui3_screen: 'search' } }
+    .ui3-page-header
+      %div
+        %h1 搜索
+    .ui3-native-body
+      - @hide_top_links = true
+      - page_title @search_term
+      - @hide_breadcrumbs = true
+      - if params[:group_id].present?
+        = hidden_field_tag :group_id, params[:group_id]
+      - if params[:project_id].present?
+        = hidden_field_tag :project_id, params[:project_id]
+      - group_attributes = @group&.attributes&.slice('id', 'name')&.merge(full_name: @group&.full_name)
+      - project_attributes = @project&.attributes&.slice('id', 'namespace_id', 'name')&.merge(name_with_namespace: @project&.name_with_namespace)
 
-- if @search_results
-  - if @without_count
-    - page_description(_("%{scope} results for term '%{term}'") % { scope: @scope, term: @search_term })
-  - else
-    - page_description(_("%{count} %{scope} for term '%{term}'") % { count: @search_results.formatted_count(@scope), scope: @scope, term: @search_term })
-  - page_card_attributes("Namespace" => @group&.full_path, "Project" => @project&.full_path)
+      - if @search_results
+        - if @without_count
+          - page_description(_("%{scope} results for term '%{term}'") % { scope: @scope, term: @search_term })
+        - else
+          - page_description(_("%{count} %{scope} for term '%{term}'") % { count: @search_results.formatted_count(@scope), scope: @scope, term: @search_term })
+        - page_card_attributes("Namespace" => @group&.full_path, "Project" => @project&.full_path)
 
-.page-title-holder.d-flex.flex-wrap.justify-content-between
-  %h1.page-title.mr-3= _('Search')
-  = render_if_exists 'search/form_elasticsearch', attrs: { class: 'mb-2 mb-sm-0 align-self-center' }
+      .page-title-holder.d-flex.flex-wrap.justify-content-between
+        %h1.page-title.gl-sr-only.mr-3= _('Search')
+        = render_if_exists 'search/form_elasticsearch', attrs: { class: 'mb-2 mb-sm-0 align-self-center' }
 
-.gl-mt-3
-  #js-search-topbar{ data: { "group-initial-data": group_attributes.to_json, "project-initial-data": project_attributes.to_json } }
-- if @search_term
-  = render 'search/category'
-  = render 'search/results'
+      .gl-mt-3
+        #js-search-topbar{ data: { "group-initial-data": group_attributes.to_json, "project-initial-data": project_attributes.to_json } }
+      - if @search_term
+        = render 'search/category'
+        = render 'search/results'

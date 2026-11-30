@@ -8,6 +8,11 @@ export default {
     PaginationLinks,
   },
   props: {
+    directoryLayout: {
+      type: Boolean,
+      required: false,
+      default: false,
+    },
     groups: {
       type: Array,
       required: true,
@@ -45,7 +50,10 @@ export default {
   <div class="groups-list-tree-container qa-groups-list-tree-container">
     <div v-if="searchEmpty" class="has-no-search-results">{{ searchEmptyMessage }}</div>
     <template v-else>
-      <group-folder :groups="groups" :action="action" />
+      <div v-if="directoryLayout" class="gz-group-table-head" aria-hidden="true">
+        <span>群组 / 层级</span><span>项目</span><span>子群组</span><span>成员</span><span>可见性</span><span>操作</span>
+      </div>
+      <group-folder :groups="groups" :action="action" :directory-layout="directoryLayout" />
       <pagination-links
         :change="change"
         :page-info="pageInfo"

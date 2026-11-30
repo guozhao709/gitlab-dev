@@ -1,33 +1,80 @@
-- page_title _("New Branch")
-- default_ref = params[:ref] || @project.default_branch
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-project'].compact.join(' ')
+-# Apply Chinese only when rendering this desktop template.
+- content_for :engineering_chinese_ui, "true"
+- Gitlab::I18n.with_locale('zh_CN') do
+  - @hide_search_settings = true
+  - @hide_breadcrumbs = true
+  -# ===== 本轮修改前的原实现（按用户要求就地注释保留） =====
+  -# - page_title _("New Branch")
+  -# - default_ref = params[:ref] || @project.default_branch
+  -# 
+  -# - if @error
+  -#   = render Pajamas::AlertComponent.new(variant: :danger) do |c|
+  -#     = c.body do
+  -#       = @error
+  -# -# %h3.page-title
+  -# %h3.page-title.gl-sr-only
+  -#   = _('New Branch')
+  -# %hr
+  -# 
+  -# = form_tag namespace_project_branches_path, method: :post, id: "new-branch-form", class: "js-create-branch-form js-requires-input" do
+  -#   .form-group.row
+  -#     = label_tag :branch_name, nil, class: 'col-form-label col-sm-2'
+  -#     .col-sm-10
+  -#       = text_field_tag :branch_name, params[:branch_name], required: true, autofocus: true, class: 'form-control js-branch-name monospace'
+  -#       .form-text.text-muted.text-danger.js-branch-name-error
+  -#   .form-group.row
+  -#     = label_tag :ref, 'Create from', class: 'col-form-label col-sm-2'
+  -#     .col-sm-10.create-from
+  -#       .dropdown
+  -#         = hidden_field_tag :ref, default_ref
+  -#         = button_tag type: 'button', title: default_ref, class: 'dropdown-menu-toggle wide js-branch-select monospace', required: true, data: { toggle: 'dropdown', selected: default_ref, field_name: 'ref' } do
+  -#           .text-left.dropdown-toggle-text= default_ref
+  -#           = sprite_icon('chevron-down', css_class: "dropdown-menu-toggle-icon gl-top-3")
+  -#         = render 'shared/ref_dropdown', dropdown_class: 'wide'
+  -#       .form-text.text-muted Existing branch name, tag, or commit SHA
+  -#   .form-actions
+  -#     = button_tag 'Create branch', class: 'gl-button btn btn-confirm'
+  -#     = link_to _('Cancel'), project_branches_path(@project), class: 'gl-button btn btn-default btn-cancel'
+  -# -# haml-lint:disable InlineJavaScript
+  -# %script#availableRefs{ type: "application/json" }= @project.repository.ref_names.to_json.html_safe
+  -# ===== 新前端实现 =====
+  .ui3-page.gz5-workspace.ui3-page-settings{ data: { ui3_screen: 'branch-new' } }
+    .ui3-page-header
+      %div
+        %h1 新建分支
+    .ui3-native-body
+      - page_title _("New Branch")
+      - default_ref = params[:ref] || @project.default_branch
 
-- if @error
-  = render Pajamas::AlertComponent.new(variant: :danger) do |c|
-    = c.body do
-      = @error
--# %h3.page-title
-%h3.page-title.gl-sr-only
-  = _('New Branch')
-%hr
+      - if @error
+        = render Pajamas::AlertComponent.new(variant: :danger) do |c|
+          = c.body do
+            = @error
+      -# %h3.page-title.gl-sr-only
+      %h3.page-title.gl-sr-only
+        = _('New Branch')
+      %hr
 
-= form_tag namespace_project_branches_path, method: :post, id: "new-branch-form", class: "js-create-branch-form js-requires-input" do
-  .form-group.row
-    = label_tag :branch_name, nil, class: 'col-form-label col-sm-2'
-    .col-sm-10
-      = text_field_tag :branch_name, params[:branch_name], required: true, autofocus: true, class: 'form-control js-branch-name monospace'
-      .form-text.text-muted.text-danger.js-branch-name-error
-  .form-group.row
-    = label_tag :ref, 'Create from', class: 'col-form-label col-sm-2'
-    .col-sm-10.create-from
-      .dropdown
-        = hidden_field_tag :ref, default_ref
-        = button_tag type: 'button', title: default_ref, class: 'dropdown-menu-toggle wide js-branch-select monospace', required: true, data: { toggle: 'dropdown', selected: default_ref, field_name: 'ref' } do
-          .text-left.dropdown-toggle-text= default_ref
-          = sprite_icon('chevron-down', css_class: "dropdown-menu-toggle-icon gl-top-3")
-        = render 'shared/ref_dropdown', dropdown_class: 'wide'
-      .form-text.text-muted Existing branch name, tag, or commit SHA
-  .form-actions
-    = button_tag 'Create branch', class: 'gl-button btn btn-confirm'
-    = link_to _('Cancel'), project_branches_path(@project), class: 'gl-button btn btn-default btn-cancel'
--# haml-lint:disable InlineJavaScript
-%script#availableRefs{ type: "application/json" }= @project.repository.ref_names.to_json.html_safe
+      = form_tag namespace_project_branches_path, method: :post, id: "new-branch-form", class: "js-create-branch-form js-requires-input" do
+        .form-group.row
+          = label_tag :branch_name, nil, class: 'col-form-label col-sm-2'
+          .col-sm-10
+            = text_field_tag :branch_name, params[:branch_name], required: true, autofocus: true, class: 'form-control js-branch-name monospace'
+            .form-text.text-muted.text-danger.js-branch-name-error
+        .form-group.row
+          = label_tag :ref, 'Create from', class: 'col-form-label col-sm-2'
+          .col-sm-10.create-from
+            .dropdown
+              = hidden_field_tag :ref, default_ref
+              = button_tag type: 'button', title: default_ref, class: 'dropdown-menu-toggle wide js-branch-select monospace', required: true, data: { toggle: 'dropdown', selected: default_ref, field_name: 'ref' } do
+                .text-left.dropdown-toggle-text= default_ref
+                = sprite_icon('chevron-down', css_class: "dropdown-menu-toggle-icon gl-top-3")
+              = render 'shared/ref_dropdown', dropdown_class: 'wide'
+            .form-text.text-muted Existing branch name, tag, or commit SHA
+        .form-actions
+          = button_tag 'Create branch', class: 'gl-button btn btn-confirm'
+          = link_to _('Cancel'), project_branches_path(@project), class: 'gl-button btn btn-default btn-cancel'
+      -# haml-lint:disable InlineJavaScript
+      %script#availableRefs{ type: "application/json" }= @project.repository.ref_names.to_json.html_safe

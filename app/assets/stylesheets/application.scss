@@ -1,3 +1,69 @@
+// ===== 本轮修改前的原实现（就地注释） =====
+// // Welcome to GitLab css!
+// // If you need to add or modify UI component that is common for many pages
+// // like a table or typography then make changes in the framework/ directory.
+// // If you need to add unique style that should affect only one page - use pages/
+// // directory.
+// @import '@gitlab/at.js/dist/css/jquery.atwho';
+// @import 'dropzone/dist/basic';
+// 
+// // GitLab UI framework
+// @import 'framework';
+// 
+// // Page specific styles (issues, projects etc):
+// @import 'page_specific_files';
+// 
+// // Component specific styles, will be moved to gitlab-ui
+// @import 'components/**/*';
+// 
+// // Vendors specific styles
+// @import 'vendors/**/*';
+// 
+// // Styles for JS behaviors.
+// @import 'behaviors';
+// 
+// // EE-only stylesheets
+// @import 'application_ee';
+// 
+// // JH-only stylesheets
+// @import 'application_jh';
+// 
+// /* print styles */
+// @media print {
+//   @import 'print';
+// }
+// 
+// /* Rules for overriding cloaking in startup-general.scss */
+// @import 'startup/cloaking';
+// @include cloak-startup-scss(block);
+// 
+// // 界面优化2：独立前端主题，原样式保留；注释下一行即可恢复原外观。
+// @import 'themes/engineering';
+// 
+// // 03 修订后实际页面布局；原样式保留，注释此导入可关闭布局适配。
+// @import 'themes/engineering_layout03';
+// 
+// // Repository structure and list-page presentation; original implementation retained.
+// @import 'themes/engineering_repository_refinement';
+// 
+// // Fixes requested in the UI issue document v1; previous rules are preserved.
+// @import 'themes/engineering_issues_v1';
+// 
+// // Presentation updates requested in issue document v2.
+// @import "themes/engineering_issues_v2";
+// 
+// // Compact page toolbars; original heading presentation remains commented.
+// @import "themes/engineering_compact_toolbars";
+// 
+// // Consistent native list surfaces and compact page identity.
+// @import "themes/engineering_page_consistency";
+// 
+// // Shared expanded/collapsed icon rail, 2026-11-26.
+// @import 'themes/engineering_sidebar_rail';
+// 
+// // Presentation only: opinion document, 2026-11-26.
+// @import 'themes/engineering_opinions_20261126';
+// ===== 新前端实现 =====
 // Welcome to GitLab css!
 // If you need to add or modify UI component that is common for many pages
 // like a table or typography then make changes in the framework/ directory.
@@ -40,7 +106,7 @@
 @import 'themes/engineering';
 
 // 03 修订后实际页面布局；原样式保留，注释此导入可关闭布局适配。
-@import 'themes/engineering_layout03';
+// Layout import moved below the earlier refinements, before the stable icon rail.
 
 // Repository structure and list-page presentation; original implementation retained.
 @import 'themes/engineering_repository_refinement';
@@ -56,3 +122,25 @@
 
 // Consistent native list surfaces and compact page identity.
 @import "themes/engineering_page_consistency";
+
+// Shared expanded/collapsed icon rail, 2026-11-26.
+@import 'themes/engineering_layout03';
+@import 'themes/engineering_sidebar_rail';
+
+// GZ homepage reference; homepage-scoped presentation only.
+@import 'themes/engineering_home_gz';
+
+// To-Do content only: GZ and Linear reference layout.
+@import 'themes/engineering_todos_gz';
+
+// Project and group list content only.
+@import 'themes/engineering_directories_gz';
+
+// Interface 5: only explicitly opted-in pages; excluded workspaces remain unchanged.
+@import 'themes/engineering_v5';
+
+// Project CI/CD reference layout, native functionality retained.
+@import 'themes/engineering_cicd_reference';
+
+// Full-width title placement verified across page categories.
+@import 'themes/engineering_title_placement';

@@ -1,5 +1,26 @@
-- add_to_breadcrumbs _('SSH Keys'), profile_keys_path
-- breadcrumb_title @key.title
-- page_title @key.title, _('SSH Keys')
-- @content_class = "limit-container-width" unless fluid_layout
-= render "key_details"
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-personal gz5-settings'].compact.join(' ')
+-# Apply Chinese only when rendering this desktop template.
+- content_for :engineering_chinese_ui, "true"
+- Gitlab::I18n.with_locale('zh_CN') do
+  - @hide_search_settings = true
+  - @hide_breadcrumbs = true
+  -# ===== 本轮修改前的原实现（按用户要求就地注释保留） =====
+  -# - add_to_breadcrumbs _('SSH Keys'), profile_keys_path
+  -# - breadcrumb_title @key.title
+  -# - page_title @key.title, _('SSH Keys')
+  -# - @content_class = "limit-container-width" unless fluid_layout
+  -# = render "key_details"
+  -# ===== 新前端实现 =====
+  - add_to_breadcrumbs _('SSH Keys'), profile_keys_path
+  - breadcrumb_title @key.title
+  - page_title @key.title, _('SSH Keys')
+  - @content_class = 'ui3-container'
+  .ui3-page.gz5-workspace.ui3-page-detail
+    .ui3-page-header
+      %div
+        %h1 SSH 密钥详情
+        %p 查看公钥、指纹和使用记录。
+      .ui3-page-actions
+        = link_to '返回密钥列表', profile_keys_path, class: 'btn gl-button btn-default'
+    = render 'key_details'

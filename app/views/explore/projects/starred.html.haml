@@ -1,13 +1,16 @@
-- @hide_top_links = true
-- page_title    _("Projects")
-- header_title  _("Projects"), dashboard_projects_path
+-# Apply Chinese only when rendering this desktop template.
+- content_for :engineering_chinese_ui, "true"
+- Gitlab::I18n.with_locale('zh_CN') do
+  - @hide_top_links = true
+  - page_title    _("Projects")
+  - header_title  _("Projects"), dashboard_projects_path
 
-= render_dashboard_ultimate_trial(current_user)
+  = render_dashboard_ultimate_trial(current_user)
 
-- if current_user
-  = render 'dashboard/projects_head', project_tab_filter: :starred
-- else
-  = render 'explore/head'
+  - if current_user
+    = render 'dashboard/projects_head', project_tab_filter: :starred
+  - else
+    = render 'explore/head'
 
-= render 'explore/projects/nav' unless Feature.enabled?(:project_list_filter_bar) && current_user
-= render 'projects', projects: @projects
+  = render 'explore/projects/nav' unless Feature.enabled?(:project_list_filter_bar) && current_user
+  = render 'projects', projects: @projects

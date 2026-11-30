@@ -1,27 +1,67 @@
-- @hide_breadcrumbs = true
-- @hide_top_links = true
-- page_title    _('New Group')
-- header_title  _("Groups"), dashboard_groups_path
-- add_page_specific_style 'page_bundles/new_namespace'
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-group'].compact.join(' ')
+-# Apply Chinese only when rendering this desktop template.
+- content_for :engineering_chinese_ui, "true"
+- Gitlab::I18n.with_locale('zh_CN') do
+  - @hide_search_settings = true
+  - @hide_breadcrumbs = true
+  -# ===== 本轮修改前的原实现（按用户要求就地注释保留） =====
+  -# - @hide_breadcrumbs = true
+  -# - @hide_top_links = true
+  -# - page_title    _('New Group')
+  -# - header_title  _("Groups"), dashboard_groups_path
+  -# - add_page_specific_style 'page_bundles/new_namespace'
+  -# 
+  -# .group-edit-container.gl-mt-5
+  -# 
+  -#   .js-new-group-creation{ data: { has_errors: @group.errors.any?.to_s }.merge(verification_for_group_creation_data) }
+  -# 
+  -#   .row{ 'v-cloak': true }
+  -#     #create-group-pane.tab-pane
+  -#       = form_for @group, html: { class: 'group-form gl-show-field-errors gl-mt-3' } do |f|
+  -#         = render 'new_group_fields', f: f, group_name_id: 'create-group-name'
+  -# 
+  -#     -# 导入群组面板已注释
+  -#     -# #import-group-pane.tab-pane
+  -#     -#   - if import_sources_enabled?
+  -#     -#     - if Feature.enabled?(:bulk_import)
+  -#     -#       = render 'import_group_from_another_instance_panel'
+  -#     -#       .gl-mt-7.gl-border-b-solid.gl-border-gray-100.gl-border-1
+  -#     -#     = render 'import_group_from_file_panel'
+  -#     -#   - else
+  -#     -#     .nothing-here-block
+  -#     -#       %h4= s_('GroupsNew|No import options available')
+  -#     -#       %p= s_('GroupsNew|Contact an administrator to enable options for importing your group.')
+  -# 
+  -# ===== 新前端实现 =====
+  .ui3-page.gz5-workspace.ui3-page-settings{ data: { ui3_screen: 'group-new' } }
+    .ui3-page-header
+      %div
+        %h1 创建群组
+    .ui3-native-body
+      - @hide_breadcrumbs = true
+      - @hide_top_links = true
+      - page_title    _('New Group')
+      - header_title  _("Groups"), dashboard_groups_path
+      - add_page_specific_style 'page_bundles/new_namespace'
 
-.group-edit-container.gl-mt-5
+      .group-edit-container.gl-mt-5
 
-  .js-new-group-creation{ data: { has_errors: @group.errors.any?.to_s }.merge(verification_for_group_creation_data) }
+        .js-new-group-creation{ data: { has_errors: @group.errors.any?.to_s }.merge(verification_for_group_creation_data) }
 
-  .row{ 'v-cloak': true }
-    #create-group-pane.tab-pane
-      = form_for @group, html: { class: 'group-form gl-show-field-errors gl-mt-3' } do |f|
-        = render 'new_group_fields', f: f, group_name_id: 'create-group-name'
+        .ui3-setting-section{ 'v-cloak': true }
+          #create-group-pane.tab-pane
+            = form_for @group, html: { class: 'group-form gl-show-field-errors gl-mt-3' } do |f|
+              = render 'new_group_fields', f: f, group_name_id: 'create-group-name'
 
-    -# 导入群组面板已注释
-    -# #import-group-pane.tab-pane
-    -#   - if import_sources_enabled?
-    -#     - if Feature.enabled?(:bulk_import)
-    -#       = render 'import_group_from_another_instance_panel'
-    -#       .gl-mt-7.gl-border-b-solid.gl-border-gray-100.gl-border-1
-    -#     = render 'import_group_from_file_panel'
-    -#   - else
-    -#     .nothing-here-block
-    -#       %h4= s_('GroupsNew|No import options available')
-    -#       %p= s_('GroupsNew|Contact an administrator to enable options for importing your group.')
-
+          -# 导入群组面板已注释
+          -# #import-group-pane.tab-pane
+          -#   - if import_sources_enabled?
+          -#     - if Feature.enabled?(:bulk_import)
+          -#       = render 'import_group_from_another_instance_panel'
+          -#       .gl-mt-7.gl-border-b-solid.gl-border-gray-100.gl-border-1
+          -#     = render 'import_group_from_file_panel'
+          -#   - else
+          -#     .nothing-here-block
+          -#       %h4= s_('GroupsNew|No import options available')
+          -#       %p= s_('GroupsNew|Contact an administrator to enable options for importing your group.')

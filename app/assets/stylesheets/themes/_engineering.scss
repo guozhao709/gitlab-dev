@@ -520,37 +520,41 @@ body:not(.gl-dark) {
     }
   }
 
-  @media (max-width: 767.98px) {
-    &[data-page^='dashboard:projects:'] .projects-list:not(.compact),
-    &[data-page='root:index'] .projects-list:not(.compact) {
-      grid-template-columns: minmax(0, 1fr);
-    }
+// 用户要求仅桌面端；以下自定义移动端适配注释保留。
+//   @media (max-width: 767.98px) {
+//     &[data-page^='dashboard:projects:'] .projects-list:not(.compact),
+//     &[data-page='root:index'] .projects-list:not(.compact) {
+//       grid-template-columns: minmax(0, 1fr);
+//     }
+// 
+//     .project-home-panel .home-panel-title {
+//       font-size: 24px;
+//     }
+// 
+//     .file-title-flex-parent .file-actions {
+//       width: 100%;
+//     }
+// 
+//     .settings-section,
+//     #content-body > section.settings {
+//       padding-right: 12px;
+//       padding-left: 12px;
+//     }
+// 
+//     .wiki-page-header + .gl-mt-5 .js-async-wiki-page-content {
+//       padding: 16px;
+//     }
+//   }
 
-    .project-home-panel .home-panel-title {
-      font-size: 24px;
-    }
 
-    .file-title-flex-parent .file-actions {
-      width: 100%;
-    }
+// 用户要求仅桌面端；以下自定义移动端适配注释保留。
+//   @media (max-width: 575.98px) {
+//     .navbar-gitlab .title a#logo {
+//       max-width: 220px;
+//       font-size: 14px;
+//     }
+//   }
 
-    .settings-section,
-    #content-body > section.settings {
-      padding-right: 12px;
-      padding-left: 12px;
-    }
-
-    .wiki-page-header + .gl-mt-5 .js-async-wiki-page-content {
-      padding: 16px;
-    }
-  }
-
-  @media (max-width: 575.98px) {
-    .navbar-gitlab .title a#logo {
-      max-width: 220px;
-      font-size: 14px;
-    }
-  }
 }
 
 @media print {

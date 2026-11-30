@@ -1,17 +1,48 @@
-- breadcrumb_title _("Compare Revisions")
-- page_title _("Compare")
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-project'].compact.join(' ')
+-# Apply Chinese only when rendering this desktop template.
+- content_for :engineering_chinese_ui, "true"
+- Gitlab::I18n.with_locale('zh_CN') do
+  - @hide_search_settings = true
+  - @hide_breadcrumbs = true
+  -# ===== 本轮修改前的原实现（按用户要求就地注释保留） =====
+  -# - breadcrumb_title _("Compare Revisions")
+  -# - page_title _("Compare")
+  -# 
+  -# -# %h3.page-title
+  -# -#   = _("Compare Git revisions")
+  -# = render 'projects/engineering_page_heading', title: '分支与提交比较', description: '选择源引用和目标引用，查看原始提交与代码差异。'
+  -# .sub-header-block
+  -#   - example_branch = capture do
+  -#     %code.ref-name= @project.default_branch_or_main
+  -#   - example_sha = capture do
+  -#     %code.ref-name 4eedf23
+  -#   = html_escape(_("To see what's changed or create a merge request, choose a branch or tag (like %{branch}), or enter a commit (like %{sha}).")) % { branch: example_branch.html_safe, sha: example_sha.html_safe }
+  -#   %br
+  -#   = html_escape(_("Changes are shown as if the %{b_open}source%{b_close} revision was being merged into the %{b_open}target%{b_close} revision.")) % { b_open: '<b>'.html_safe, b_close: '</b>'.html_safe }
+  -# 
+  -# .prepend-top-20
+  -#   #js-compare-selector{ data: project_compare_selector_data(@project, @merge_request, @compare_params) }
+  -# ===== 新前端实现 =====
+  .ui3-page.gz5-workspace.ui3-page-workspace{ data: { ui3_screen: 'compare' } }
+    .ui3-page-header
+      %div
+        %h1 分支 / 提交比较
+    .ui3-native-body
+      - breadcrumb_title _("Compare Revisions")
+      - page_title _("Compare")
 
--# %h3.page-title
--#   = _("Compare Git revisions")
-= render 'projects/engineering_page_heading', title: '分支与提交比较', description: '选择源引用和目标引用，查看原始提交与代码差异。'
-.sub-header-block
-  - example_branch = capture do
-    %code.ref-name= @project.default_branch_or_main
-  - example_sha = capture do
-    %code.ref-name 4eedf23
-  = html_escape(_("To see what's changed or create a merge request, choose a branch or tag (like %{branch}), or enter a commit (like %{sha}).")) % { branch: example_branch.html_safe, sha: example_sha.html_safe }
-  %br
-  = html_escape(_("Changes are shown as if the %{b_open}source%{b_close} revision was being merged into the %{b_open}target%{b_close} revision.")) % { b_open: '<b>'.html_safe, b_close: '</b>'.html_safe }
+      -# %h3.page-title.gl-sr-only
+      -#   = _("Compare Git revisions")
+      = render 'projects/engineering_page_heading', title: '分支与提交比较', description: '选择源引用和目标引用，查看原始提交与代码差异。'
+      .sub-header-block
+        - example_branch = capture do
+          %code.ref-name= @project.default_branch_or_main
+        - example_sha = capture do
+          %code.ref-name 4eedf23
+        = html_escape(_("To see what's changed or create a merge request, choose a branch or tag (like %{branch}), or enter a commit (like %{sha}).")) % { branch: example_branch.html_safe, sha: example_sha.html_safe }
+        %br
+        = html_escape(_("Changes are shown as if the %{b_open}source%{b_close} revision was being merged into the %{b_open}target%{b_close} revision.")) % { b_open: '<b>'.html_safe, b_close: '</b>'.html_safe }
 
-.prepend-top-20
-  #js-compare-selector{ data: project_compare_selector_data(@project, @merge_request, @compare_params) }
+      .prepend-top-20
+        #js-compare-selector{ data: project_compare_selector_data(@project, @merge_request, @compare_params) }

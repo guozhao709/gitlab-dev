@@ -17,5 +17,6 @@ function initUserProfile(action) {
 
 const page = $('body').attr('data-page');
 const action = page.split(':')[1];
-initUserProfile(action);
+// initUserProfile(action);
+if (document.querySelector('.user-profile')) initUserProfile(action);
 new UserCallout(); // eslint-disable-line no-new

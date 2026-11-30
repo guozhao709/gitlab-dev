@@ -1,0 +1,23 @@
+// Stable title insets for the two full-width workspaces found by the page audit.
+// The editor must not depend on a child Vue component being mounted first.
+body.engineering-layout.gz5-enabled:not(.gl-dark) #content-body {
+  > [data-ui3-screen='pipeline-editor'] {
+    padding: 24px 16px 0;
+  }
+  > [data-ui3-screen='group-boards'] {
+    padding: 28px 32px 24px;
+  }
+  > [data-ui3-screen='pipeline-editor'] > .ui3-page-header,
+  > [data-ui3-screen='group-boards'] > .ui3-page-header {
+    margin: 0 0 24px;
+    padding: 0;
+    align-items: flex-start;
+    h1 { margin: 0; font-size: 28px; line-height: 1.4; }
+  }
+  @media(max-width: 767px) {
+    > [data-ui3-screen='pipeline-editor'] { padding: 20px 0 0; }
+    > [data-ui3-screen='group-boards'] { padding: 20px 16px; }
+    > [data-ui3-screen='pipeline-editor'] > .ui3-page-header h1,
+    > [data-ui3-screen='group-boards'] > .ui3-page-header h1 { font-size: 24px; }
+  }
+}

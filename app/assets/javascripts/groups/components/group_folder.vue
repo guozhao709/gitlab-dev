@@ -8,6 +8,11 @@ export default {
     GlIcon,
   },
   props: {
+    directoryLayout: {
+      type: Boolean,
+      required: false,
+      default: false,
+    },
     parentGroup: {
       type: Object,
       required: false,
@@ -44,6 +49,7 @@ export default {
       v-for="(group, index) in groups"
       :key="index"
       :group="group"
+      :directory-layout="directoryLayout"
       :parent-group="parentGroup"
       :action="action"
     />

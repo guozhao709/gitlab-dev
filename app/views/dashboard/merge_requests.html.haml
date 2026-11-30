@@ -1,27 +1,68 @@
-- @hide_top_links = true
-- page_title _("Merge requests")
-- @breadcrumb_link = merge_requests_dashboard_path(assignee_username: current_user.username)
+-# Interface 5 presentation, opt-in only; original fields and behavior remain native.
+- @body_class = [@body_class, 'gz5-enabled gz5-project'].compact.join(' ')
+-# Apply Chinese only when rendering this desktop template.
+- content_for :engineering_chinese_ui, "true"
+- Gitlab::I18n.with_locale('zh_CN') do
+  - @hide_search_settings = true
+  - @hide_breadcrumbs = true
+  -# ===== 本轮修改前的原实现（按用户要求就地注释保留） =====
+  -# - @hide_top_links = true
+  -# - page_title _("Merge requests")
+  -# - @breadcrumb_link = merge_requests_dashboard_path(assignee_username: current_user.username)
+  -# 
+  -# = render_dashboard_ultimate_trial(current_user)
+  -# 
+  -# -# .page-title-holder.d-flex.align-items-start.flex-column.flex-sm-row.align-items-sm-center
+  -# -#   %h1.page-title= _('Merge requests')
+  -# -#
+  -# -#   - if current_user
+  -# -#     .page-title-controls.ml-0.mb-3.ml-sm-auto.mb-sm-0
+  -# -#       = render 'shared/new_project_item_select', path: 'merge_requests/new', label: _("merge request"), with_feature_enabled: 'merge_requests', type: :merge_requests
+  -# -#
+  -# %h1.gl-sr-only= _('Merge requests')
+  -# 
+  -# .top-area
+  -#   = render 'shared/issuable/nav', type: :merge_requests, display_count: !@no_filters_set
+  -#   .nav-controls
+  -#     - if current_user
+  -#       = render 'shared/new_project_item_select', path: 'merge_requests/new', label: _("merge request"), with_feature_enabled: 'merge_requests', type: :merge_requests
+  -# 
+  -# = render 'shared/issuable/search_bar', type: :merge_requests, disable_target_branch: true
+  -# 
+  -# - if current_user && @no_filters_set
+  -#   = render 'shared/dashboard/no_filter_selected'
+  -# - else
+  -#   = render 'shared/merge_requests'
+  -# ===== 新前端实现 =====
+  .ui3-page.gz5-workspace.ui3-page-list{ data: { ui3_screen: 'global-mrs' } }
+    .ui3-page-header
+      %div
+        %h1 分配给我的合并请求
+    .ui3-native-body
+      - @hide_top_links = true
+      - page_title _("Merge requests")
+      - @breadcrumb_link = merge_requests_dashboard_path(assignee_username: current_user.username)
 
-= render_dashboard_ultimate_trial(current_user)
+      = render_dashboard_ultimate_trial(current_user)
 
--# .page-title-holder.d-flex.align-items-start.flex-column.flex-sm-row.align-items-sm-center
--#   %h1.page-title= _('Merge requests')
--#
--#   - if current_user
--#     .page-title-controls.ml-0.mb-3.ml-sm-auto.mb-sm-0
--#       = render 'shared/new_project_item_select', path: 'merge_requests/new', label: _("merge request"), with_feature_enabled: 'merge_requests', type: :merge_requests
--#
-%h1.gl-sr-only= _('Merge requests')
+      -# .page-title-holder.d-flex.align-items-start.flex-column.flex-sm-row.align-items-sm-center
+      -#   %h1.page-title.gl-sr-only= _('Merge requests')
+      -#
+      -#   - if current_user
+      -#     .page-title-controls.ml-0.mb-3.ml-sm-auto.mb-sm-0
+      -#       = render 'shared/new_project_item_select', path: 'merge_requests/new', label: _("merge request"), with_feature_enabled: 'merge_requests', type: :merge_requests
+      -#
+      %h1.gl-sr-only= _('Merge requests')
 
-.top-area
-  = render 'shared/issuable/nav', type: :merge_requests, display_count: !@no_filters_set
-  .nav-controls
-    - if current_user
-      = render 'shared/new_project_item_select', path: 'merge_requests/new', label: _("merge request"), with_feature_enabled: 'merge_requests', type: :merge_requests
+      .top-area
+        = render 'shared/issuable/nav', type: :merge_requests, display_count: !@no_filters_set
+        .nav-controls
+          - if current_user
+            = render 'shared/new_project_item_select', path: 'merge_requests/new', label: _("merge request"), with_feature_enabled: 'merge_requests', type: :merge_requests
 
-= render 'shared/issuable/search_bar', type: :merge_requests, disable_target_branch: true
+      = render 'shared/issuable/search_bar', type: :merge_requests, disable_target_branch: true
 
-- if current_user && @no_filters_set
-  = render 'shared/dashboard/no_filter_selected'
-- else
-  = render 'shared/merge_requests'
+      - if current_user && @no_filters_set
+        = render 'shared/dashboard/no_filter_selected'
+      - else
+        = render 'shared/merge_requests'

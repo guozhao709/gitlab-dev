@@ -103,12 +103,12 @@ export default {
 </script>
 
 <template>
-  <div>
+  <div class="gz-pe-commit-card">
+    <h2>{{ $options.i18n.commitChanges }}</h2>
     <gl-form @submit.prevent="onSubmit" @reset.prevent="onReset">
       <gl-form-group
         id="commit-group"
         :label="$options.i18n.commitMessage"
-        label-cols-sm="2"
         label-for="commit-message"
       >
         <gl-form-textarea
@@ -122,7 +122,6 @@ export default {
       <gl-form-group
         id="source-branch-group"
         :label="$options.i18n.sourceBranch"
-        label-cols-sm="2"
         label-for="source-branch-field"
       >
         <gl-form-input
@@ -147,7 +146,7 @@ export default {
         </gl-form-checkbox>
       </gl-form-group>
       <div
-        class="gl-display-flex gl-justify-content-space-between gl-p-5 gl-bg-gray-10 gl-border-t-gray-100 gl-border-t-solid gl-border-t-1"
+        class="gz-pe-commit-actions"
       >
         <gl-button
           type="submit"
